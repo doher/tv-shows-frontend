@@ -1,6 +1,21 @@
-import { type FocusEvent, useLayoutEffect, useRef } from "react";
+import {
+  type FocusEvent,
+  type RefObject,
+  useLayoutEffect,
+  useRef,
+} from "react";
+import { shouldRestoreFocus } from "./shouldRestoreFocus";
 
-export const usePaginationFocus = (page: number, pageCount: number) => {
+interface PaginationFocus {
+  currentPageButton: RefObject<HTMLButtonElement | null>;
+  handleArrowBlur: (event: FocusEvent<HTMLButtonElement>) => void;
+  rememberArrowFocus: (button: HTMLButtonElement, nextPage: number) => void;
+}
+
+export const usePaginationFocus = (
+  page: number,
+  pageCount: number,
+): PaginationFocus => {
   const currentPageButton = useRef<HTMLButtonElement>(null);
   const focusAfterPageChange = useRef<{
     page: number;
@@ -11,12 +26,13 @@ export const usePaginationFocus = (page: number, pageCount: number) => {
     const request = focusAfterPageChange.current;
     focusAfterPageChange.current = null;
 
-    if (pageCount <= 1 || request?.page !== page || !request.arrow.disabled) {
+    const shouldIgnoreFocusRequest = pageCount <= 1 || request?.page !== page;
+
+    if (shouldIgnoreFocusRequest) {
       return;
     }
 
-    const { activeElement, body } = request.arrow.ownerDocument;
-    if (activeElement === request.arrow || activeElement === body) {
+    if (shouldRestoreFocus(request.arrow)) {
       currentPageButton.current?.focus();
     }
   }, [page, pageCount]);
@@ -29,12 +45,10 @@ export const usePaginationFocus = (page: number, pageCount: number) => {
 
   const rememberArrowFocus = (button: HTMLButtonElement, nextPage: number) => {
     const isArrowFocused = button === button.ownerDocument.activeElement;
-    const willDisableArrow = nextPage === 1 || nextPage === pageCount;
 
-    focusAfterPageChange.current =
-      isArrowFocused && willDisableArrow
-        ? { page: nextPage, arrow: button }
-        : null;
+    focusAfterPageChange.current = isArrowFocused
+      ? { page: nextPage, arrow: button }
+      : null;
   };
 
   return { currentPageButton, handleArrowBlur, rememberArrowFocus };

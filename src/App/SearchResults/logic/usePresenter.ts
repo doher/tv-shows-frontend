@@ -20,12 +20,16 @@ export const usePresenter = () => {
   const selectGenre = selectable
     ? (genre: string | null) => changeSearchSelection({ genre }, selectable)
     : undefined;
+  const selectPage = selectable
+    ? (page: number) => changeSearchSelection({ page }, selectable)
+    : undefined;
 
   return {
     search: displayed,
     heading,
     isBusy,
     selectGenre,
+    selectPage,
     feedback:
       feedback?.kind === "error"
         ? { ...feedback, onRetry: retry, retryButton, isRetrying: isBusy }

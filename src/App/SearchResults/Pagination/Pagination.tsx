@@ -1,22 +1,28 @@
-import { observer } from "mobx-react-lite";
 import { Button } from "~/ui-kit/Button/Button";
 import { usePresenter } from "./logic/usePresenter";
+import { PageNumbers } from "./PageNumbers/PageNumbers";
 import styles from "./Pagination.module.css";
-import type { PaginationProps } from "./types";
 
-export const Pagination = observer((props: PaginationProps) => {
-  const { page, pageCount } = props;
+export interface PaginationProps {
+  page: number;
+  pageCount: number;
+  onSelectPage?: (page: number) => void;
+}
+
+export const Pagination = ({
+  page,
+  pageCount,
+  onSelectPage,
+}: PaginationProps) => {
   const {
     currentPageButton,
     handleArrowBlur,
     hasPagination,
-    canSelect,
     canGoBack,
     canGoForward,
     goBack,
     goForward,
-    selectPage,
-  } = usePresenter(props);
+  } = usePresenter({ page, pageCount, onSelectPage });
 
   if (!hasPagination) {
     return null;
@@ -25,37 +31,23 @@ export const Pagination = observer((props: PaginationProps) => {
   return (
     <nav className={styles.pages} aria-label="Страницы результатов">
       <Button
-        className={styles.button}
         aria-label="Назад"
-        aria-disabled={!canSelect || undefined}
+        aria-disabled={!onSelectPage || undefined}
         disabled={!canGoBack}
         onBlur={handleArrowBlur}
         onClick={goBack}
       >
         ‹
       </Button>
-      {Array.from({ length: pageCount }, (_, index) => {
-        const number = index + 1;
-        const isCurrent = number === page;
-
-        return (
-          <Button
-            className={styles.button}
-            key={number}
-            ref={isCurrent ? currentPageButton : undefined}
-            aria-label={`Страница ${number}`}
-            aria-disabled={!canSelect || undefined}
-            aria-current={isCurrent ? "page" : undefined}
-            onClick={selectPage(number)}
-          >
-            {number}
-          </Button>
-        );
-      })}
+      <PageNumbers
+        page={page}
+        pageCount={pageCount}
+        currentPageButton={currentPageButton}
+        onSelectPage={onSelectPage}
+      />
       <Button
-        className={styles.button}
         aria-label="Вперёд"
-        aria-disabled={!canSelect || undefined}
+        aria-disabled={!onSelectPage || undefined}
         disabled={!canGoForward}
         onBlur={handleArrowBlur}
         onClick={goForward}
@@ -64,4 +56,4 @@ export const Pagination = observer((props: PaginationProps) => {
       </Button>
     </nav>
   );
-});
+};

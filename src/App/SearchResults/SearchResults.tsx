@@ -9,7 +9,8 @@ import type { SearchResultsProps } from "./types";
 
 export const SearchResults = observer(
   ({ favoriteActions }: SearchResultsProps) => {
-    const { search, heading, feedback, isBusy, selectGenre } = usePresenter();
+    const { search, heading, feedback, isBusy, selectGenre, selectPage } =
+      usePresenter();
     if (!search) {
       return null;
     }
@@ -53,7 +54,11 @@ export const SearchResults = observer(
 
         <footer className={styles.footer}>
           {results && (
-            <Pagination page={results.page} pageCount={results.pageCount} />
+            <Pagination
+              page={results.page}
+              pageCount={results.pageCount}
+              onSelectPage={selectPage}
+            />
           )}
           <a href="https://www.tvmaze.com/" target="_blank" rel="noreferrer">
             Данные TVmaze <span aria-hidden="true">↗</span>
