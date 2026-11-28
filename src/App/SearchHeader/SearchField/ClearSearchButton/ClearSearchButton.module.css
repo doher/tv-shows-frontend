@@ -1,0 +1,14 @@
+button.button {
+  flex: 0 0 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.button:not(:hover) {
+  background: transparent;
+  color: var(--kadr-muted);
+}

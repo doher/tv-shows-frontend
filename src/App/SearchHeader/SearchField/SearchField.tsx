@@ -1,6 +1,8 @@
 import { observer } from "mobx-react-lite";
+import { ClearSearchButton } from "./ClearSearchButton/ClearSearchButton";
 import { usePresenter } from "./logic/usePresenter";
 import styles from "./SearchField.module.css";
+import { SearchIcon } from "./SearchIcon/SearchIcon";
 
 export const SearchField = observer(() => {
   const { query, inputId, inputRef, isBusy, changeQuery, clearQuery } =
@@ -12,18 +14,7 @@ export const SearchField = observer(() => {
         <label htmlFor={inputId}>Поиск сериалов</label>
       </h1>
       <search className={styles.search} aria-busy={isBusy}>
-        <svg
-          className={styles.searchIcon}
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-        >
-          <circle cx="11" cy="11" r="7" />
-          <path d="m16 16 4 4" />
-        </svg>
+        <SearchIcon />
         <input
           className={styles.input}
           id={inputId}
@@ -35,16 +26,7 @@ export const SearchField = observer(() => {
           autoComplete="off"
           spellCheck={false}
         />
-        {query.length > 0 && (
-          <button
-            className={styles.clear}
-            type="button"
-            aria-label="Очистить поиск"
-            onClick={clearQuery}
-          >
-            <span aria-hidden="true">×</span>
-          </button>
-        )}
+        {query.length > 0 && <ClearSearchButton onClick={clearQuery} />}
       </search>
     </>
   );
