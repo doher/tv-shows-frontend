@@ -9,7 +9,7 @@ import type { SearchResultsProps } from "./types";
 
 export const SearchResults = observer(
   ({ favoriteActions }: SearchResultsProps) => {
-    const { search, heading, feedback, isBusy } = usePresenter();
+    const { search, heading, feedback, isBusy, selectGenre } = usePresenter();
     if (!search) {
       return null;
     }
@@ -41,6 +41,7 @@ export const SearchResults = observer(
             <GenreFilters
               genres={results.genres}
               selectedGenre={results.selectedGenre}
+              onSelectGenre={selectGenre}
             />
             <ShowGrid
               label="Найденные сериалы"

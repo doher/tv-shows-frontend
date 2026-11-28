@@ -2,6 +2,8 @@ import { getDisplayedSearch } from "~/App/logic/search/getDisplayedSearch";
 import { getPendingSearch } from "~/App/logic/search/getPendingSearch";
 import { searchStore } from "~/App/logic/stores/searchStore";
 import { getSearchFeedback } from "./getSearchFeedback";
+import { getSelectableResults } from "./getSelectableResults";
+import { changeSearchSelection } from "./tasks/changeSearchSelection";
 import { retrySearch } from "./tasks/retrySearch";
 import { useRetryFocus } from "./useRetryFocus";
 
@@ -14,11 +16,16 @@ export const usePresenter = () => {
     retrySearch,
   );
   const feedback = getSearchFeedback(displayed);
+  const selectable = getSelectableResults(search, query);
+  const selectGenre = selectable
+    ? (genre: string | null) => changeSearchSelection({ genre }, selectable)
+    : undefined;
 
   return {
     search: displayed,
     heading,
     isBusy,
+    selectGenre,
     feedback:
       feedback?.kind === "error"
         ? { ...feedback, onRetry: retry, retryButton, isRetrying: isBusy }

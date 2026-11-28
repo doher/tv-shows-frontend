@@ -1,21 +1,20 @@
-import { observer } from "mobx-react-lite";
 import { Button } from "~/ui-kit/Button/Button";
 import styles from "./GenreChip.module.css";
-import { usePresenter } from "./logic/usePresenter";
-import type { GenreChipProps } from "./types";
 
-export const GenreChip = observer(({ genre, isSelected }: GenreChipProps) => {
-  const { selectGenre } = usePresenter(genre);
+export interface GenreChipProps {
+  genre: string | null;
+  isSelected: boolean;
+  onSelect?: () => void;
+}
 
-  return (
-    <Button
-      className={styles.chip}
-      lang={genre === null ? undefined : "en"}
-      aria-pressed={isSelected}
-      aria-disabled={!selectGenre || undefined}
-      onClick={selectGenre}
-    >
-      {genre ?? "Все жанры"}
-    </Button>
-  );
-});
+export const GenreChip = ({ genre, isSelected, onSelect }: GenreChipProps) => (
+  <Button
+    className={styles.chip}
+    lang={genre === null ? undefined : "en"}
+    aria-pressed={isSelected}
+    aria-disabled={!onSelect || undefined}
+    onClick={onSelect}
+  >
+    {genre ?? "Все жанры"}
+  </Button>
+);
