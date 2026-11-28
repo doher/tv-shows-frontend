@@ -1,10 +1,5 @@
-@value retry: kadr-button-compact;
-
-.message {
-  margin: 0;
-  color: var(--kadr-muted);
-}
-
-.error .message {
-  margin-bottom: 10px;
+.feedback {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
 }
