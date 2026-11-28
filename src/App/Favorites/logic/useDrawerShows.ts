@@ -9,7 +9,7 @@ export const useDrawerShows = ({ list, favoriteActions }: FavoritesProps) => {
   const reset = () => setRetained(new Map());
   const clear = () => setRetained(null);
   const onToggle = (show: Show) => {
-    if (favoriteActions.ids.has(show.id)) {
+    if (favoriteActions.isFavorite(show)) {
       setRetained((current) => new Map(current).set(show.id, show));
     }
 
@@ -18,7 +18,7 @@ export const useDrawerShows = ({ list, favoriteActions }: FavoritesProps) => {
 
   const removed =
     retained &&
-    [...retained.values()].filter(({ id }) => !favoriteActions.ids.has(id));
+    [...retained.values()].filter((show) => !favoriteActions.isFavorite(show));
   let shows: readonly Show[] | null = null;
   if (list.status === "ready" && removed) {
     shows = removed.length

@@ -1,5 +1,6 @@
 export type Show = {
   id: number;
+  isFavorite: boolean;
   name: string;
   url: string;
   genres: string[];

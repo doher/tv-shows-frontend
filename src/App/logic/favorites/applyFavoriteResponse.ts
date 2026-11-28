@@ -19,11 +19,11 @@ export const applyFavoriteResponse = ({
   update,
 }: FavoriteResponse): FavoriteChangeResult => {
   const { confirmed, changes } = favoritesStore;
-  const canUpdateList = update !== null && confirmed.status === "ready";
-  const canReplaceList = canUpdateList && confirmed.shows === confirmedAtSend;
-  if (canReplaceList) {
+  const canReplaceList =
+    confirmed.status !== "ready" || confirmed.shows === confirmedAtSend;
+  if (update && canReplaceList) {
     favoritesStore.setConfirmed({ status: "ready", shows: update.shows });
-  } else if (canUpdateList) {
+  } else if (update && confirmed.status === "ready") {
     const saved = update.shows.find((show) => show.id === id) ?? null;
     const mergedShows = applyFavoriteChanges(confirmed.shows, [[id, saved]]);
     favoritesStore.setConfirmed({ ...confirmed, shows: mergedShows });

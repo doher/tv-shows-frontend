@@ -14,6 +14,14 @@ class FavoritesStore {
     return this.savedList;
   }
 
+  get confirmedIds(): ReadonlySet<number> | undefined {
+    if (this.savedList.status !== "ready") {
+      return undefined;
+    }
+
+    return new Set(this.savedList.shows.map((show) => show.id));
+  }
+
   setConfirmed(list: FavoriteState) {
     this.savedList = list;
   }

@@ -9,11 +9,6 @@
   line-height: 1;
 }
 
-.button[aria-disabled="true"] {
-  opacity: 0.6;
-  cursor: default;
-}
-
 @media (pointer: coarse) {
   .button {
     width: 44px;

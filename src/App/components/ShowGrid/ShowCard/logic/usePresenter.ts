@@ -5,11 +5,9 @@ import { useShowPoster } from "./useShowPoster";
 export const usePresenter = ({ show, favoriteActions }: ShowCardProps) => {
   const poster = useShowPoster(show.image?.medium);
   const details = formatShowDetails(show);
-  const isFavorite = favoriteActions.ids.has(show.id);
+  const isFavorite = favoriteActions.isFavorite(show);
   const toggleFavorite = () => {
-    if (favoriteActions.canChange) {
-      favoriteActions.onToggle(show);
-    }
+    favoriteActions.onToggle(show);
   };
 
   return {

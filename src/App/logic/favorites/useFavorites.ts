@@ -4,6 +4,7 @@ import type { FavoritesProps } from "../../Favorites/types";
 import { refreshFavorites } from "../tasks/refreshFavorites";
 import { toggleFavorite } from "../tasks/toggleFavorite";
 import { applyFavoriteChanges } from "./applyFavoriteChanges";
+import { getFavoriteStatus } from "./getFavoriteStatus";
 import { useFavoriteNotice } from "./useFavoriteNotice";
 import { useFavoritesRefresh } from "./useFavoritesRefresh";
 
@@ -31,17 +32,11 @@ export const useFavorites = (): FavoritesProps => {
   };
 
   let list = favoritesStore.confirmed;
-  const ids = new Set<number>();
-  if (list.status === "ready") {
-    const pendingChanges = favoritesStore.changes;
-    if (pendingChanges.size > 0) {
-      const shows = applyFavoriteChanges(list.shows, pendingChanges);
-      list = { ...list, shows };
-    }
-
-    for (const show of list.shows) {
-      ids.add(show.id);
-    }
+  const confirmedIds = favoritesStore.confirmedIds;
+  const changes = favoritesStore.changes;
+  if (list.status === "ready" && changes.size > 0) {
+    const shows = applyFavoriteChanges(list.shows, changes);
+    list = { ...list, shows };
   }
 
   return {
@@ -49,8 +44,7 @@ export const useFavorites = (): FavoritesProps => {
     notice,
     refresh: refreshFavorites,
     favoriteActions: {
-      ids,
-      canChange: list.status === "ready",
+      isFavorite: (show) => getFavoriteStatus(show, confirmedIds, changes),
       onToggle,
     },
   };

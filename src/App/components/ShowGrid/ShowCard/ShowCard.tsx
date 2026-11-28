@@ -5,7 +5,7 @@ import infoStyles from "./ShowCardInfo.module.css";
 import type { ShowCardProps } from "./types";
 
 export const ShowCard = (props: ShowCardProps) => {
-  const { show, favoriteActions } = props;
+  const { show } = props;
   const {
     metadata,
     rating,
@@ -59,7 +59,6 @@ export const ShowCard = (props: ShowCardProps) => {
       <FavoriteButton
         name={show.name}
         isFavorite={isFavorite}
-        canChange={favoriteActions.canChange}
         onToggle={toggleFavorite}
       />
     </li>

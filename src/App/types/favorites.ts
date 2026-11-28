@@ -10,7 +10,6 @@ export type FavoriteState =
     };
 
 export interface FavoriteActions {
-  ids: ReadonlySet<number>;
-  canChange: boolean;
+  isFavorite: (show: Show) => boolean;
   onToggle: (show: Show) => void;
 }
