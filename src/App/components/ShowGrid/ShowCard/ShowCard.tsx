@@ -1,3 +1,4 @@
+import { StarIcon } from "~/ui-kit/StarIcon/StarIcon";
 import { FavoriteButton } from "./FavoriteButton/FavoriteButton";
 import { usePresenter } from "./logic/usePresenter";
 import styles from "./ShowCard.module.css";
@@ -36,9 +37,7 @@ export const ShowCard = (props: ShowCardProps) => {
           )}
           {rating && (
             <span className={styles.rating}>
-              <span className={styles.star} aria-hidden="true">
-                ★
-              </span>
+              <StarIcon variant="filled-amber" />
               <span className={styles.visuallyHidden}>Рейтинг </span>
               {rating}
               <span className={styles.visuallyHidden}> из 10</span>

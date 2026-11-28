@@ -1,4 +1,5 @@
 import { Button } from "~/ui-kit/Button/Button";
+import { StarIcon } from "~/ui-kit/StarIcon/StarIcon";
 import styles from "./FavoritesTrigger.module.css";
 import type { FavoritesTriggerProps } from "./types";
 
@@ -17,9 +18,7 @@ export const FavoritesTrigger = ({
     aria-controls={panelId}
     onClick={onOpen}
   >
-    <span className={styles.star} aria-hidden="true">
-      ★
-    </span>
+    <StarIcon variant="filled-amber" />
     Избранное
     {count !== null && <span className={styles.count}>{count}</span>}
   </Button>

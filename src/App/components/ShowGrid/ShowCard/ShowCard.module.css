@@ -74,10 +74,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.star {
-  color: var(--kadr-amber);
-}
-
 .visuallyHidden {
   position: absolute;
   width: 1px;

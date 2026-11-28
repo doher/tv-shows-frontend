@@ -7,10 +7,6 @@
   font: inherit;
 }
 
-.star {
-  color: var(--kadr-amber);
-}
-
 .count {
   color: var(--kadr-muted);
   font-variant-numeric: tabular-nums;

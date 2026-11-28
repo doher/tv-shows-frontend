@@ -1,4 +1,5 @@
 import { Button } from "~/ui-kit/Button/Button";
+import { StarIcon } from "~/ui-kit/StarIcon/StarIcon";
 import styles from "./FavoriteButton.module.css";
 
 export interface FavoriteButtonProps {
@@ -18,6 +19,6 @@ export const FavoriteButton = ({
     aria-pressed={isFavorite}
     onClick={onToggle}
   >
-    <span aria-hidden="true">{isFavorite ? "★" : "☆"}</span>
+    <StarIcon variant={isFavorite ? "filled" : "outlined"} />
   </Button>
 );
