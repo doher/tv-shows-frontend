@@ -1,6 +1,13 @@
 import { useState } from "react";
 
-export const useShowPoster = (posterUrl: string | undefined) => {
+interface ShowCardPosterPresenter {
+  poster: string | undefined;
+  handlePosterError: () => void;
+}
+
+export const usePresenter = (
+  posterUrl: string | undefined,
+): ShowCardPosterPresenter => {
   const [failedPosterUrl, setFailedPosterUrl] = useState<string>();
 
   const handlePosterError = () => {

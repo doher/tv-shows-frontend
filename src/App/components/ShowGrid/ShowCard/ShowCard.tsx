@@ -1,23 +1,27 @@
-import { StarIcon } from "~/ui-kit/StarIcon/StarIcon";
+import type { Ref } from "react";
+import type { FavoriteActions } from "~/App/types/favorites";
+import type { Show } from "~/App/types/show";
 import { FavoriteButton } from "./FavoriteButton/FavoriteButton";
 import { usePresenter } from "./logic/usePresenter";
 import styles from "./ShowCard.module.css";
-import infoStyles from "./ShowCardInfo.module.css";
-import type { ShowCardProps } from "./types";
+import { ShowCardInfo } from "./ShowCardInfo/ShowCardInfo";
+import { ShowCardPoster } from "./ShowCardPoster/ShowCardPoster";
+import { ShowCardRating } from "./ShowCardRating/ShowCardRating";
 
-export const ShowCard = (props: ShowCardProps) => {
-  const { show } = props;
-  const {
-    metadata,
-    rating,
-    poster,
-    handlePosterError,
-    isFavorite,
-    toggleFavorite,
-  } = usePresenter(props);
+export interface ShowCardProps {
+  ref?: Ref<HTMLLIElement>;
+  show: Show;
+  favoriteActions: FavoriteActions;
+}
+
+export const ShowCard = ({ ref, show, favoriteActions }: ShowCardProps) => {
+  const { metadata, isFavorite, toggleFavorite } = usePresenter(
+    show,
+    favoriteActions,
+  );
 
   return (
-    <li className={styles.root} ref={props.ref}>
+    <li className={styles.root} ref={ref}>
       <a
         className={styles.card}
         href={show.url}
@@ -25,35 +29,10 @@ export const ShowCard = (props: ShowCardProps) => {
         rel="noreferrer"
       >
         <div className={styles.art}>
-          {poster ? (
-            <img
-              className={styles.poster}
-              src={poster}
-              alt=""
-              onError={handlePosterError}
-            />
-          ) : (
-            <span className={styles.sun} aria-hidden="true" />
-          )}
-          {rating && (
-            <span className={styles.rating}>
-              <StarIcon variant="filled-amber" />
-              <span className={styles.visuallyHidden}>Рейтинг </span>
-              {rating}
-              <span className={styles.visuallyHidden}> из 10</span>
-            </span>
-          )}
+          <ShowCardPoster posterUrl={show.image?.medium} />
+          <ShowCardRating value={show.rating.average} />
         </div>
-        <div className={infoStyles.info}>
-          <h3 className={infoStyles.title} title={show.name}>
-            {show.name}
-          </h3>
-          {metadata && (
-            <p className={infoStyles.metadata} title={metadata}>
-              {metadata}
-            </p>
-          )}
-        </div>
+        <ShowCardInfo name={show.name} metadata={metadata} />
       </a>
       <FavoriteButton
         name={show.name}
