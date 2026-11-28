@@ -1,12 +1,21 @@
-import { observer } from "mobx-react-lite";
 import { ClearSearchButton } from "./ClearSearchButton/ClearSearchButton";
 import { usePresenter } from "./logic/usePresenter";
 import styles from "./SearchField.module.css";
 import { SearchIcon } from "./SearchIcon/SearchIcon";
 
-export const SearchField = observer(() => {
-  const { query, inputId, inputRef, isBusy, changeQuery, clearQuery } =
-    usePresenter();
+export interface SearchFieldProps {
+  query: string;
+  isBusy: boolean;
+  onQueryChange: (value: string) => void;
+}
+
+export const SearchField = ({
+  query,
+  isBusy,
+  onQueryChange,
+}: SearchFieldProps) => {
+  const { inputId, inputRef, changeQuery, clearQuery } =
+    usePresenter(onQueryChange);
 
   return (
     <>
@@ -30,4 +39,4 @@ export const SearchField = observer(() => {
       </search>
     </>
   );
-});
+};

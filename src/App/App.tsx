@@ -6,12 +6,12 @@ import { SearchHeader } from "./SearchHeader/SearchHeader";
 import { SearchResults } from "./SearchResults/SearchResults";
 
 export const App = observer(() => {
-  const { favorites } = usePresenter();
+  const { favorites, searchField } = usePresenter();
 
   return (
     <main className={styles.root}>
       <div className={styles.shell}>
-        <SearchHeader>
+        <SearchHeader searchField={searchField}>
           <Favorites {...favorites} />
         </SearchHeader>
         <SearchResults favoriteActions={favorites.favoriteActions} />

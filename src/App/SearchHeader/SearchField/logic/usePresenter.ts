@@ -1,25 +1,28 @@
-import { type ChangeEvent, useId, useRef } from "react";
-import { getPendingSearch } from "~/App/logic/search/getPendingSearch";
-import { searchStore } from "~/App/logic/stores/searchStore";
-import { typeQuery } from "./tasks/typeQuery";
+import { type ChangeEvent, type RefObject, useId, useRef } from "react";
 
-export const usePresenter = () => {
+interface SearchFieldPresenter {
+  inputId: string;
+  inputRef: RefObject<HTMLInputElement | null>;
+  changeQuery: (event: ChangeEvent<HTMLInputElement>) => void;
+  clearQuery: () => void;
+}
+
+export const usePresenter = (
+  onQueryChange: (value: string) => void,
+): SearchFieldPresenter => {
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
-  const { query, search } = searchStore;
 
   const changeQuery = (event: ChangeEvent<HTMLInputElement>) => {
-    void typeQuery(event.currentTarget.value);
+    onQueryChange(event.currentTarget.value);
   };
 
   const clearQuery = () => {
     inputRef.current?.focus();
-    void typeQuery("");
+    onQueryChange("");
   };
 
   return {
-    query,
-    isBusy: getPendingSearch(search, query) !== null,
     inputId,
     inputRef,
     changeQuery,
