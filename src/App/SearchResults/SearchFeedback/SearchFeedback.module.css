@@ -1,3 +1,5 @@
+@value retry: kadr-button-compact;
+
 .message {
   margin: 0;
   color: var(--kadr-muted);
@@ -5,8 +7,4 @@
 
 .error .message {
   margin-bottom: 10px;
-}
-
-.retry {
-  composes: kadr-button-compact from global;
 }
