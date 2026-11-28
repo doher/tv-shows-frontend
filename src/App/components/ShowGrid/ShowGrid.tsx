@@ -1,6 +1,15 @@
+import type { RefCallback } from "react";
+import type { FavoriteActions } from "~/App/types/favorites";
+import type { Show } from "~/App/types/show";
 import { ShowCard } from "./ShowCard/ShowCard";
 import styles from "./ShowGrid.module.css";
-import type { ShowGridProps } from "./types";
+
+export interface ShowGridProps {
+  label: string;
+  shows: readonly Show[];
+  favoriteActions: FavoriteActions;
+  cardRef?: RefCallback<HTMLLIElement>;
+}
 
 export const ShowGrid = ({
   label,
