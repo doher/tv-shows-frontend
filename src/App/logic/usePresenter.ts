@@ -1,4 +1,4 @@
-import type { FavoritesProps } from "../Favorites/types";
+import type { FavoritesProps } from "../Favorites/Favorites";
 import type { SearchFieldProps } from "../SearchHeader/SearchField/SearchField";
 import type { SearchResultsProps } from "../SearchResults/SearchResults";
 import { useFavorites } from "./favorites/useFavorites";

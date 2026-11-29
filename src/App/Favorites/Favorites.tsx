@@ -1,39 +1,47 @@
+import type { FavoriteActions, FavoriteState } from "~/App/types/favorites";
 import { Toast } from "~/ui-kit/Toast/Toast";
+import type { ToastMessage } from "~/ui-kit/Toast/types";
 import styles from "./Favorites.module.css";
-import { FavoritesHeader } from "./FavoritesHeader/FavoritesHeader";
-import { FavoritesList } from "./FavoritesList/FavoritesList";
+import { FavoritesDrawer } from "./FavoritesDrawer/FavoritesDrawer";
 import { FavoritesTrigger } from "./FavoritesTrigger/FavoritesTrigger";
 import { usePresenter } from "./logic/usePresenter";
-import type { FavoritesProps } from "./types";
 
-export const Favorites = (props: FavoritesProps) => {
-  const { count, list, dialog, focus, open, retry } = usePresenter(props);
+export interface FavoritesProps {
+  list: FavoriteState;
+  favoriteActions: FavoriteActions;
+  notice: ToastMessage | null;
+  refresh: () => void;
+}
+
+export const Favorites = ({
+  list,
+  favoriteActions,
+  notice,
+  refresh,
+}: FavoritesProps) => {
+  const { trigger, drawer, panelId, isOpen, open, close } =
+    usePresenter(refresh);
+  const count = list.status === "ready" ? list.shows.length : null;
 
   return (
-    <>
+    <div className={styles.root}>
       <FavoritesTrigger
-        ref={dialog.trigger}
+        ref={trigger}
         count={count}
-        isOpen={dialog.isOpen}
-        panelId={dialog.panelId}
+        isOpen={isOpen}
+        panelId={panelId}
         onOpen={open}
       />
-      <Toast notice={dialog.isOpen ? null : props.notice} />
-      <dialog
-        className={styles.drawer}
-        ref={dialog.ref}
-        id={dialog.panelId}
-        aria-labelledby={dialog.titleId}
-        closedby="any"
-        onClose={dialog.handleClose}
-      >
-        <FavoritesHeader
-          titleId={dialog.titleId}
-          closeButtonRef={focus.closeButton}
-        />
-        <FavoritesList {...list} cardRef={focus.cardRef} onRetry={retry} />
-        <Toast notice={props.notice} />
-      </dialog>
-    </>
+      <Toast notice={isOpen ? null : notice} />
+      <FavoritesDrawer
+        ref={drawer}
+        panelId={panelId}
+        onClose={close}
+        list={list}
+        favoriteActions={favoriteActions}
+        notice={notice}
+        refresh={refresh}
+      />
+    </div>
   );
 };

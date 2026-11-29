@@ -1,6 +1,11 @@
-import { useCallback, useRef } from "react";
+import { type RefCallback, type RefObject, useCallback, useRef } from "react";
 
-export const useRemovedCardFocus = () => {
+interface RemovedCardFocus {
+  closeButton: RefObject<HTMLButtonElement | null>;
+  cardRef: RefCallback<HTMLLIElement>;
+}
+
+export const useRemovedCardFocus = (): RemovedCardFocus => {
   const closeButton = useRef<HTMLButtonElement>(null);
   const cardRef = useCallback((card: HTMLLIElement | null) => {
     if (!card) {

@@ -1,7 +1,15 @@
+import type { Ref } from "react";
 import { Button } from "~/ui-kit/Button/Button";
 import { StarIcon } from "~/ui-kit/StarIcon/StarIcon";
 import styles from "./FavoritesTrigger.module.css";
-import type { FavoritesTriggerProps } from "./types";
+
+interface FavoritesTriggerProps {
+  ref: Ref<HTMLButtonElement>;
+  count: number | null;
+  isOpen: boolean;
+  panelId: string;
+  onOpen: () => void;
+}
 
 export const FavoritesTrigger = ({
   ref,

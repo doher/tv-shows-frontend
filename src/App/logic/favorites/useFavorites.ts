@@ -1,6 +1,6 @@
 import { favoritesStore } from "~/App/logic/stores/favoritesStore";
 import type { Show } from "~/App/types/show";
-import type { FavoritesProps } from "../../Favorites/types";
+import type { FavoritesProps } from "../../Favorites/Favorites";
 import { refreshFavorites } from "../tasks/refreshFavorites";
 import { toggleFavorite } from "../tasks/toggleFavorite";
 import { applyFavoriteChanges } from "./applyFavoriteChanges";

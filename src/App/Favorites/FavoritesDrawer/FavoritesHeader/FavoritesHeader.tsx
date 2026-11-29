@@ -1,6 +1,11 @@
+import type { Ref } from "react";
 import { Button } from "~/ui-kit/Button/Button";
 import styles from "./FavoritesHeader.module.css";
-import type { FavoritesHeaderProps } from "./types";
+
+export interface FavoritesHeaderProps {
+  titleId: string;
+  closeButtonRef: Ref<HTMLButtonElement>;
+}
 
 export const FavoritesHeader = ({
   titleId,

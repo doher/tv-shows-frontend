@@ -1,0 +1,61 @@
+:global(html):has(.drawer[open]) {
+  --kadr-scroll-lock-offset: var(--favorites-scrollbar-width);
+  overflow: hidden;
+  padding-inline-end: var(--kadr-scroll-lock-offset);
+}
+
+.drawer {
+  --drawer-width: min(460px, 100%);
+  position: fixed;
+  inset: 0 calc(0px - var(--drawer-width)) 0 auto;
+  width: var(--drawer-width);
+  flex-direction: column;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-inline-start: 1px solid var(--kadr-line);
+  background: var(--kadr-bg);
+  color: var(--kadr-text);
+  box-shadow: -12px 0 44px #08040e70;
+  transition:
+    right 220ms ease-out,
+    display 220ms allow-discrete,
+    overlay 220ms allow-discrete;
+}
+
+.drawer[open] {
+  display: flex;
+  right: 0;
+}
+
+.drawer::backdrop {
+  background-color: transparent;
+  transition:
+    background-color 220ms ease,
+    display 220ms allow-discrete,
+    overlay 220ms allow-discrete;
+}
+
+.drawer[open]::backdrop {
+  background-color: #09050fb8;
+}
+
+@starting-style {
+  .drawer[open] {
+    right: calc(0px - var(--drawer-width));
+  }
+  .drawer[open]::backdrop {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawer::backdrop {
+    transition: none;
+  }
+}
