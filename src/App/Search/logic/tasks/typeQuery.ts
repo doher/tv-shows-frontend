@@ -1,13 +1,10 @@
-import type { SearchOutcome } from "~/api/types";
 import { searchRequests } from "../searchRequests";
 import { getPendingSearch } from "../selectors/getPendingSearch";
 import { searchStore } from "../stores/searchStore";
 import { resetSearch } from "./resetSearch";
 import { searchShows } from "./searchShows";
 
-export const typeQuery = (
-  value: string,
-): Promise<SearchOutcome | null> | undefined => {
+export const typeQuery = (value: string): Promise<void> | undefined => {
   const previousQuery = searchStore.query.trim();
   const query = value.trim();
 

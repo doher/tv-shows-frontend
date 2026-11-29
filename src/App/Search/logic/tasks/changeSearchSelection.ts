@@ -1,4 +1,3 @@
-import type { SearchOutcome } from "~/api/types";
 import type { SuccessfulSearch } from "../../types";
 import { searchRequests } from "../searchRequests";
 import { getDisplayedSearch } from "../selectors/getDisplayedSearch";
@@ -12,7 +11,7 @@ type Selection = { genre: string | null } | { page: number };
 export const changeSearchSelection = (
   selection: Selection,
   displayed: SuccessfulSearch,
-): Promise<SearchOutcome | null> | undefined => {
+): Promise<void> | undefined => {
   const { search, query } = searchStore;
   const current = getDisplayedSearch(search, query);
   if (displayed !== getSelectableResults(current, query)) {
