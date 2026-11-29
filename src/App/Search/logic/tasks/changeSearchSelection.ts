@@ -11,7 +11,7 @@ type Selection = { genre: string | null } | { page: number };
 export const changeSearchSelection = (
   selection: Selection,
   displayed: SuccessfulSearch,
-): Promise<void> | undefined => {
+): void => {
   const { search, query } = searchStore;
   const current = getDisplayedSearch(search, query);
   if (displayed !== getSelectableResults(current, query)) {
@@ -38,7 +38,7 @@ export const changeSearchSelection = (
     return;
   }
 
-  return searchShows({
+  void searchShows({
     query: displayed.request.query,
     genre: nextGenre,
     page: nextPage,

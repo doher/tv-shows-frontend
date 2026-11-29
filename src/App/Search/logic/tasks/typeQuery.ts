@@ -4,7 +4,7 @@ import { searchStore } from "../stores/searchStore";
 import { resetSearch } from "./resetSearch";
 import { searchShows } from "./searchShows";
 
-export const typeQuery = (value: string): Promise<void> | undefined => {
+export const typeQuery = (value: string): void => {
   const previousQuery = searchStore.query.trim();
   const query = value.trim();
 
@@ -23,7 +23,9 @@ export const typeQuery = (value: string): Promise<void> | undefined => {
   const pending = getPendingSearch(search, query);
 
   if (pending) {
-    return searchShows(pending.request);
+    void searchShows(pending.request);
+
+    return;
   }
 
   const isCurrentQuery =
