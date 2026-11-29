@@ -6,7 +6,7 @@ import { SearchHeader } from "./SearchHeader/SearchHeader";
 import { SearchResults } from "./SearchResults/SearchResults";
 
 export const App = observer(() => {
-  const { favorites, searchField } = usePresenter();
+  const { favorites, searchField, searchResults } = usePresenter();
 
   return (
     <main className={styles.root}>
@@ -14,7 +14,7 @@ export const App = observer(() => {
         <SearchHeader searchField={searchField}>
           <Favorites {...favorites} />
         </SearchHeader>
-        <SearchResults favoriteActions={favorites.favoriteActions} />
+        <SearchResults {...searchResults} />
       </div>
     </main>
   );

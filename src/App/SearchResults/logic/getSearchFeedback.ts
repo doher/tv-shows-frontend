@@ -1,13 +1,13 @@
 import type { Ref } from "react";
-import type { CompletedSearch } from "~/App/types/search";
+import type { SearchOutcome } from "~/App/types/search";
 import type { SearchFeedbackProps } from "../SearchFeedback/SearchFeedback";
 
 export const getSearchFeedback = (
-  search: CompletedSearch | null,
+  search: SearchOutcome,
   retryButton: Ref<HTMLButtonElement>,
   onRetry?: () => void,
 ): SearchFeedbackProps | null => {
-  if (search?.status === "error") {
+  if (search.status === "error") {
     const message =
       search.errorReason === "rateLimited"
         ? "Слишком много запросов. Попробуйте через несколько секунд."
@@ -16,10 +16,7 @@ export const getSearchFeedback = (
     return { kind: "error", message, retryButton, onRetry };
   }
 
-  const hasEmptyResults =
-    search?.status === "success" && search.results.resultRange.total === 0;
-
-  if (hasEmptyResults) {
+  if (search.results.resultRange.total === 0) {
     return {
       kind: "status",
       message: "Ничего не найдено. Попробуйте другое название.",

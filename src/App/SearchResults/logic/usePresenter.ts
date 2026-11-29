@@ -1,48 +1,46 @@
 import type { RefObject } from "react";
-import { getDisplayedSearch } from "~/App/logic/search/getDisplayedSearch";
-import { getPendingSearch } from "~/App/logic/search/getPendingSearch";
-import { searchStore } from "~/App/logic/stores/searchStore";
-import type { CompletedSearch } from "~/App/types/search";
+import type { SearchPage } from "~/App/types/search";
+import type { PaginationProps } from "../Pagination/Pagination";
 import type { SearchFeedbackProps } from "../SearchFeedback/SearchFeedback";
+import type { SearchResultsProps } from "../SearchResults";
 import { getSearchFeedback } from "./getSearchFeedback";
-import { getSelectableResults } from "./getSelectableResults";
-import { changeSearchSelection } from "./tasks/changeSearchSelection";
-import { retrySearch } from "./tasks/retrySearch";
 import { useRetryFocus } from "./useRetryFocus";
 
 interface SearchResultsPresenter {
-  search: CompletedSearch | null;
   heading: RefObject<HTMLHeadingElement | null>;
-  isBusy: boolean;
-  selectGenre?: (genre: string | null) => void;
-  selectPage?: (page: number) => void;
+  matches: SearchPage | null;
+  pagination: PaginationProps | null;
   feedback: SearchFeedbackProps | null;
 }
 
-export const usePresenter = (): SearchResultsPresenter => {
-  const { search, query } = searchStore;
-  const displayed = getDisplayedSearch(search, query);
-  const isBusy = getPendingSearch(search, query) !== null;
-  const { heading, retryButton, retry } = useRetryFocus(
-    search.status,
-    retrySearch,
-  );
-  const onRetry = isBusy ? undefined : retry;
-  const feedback = getSearchFeedback(displayed, retryButton, onRetry);
-  const selectable = getSelectableResults(search, query);
-  const selectGenre = selectable
-    ? (genre: string | null) => changeSearchSelection({ genre }, selectable)
-    : undefined;
-  const selectPage = selectable
-    ? (page: number) => changeSearchSelection({ page }, selectable)
-    : undefined;
+export const usePresenter = ({
+  displayed,
+  requestStatus,
+  isBusy,
+  onRetry,
+  onSelectPage,
+}: Pick<
+  SearchResultsProps,
+  "displayed" | "requestStatus" | "isBusy" | "onRetry" | "onSelectPage"
+>): SearchResultsPresenter | null => {
+  const { heading, retryButton, retry } = useRetryFocus(requestStatus, onRetry);
+
+  if (!displayed) {
+    return null;
+  }
+
+  const results = displayed.status === "success" ? displayed.results : null;
+  const matches = results && results.resultRange.total > 0 ? results : null;
+  const handleRetry = isBusy ? undefined : retry;
+  const feedback = getSearchFeedback(displayed, retryButton, handleRetry);
+  const pagination = results
+    ? { page: results.page, pageCount: results.pageCount, onSelectPage }
+    : null;
 
   return {
-    search: displayed,
     heading,
-    isBusy,
-    selectGenre,
-    selectPage,
+    matches,
+    pagination,
     feedback,
   };
 };

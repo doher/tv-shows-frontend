@@ -1,70 +1,71 @@
-import { observer } from "mobx-react-lite";
+import type { FavoriteActions } from "~/App/types/favorites";
+import type { SearchOutcome, SearchState } from "~/App/types/search";
 import { ShowGrid } from "../components/ShowGrid/ShowGrid";
 import { GenreFilters } from "./GenreFilters/GenreFilters";
 import { usePresenter } from "./logic/usePresenter";
 import { Pagination } from "./Pagination/Pagination";
 import { SearchFeedback } from "./SearchFeedback/SearchFeedback";
 import styles from "./SearchResults.module.css";
-import type { SearchResultsProps } from "./types";
+import { SearchResultsFooter } from "./SearchResultsFooter/SearchResultsFooter";
+import { SearchResultsHeader } from "./SearchResultsHeader/SearchResultsHeader";
 
-export const SearchResults = observer(
-  ({ favoriteActions }: SearchResultsProps) => {
-    const { search, heading, feedback, isBusy, selectGenre, selectPage } =
-      usePresenter();
-    if (!search) {
-      return null;
-    }
+const RESULTS_TITLE_ID = "results-title";
 
-    const results = search.status === "success" ? search.results : null;
-    const range = results?.resultRange;
+export interface SearchResultsProps {
+  displayed: SearchOutcome | null;
+  requestStatus: SearchState["status"];
+  isBusy: boolean;
+  onRetry: () => void;
+  onSelectGenre?: (genre: string | null) => void;
+  onSelectPage?: (page: number) => void;
+  favoriteActions: FavoriteActions;
+}
 
-    return (
-      <section
-        className={styles.root}
-        aria-labelledby="results-title"
-        aria-busy={isBusy}
-      >
-        <div className={styles.heading}>
-          <h2 id="results-title" ref={heading} tabIndex={-1}>
-            Результаты
-          </h2>
-          <p className={styles.count} role="status">
-            {range &&
-              range.total > 0 &&
-              `${range.first}–${range.last} из ${range.total}`}
-          </p>
-        </div>
+export const SearchResults = ({
+  favoriteActions,
+  onSelectGenre,
+  ...search
+}: SearchResultsProps) => {
+  const presentation = usePresenter(search);
 
-        {feedback !== null && <SearchFeedback {...feedback} />}
+  if (!presentation) {
+    return null;
+  }
 
-        {results && results.resultRange.total > 0 && (
-          <>
-            <GenreFilters
-              genres={results.genres}
-              selectedGenre={results.selectedGenre}
-              onSelectGenre={selectGenre}
-            />
-            <ShowGrid
-              label="Найденные сериалы"
-              shows={results.shows}
-              favoriteActions={favoriteActions}
-            />
-          </>
-        )}
+  const { heading, feedback, matches, pagination } = presentation;
 
-        <footer className={styles.footer}>
-          {results && (
-            <Pagination
-              page={results.page}
-              pageCount={results.pageCount}
-              onSelectPage={selectPage}
-            />
-          )}
-          <a href="https://www.tvmaze.com/" target="_blank" rel="noreferrer">
-            Данные TVmaze <span aria-hidden="true">↗</span>
-          </a>
-        </footer>
-      </section>
-    );
-  },
-);
+  return (
+    <section
+      className={styles.root}
+      aria-labelledby={RESULTS_TITLE_ID}
+      aria-busy={search.isBusy}
+    >
+      <SearchResultsHeader
+        titleId={RESULTS_TITLE_ID}
+        headingRef={heading}
+        range={matches?.resultRange ?? null}
+      />
+
+      {feedback !== null && <SearchFeedback {...feedback} />}
+
+      {matches && (
+        <>
+          <GenreFilters
+            genres={matches.genres}
+            selectedGenre={matches.selectedGenre}
+            onSelectGenre={onSelectGenre}
+          />
+          <ShowGrid
+            label="Найденные сериалы"
+            shows={matches.shows}
+            favoriteActions={favoriteActions}
+          />
+        </>
+      )}
+
+      <SearchResultsFooter>
+        {pagination && <Pagination {...pagination} />}
+      </SearchResultsFooter>
+    </section>
+  );
+};
