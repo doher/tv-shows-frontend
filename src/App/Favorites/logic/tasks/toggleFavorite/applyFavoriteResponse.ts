@@ -16,7 +16,7 @@ export const applyFavoriteResponse = ({
   shouldFavorite,
   confirmedAtSend,
   update,
-}: FavoriteResponse): FavoriteChangeResult => {
+}: FavoriteResponse): FavoriteChangeResult | "superseded" => {
   const { confirmed, changes } = favoritesStore;
   const canReplaceList =
     confirmed.status !== "ready" || confirmed.shows === confirmedAtSend;
@@ -31,11 +31,13 @@ export const applyFavoriteResponse = ({
   }
 
   const latestFavorite = changes.get(id) !== null;
-  if (latestFavorite === shouldFavorite) {
-    const remaining = new Map(changes);
-    remaining.delete(id);
-    favoritesStore.setChanges(remaining);
+  if (latestFavorite !== shouldFavorite) {
+    return "superseded";
   }
+
+  const remaining = new Map(changes);
+  remaining.delete(id);
+  favoritesStore.setChanges(remaining);
 
   if (!update) {
     return "failed";

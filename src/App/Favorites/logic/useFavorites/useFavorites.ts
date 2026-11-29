@@ -1,4 +1,5 @@
 import type { FavoritesData } from "../../types";
+import { getConfirmedFavoriteIds } from "../selectors/getConfirmedFavoriteIds";
 import { getFavoriteStatus } from "../selectors/getFavoriteStatus";
 import { favoritesStore } from "../stores/favoritesStore";
 import { refreshFavorites } from "../tasks/refreshFavorites";
@@ -11,7 +12,8 @@ export const useFavorites = (): FavoritesData => {
   useFavoritesRefresh();
   const { notice, showNotice } = useFavoriteNotice();
 
-  const { confirmed, confirmedIds, changes } = favoritesStore;
+  const { confirmed, changes } = favoritesStore;
+  const confirmedIds = getConfirmedFavoriteIds(confirmed);
   const list = getDisplayedFavorites(confirmed, changes);
 
   return {
