@@ -1,4 +1,5 @@
-import type { SearchOutcome, SuccessfulSearch } from "~/App/types/search";
+import type { SuccessfulSearch } from "~/App/types/search";
+import type { SearchOutcome } from "~/api/types";
 import { getDisplayedSearch } from "../search/getDisplayedSearch";
 import { getPendingSearch } from "../search/getPendingSearch";
 import { getSelectableResults } from "../search/getSelectableResults";

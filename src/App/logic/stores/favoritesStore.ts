@@ -1,6 +1,6 @@
 import { makeAutoObservable } from "mobx";
 import type { FavoriteState } from "~/App/types/favorites";
-import type { Show } from "~/App/types/show";
+import type { Show } from "~/api/types";
 
 class FavoritesStore {
   private savedList: FavoriteState = { status: "loading" };

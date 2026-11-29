@@ -1,4 +1,4 @@
-import type { SearchOutcome } from "~/App/types/search";
+import type { SearchOutcome } from "~/api/types";
 import { searchStore } from "../stores/searchStore";
 import { searchShows } from "./searchShows";
 

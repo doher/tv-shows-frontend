@@ -1,4 +1,4 @@
-import type { SearchRequest } from "~/App/types/search";
+import type { SearchRequest } from "~/api/types";
 
 export const replaceSearchUrl = ({ query, genre, page }: SearchRequest) => {
   const currentHref = location.href;

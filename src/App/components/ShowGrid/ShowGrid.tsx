@@ -1,6 +1,6 @@
 import type { RefCallback } from "react";
 import type { FavoriteActions } from "~/App/types/favorites";
-import type { Show } from "~/App/types/show";
+import type { Show } from "~/api/types";
 import { ShowCard } from "./ShowCard/ShowCard";
 import styles from "./ShowGrid.module.css";
 

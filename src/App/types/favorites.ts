@@ -1,4 +1,4 @@
-import type { Show } from "./show";
+import type { Show } from "~/api/types";
 
 export type FavoriteState =
   | { status: "loading" }

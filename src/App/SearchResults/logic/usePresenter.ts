@@ -1,5 +1,5 @@
 import type { RefObject } from "react";
-import type { SearchPage } from "~/App/types/search";
+import type { SearchPage } from "~/api/types";
 import type { PaginationProps } from "../Pagination/Pagination";
 import type { SearchFeedbackProps } from "../SearchFeedback/SearchFeedback";
 import type { SearchResultsProps } from "../SearchResults";

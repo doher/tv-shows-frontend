@@ -1,9 +1,9 @@
 import { action, runInAction } from "mobx";
-import { favoritesStore } from "~/App/logic/stores/favoritesStore";
 import type { FavoriteState } from "~/App/types/favorites";
-import type { Show } from "~/App/types/show";
-import { getFavoriteShows } from "../api/getFavoriteShows";
+import { apiService } from "~/api";
+import type { Show } from "~/api/types";
 import { favoritesRequests } from "../favorites/favoritesRequests";
+import { favoritesStore } from "../stores/favoritesStore";
 
 type RefreshFavoritesResult =
   | { status: "success"; shows: readonly Show[] }
@@ -22,7 +22,7 @@ export const refreshFavorites = action(
       favoritesStore.setConfirmed({ status: "loading" });
     }
 
-    const shows = await getFavoriteShows(signal);
+    const shows = await apiService.getFavoriteShows(signal);
     if (!favoritesRequests.finish(signal)) {
       return { status: "cancelled" };
     }

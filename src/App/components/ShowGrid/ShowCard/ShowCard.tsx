@@ -1,6 +1,6 @@
 import type { Ref } from "react";
 import type { FavoriteActions } from "~/App/types/favorites";
-import type { Show } from "~/App/types/show";
+import type { Show } from "~/api/types";
 import { FavoriteButton } from "./FavoriteButton/FavoriteButton";
 import { usePresenter } from "./logic/usePresenter";
 import styles from "./ShowCard.module.css";

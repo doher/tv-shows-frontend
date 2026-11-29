@@ -1,5 +1,5 @@
 import type { FavoriteActions } from "~/App/types/favorites";
-import type { Show } from "~/App/types/show";
+import type { Show } from "~/api/types";
 import { formatShowMetadata } from "./formatShowMetadata";
 
 interface ShowCardPresenter {

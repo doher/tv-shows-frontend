@@ -1,7 +1,7 @@
 import type { RefCallback } from "react";
 import { ShowGrid } from "~/App/components/ShowGrid/ShowGrid";
 import type { FavoriteActions } from "~/App/types/favorites";
-import type { Show } from "~/App/types/show";
+import type { Show } from "~/api/types";
 import { FeedbackMessage } from "~/ui-kit/FeedbackMessage/FeedbackMessage";
 import styles from "./FavoritesList.module.css";
 import {

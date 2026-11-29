@@ -1,8 +1,8 @@
 import { autorun } from "mobx";
 import { useLayoutEffect } from "react";
-import { searchStore } from "~/App/logic/stores/searchStore";
-import { resetSearch } from "~/App/logic/tasks/resetSearch";
-import { searchShows } from "~/App/logic/tasks/searchShows";
+import { searchStore } from "../../stores/searchStore";
+import { resetSearch } from "../../tasks/resetSearch";
+import { searchShows } from "../../tasks/searchShows";
 import { getSearchUrlRequest } from "./getSearchUrlRequest";
 import { readSearchUrl } from "./readSearchUrl";
 import { replaceSearchUrl } from "./replaceSearchUrl";

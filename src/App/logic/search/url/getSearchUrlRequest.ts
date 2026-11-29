@@ -1,4 +1,5 @@
-import type { SearchRequest, SearchState } from "~/App/types/search";
+import type { SearchState } from "~/App/types/search";
+import type { SearchRequest } from "~/api/types";
 
 export const getSearchUrlRequest = (search: SearchState): SearchRequest => {
   if (search.status === "idle") {

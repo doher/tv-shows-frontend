@@ -1,4 +1,4 @@
-import type { Show } from "~/App/types/show";
+import type { Show } from "~/api/types";
 
 export const applyFavoriteChanges = (
   shows: readonly Show[],

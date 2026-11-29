@@ -1,6 +1,6 @@
 import { runInAction } from "mobx";
-import { searchRequests } from "~/App/logic/search/searchRequests";
-import { searchStore } from "~/App/logic/stores/searchStore";
+import { searchRequests } from "../search/searchRequests";
+import { searchStore } from "../stores/searchStore";
 
 export const resetSearch = (query = "") => {
   searchRequests.cancel();

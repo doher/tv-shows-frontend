@@ -1,7 +1,6 @@
-import { favoritesStore } from "~/App/logic/stores/favoritesStore";
-import type { Show } from "~/App/types/show";
-import type { FavoriteUpdate } from "../api/setFavorite";
-import { applyFavoriteChanges } from "./applyFavoriteChanges";
+import type { FavoriteUpdate, Show } from "~/api/types";
+import { applyFavoriteChanges } from "../../favorites/applyFavoriteChanges";
+import { favoritesStore } from "../../stores/favoritesStore";
 
 interface FavoriteResponse {
   id: number;

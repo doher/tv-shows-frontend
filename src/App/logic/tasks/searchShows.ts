@@ -1,8 +1,8 @@
-import { searchStore } from "~/App/logic/stores/searchStore";
-import type { SearchRequest } from "~/App/types/search";
-import { getSearchPage } from "../api/getSearchPage";
+import { apiService } from "~/api";
+import type { SearchRequest } from "~/api/types";
 import { getDisplayedSearch } from "../search/getDisplayedSearch";
 import { searchRequests } from "../search/searchRequests";
+import { searchStore } from "../stores/searchStore";
 
 export const searchShows = async (request: SearchRequest) => {
   const { query, search } = searchStore;
@@ -17,7 +17,7 @@ export const searchShows = async (request: SearchRequest) => {
     previous: getDisplayedSearch(search, query),
   });
 
-  const result = await getSearchPage(request, signal);
+  const result = await apiService.getSearchPage(request, signal);
   if (signal.aborted) {
     return null;
   }

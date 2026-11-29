@@ -1,5 +1,6 @@
 import type { FavoriteActions } from "~/App/types/favorites";
-import type { SearchOutcome, SearchState } from "~/App/types/search";
+import type { SearchState } from "~/App/types/search";
+import type { SearchOutcome } from "~/api/types";
 import { ShowGrid } from "../components/ShowGrid/ShowGrid";
 import { GenreFilters } from "./GenreFilters/GenreFilters";
 import { usePresenter } from "./logic/usePresenter";
