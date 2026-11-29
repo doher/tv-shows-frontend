@@ -1,6 +1,6 @@
-import type { FavoriteState } from "~/App/types/favorites";
 import { Button } from "~/ui-kit/Button/Button";
 import { FeedbackMessage } from "~/ui-kit/FeedbackMessage/FeedbackMessage";
+import type { FavoriteState } from "../../../types";
 import styles from "./FavoritesLoadStatus.module.css";
 
 export interface FavoritesLoadStatusProps {

@@ -36,9 +36,3 @@
 .root *::after {
   box-sizing: border-box;
 }
-
-.shell {
-  max-width: 1100px;
-  margin-inline: auto;
-  padding: 0 clamp(16px, 5.4vw, 58px) 24px;
-}

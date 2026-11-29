@@ -1,5 +1,5 @@
 import type { Ref } from "react";
-import type { FavoriteActions } from "~/App/types/favorites";
+import type { FavoriteActions } from "~/App/Favorites/types";
 import type { Show } from "~/api/types";
 import { FavoriteButton } from "./FavoriteButton/FavoriteButton";
 import { usePresenter } from "./logic/usePresenter";

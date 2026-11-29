@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { FavoriteActions } from "~/App/types/favorites";
 import type { Show } from "~/api/types";
+import type { FavoriteActions } from "../../types";
 
 interface RetainedFavorites {
   visibleShows: readonly Show[] | null;

@@ -3,7 +3,7 @@ import { Button } from "~/ui-kit/Button/Button";
 import { StarIcon } from "~/ui-kit/StarIcon/StarIcon";
 import styles from "./FavoritesTrigger.module.css";
 
-interface FavoritesTriggerProps {
+export interface FavoritesTriggerProps {
   ref: Ref<HTMLButtonElement>;
   count: number | null;
   isOpen: boolean;

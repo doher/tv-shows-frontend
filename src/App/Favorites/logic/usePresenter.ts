@@ -1,16 +1,20 @@
-import { type RefObject, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
+import type { ToastMessage } from "~/ui-kit/Toast/types";
+import type { FavoritesDrawerProps } from "../FavoritesDrawer/FavoritesDrawer";
 import type { FavoritesDrawerHandle } from "../FavoritesDrawer/types";
+import type { FavoritesTriggerProps } from "../FavoritesTrigger/FavoritesTrigger";
+import type { FavoriteActions } from "../types";
+import { useFavorites } from "./useFavorites/useFavorites";
 
 interface FavoritesPresenter {
-  trigger: RefObject<HTMLButtonElement | null>;
-  drawer: RefObject<FavoritesDrawerHandle | null>;
-  panelId: string;
-  isOpen: boolean;
-  open: () => void;
-  close: () => void;
+  favoriteActions: FavoriteActions;
+  trigger: FavoritesTriggerProps;
+  drawer: FavoritesDrawerProps;
+  notice: ToastMessage | null;
 }
 
-export const usePresenter = (refresh: () => void): FavoritesPresenter => {
+export const usePresenter = (): FavoritesPresenter => {
+  const favorites = useFavorites();
   const trigger = useRef<HTMLButtonElement>(null);
   const drawer = useRef<FavoritesDrawerHandle>(null);
   const panelId = useId();
@@ -19,7 +23,7 @@ export const usePresenter = (refresh: () => void): FavoritesPresenter => {
   const open = () => {
     drawer.current?.open();
     setIsOpen(true);
-    refresh();
+    favorites.refresh();
   };
 
   const close = () => {
@@ -27,5 +31,13 @@ export const usePresenter = (refresh: () => void): FavoritesPresenter => {
     trigger.current?.focus({ preventScroll: true });
   };
 
-  return { trigger, drawer, panelId, isOpen, open, close };
+  const count =
+    favorites.list.status === "ready" ? favorites.list.shows.length : null;
+
+  return {
+    favoriteActions: favorites.favoriteActions,
+    trigger: { ref: trigger, count, isOpen, panelId, onOpen: open },
+    drawer: { ...favorites, ref: drawer, panelId, onClose: close },
+    notice: isOpen ? null : favorites.notice,
+  };
 };

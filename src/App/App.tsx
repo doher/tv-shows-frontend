@@ -1,21 +1,13 @@
-import { observer } from "mobx-react-lite";
 import styles from "./App.module.css";
 import { Favorites } from "./Favorites/Favorites";
-import { usePresenter } from "./logic/usePresenter";
-import { SearchHeader } from "./SearchHeader/SearchHeader";
-import { SearchResults } from "./SearchResults/SearchResults";
+import { Search } from "./Search/Search";
 
-export const App = observer(() => {
-  const { favorites, searchField, searchResults } = usePresenter();
-
-  return (
-    <main className={styles.root}>
-      <div className={styles.shell}>
-        <SearchHeader searchField={searchField}>
-          <Favorites {...favorites} />
-        </SearchHeader>
-        <SearchResults {...searchResults} />
-      </div>
-    </main>
-  );
-});
+export const App = () => (
+  <main className={styles.root}>
+    <Favorites>
+      {({ favoriteActions, panel }) => (
+        <Search favoriteActions={favoriteActions}>{panel}</Search>
+      )}
+    </Favorites>
+  </main>
+);

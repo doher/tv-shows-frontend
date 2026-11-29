@@ -1,4 +1,4 @@
-import type { FavoriteActions } from "~/App/types/favorites";
+import type { FavoriteActions } from "~/App/Favorites/types";
 import type { Show } from "~/api/types";
 import { formatShowMetadata } from "./formatShowMetadata";
 
