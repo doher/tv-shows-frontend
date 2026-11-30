@@ -1,10 +1,8 @@
-import type { Show } from "../types";
+import type { ApiResponse, FavoriteList } from "../types";
 import { request } from "./request";
 
-export const getFavoriteShows = async (
+export const getFavoriteShows = (
   signal: AbortSignal,
-): Promise<Show[] | null> => {
-  const response = await request<{ shows: Show[] }>("/favorites", { signal });
-
-  return response.ok ? response.data.shows : null;
-};
+  token: string,
+): Promise<ApiResponse<FavoriteList>> =>
+  request("/favorites", { signal }, token);

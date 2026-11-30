@@ -6,6 +6,7 @@ const HTTP_TOO_MANY_REQUESTS = 429;
 export const getSearchPage = async (
   { query, genre, page }: SearchRequest,
   signal: AbortSignal,
+  token?: string,
 ): Promise<SearchOutcome> => {
   const params = new URLSearchParams({ q: query, page: String(page) });
 
@@ -13,7 +14,11 @@ export const getSearchPage = async (
     params.set("genre", genre);
   }
 
-  const response = await request<SearchPage>(`/shows?${params}`, { signal });
+  const response = await request<SearchPage>(
+    `/shows?${params}`,
+    { signal },
+    token,
+  );
 
   if (response.ok) {
     return { status: "success", results: response.data };

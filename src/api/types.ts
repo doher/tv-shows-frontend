@@ -1,3 +1,14 @@
+export const HTTP_UNAUTHORIZED = 401;
+
+export type ApiResponse<T> =
+  | { ok: true; data: T }
+  | { ok: false; status?: number };
+
+export type Session = {
+  email: string;
+  token: string;
+};
+
 export type Show = {
   id: number;
   isFavorite: boolean;
@@ -36,7 +47,10 @@ export type SearchOutcome =
   | { status: "success"; results: SearchPage }
   | { status: "error"; errorReason: SearchErrorReason };
 
-export type FavoriteUpdate = {
+export interface FavoriteList {
   shows: Show[];
+}
+
+export interface FavoriteUpdate extends FavoriteList {
   changed: boolean;
-};
+}

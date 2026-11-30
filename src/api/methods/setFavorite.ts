@@ -1,14 +1,12 @@
-import type { FavoriteUpdate } from "../types";
+import type { ApiResponse, FavoriteUpdate } from "../types";
 import { request } from "./request";
 
-export const setFavorite = async (
+export const setFavorite = (
   id: number,
   shouldFavorite: boolean,
-): Promise<FavoriteUpdate | null> => {
+  token: string,
+): Promise<ApiResponse<FavoriteUpdate>> => {
   const method = shouldFavorite ? "PUT" : "DELETE";
-  const response = await request<FavoriteUpdate>(`/favorites/${id}`, {
-    method,
-  });
 
-  return response.ok ? response.data : null;
+  return request(`/favorites/${id}`, { method }, token);
 };

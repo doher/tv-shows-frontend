@@ -1,0 +1,42 @@
+import { action, runInAction } from "mobx";
+import { apiService } from "~/api";
+import type { FavoriteState } from "../../types";
+import type { FavoritesSession } from "../favoritesSession";
+
+export const refreshFavorites = action(
+  async (session: FavoritesSession): Promise<void> => {
+    const { store, requests, token } = session;
+    if (requests.pending) {
+      return;
+    }
+
+    const signal = requests.start();
+    if (store.confirmed.status === "error") {
+      store.setConfirmed({ status: "loading" });
+    }
+
+    const response = await apiService.getFavoriteShows(signal, token);
+    if (!requests.finish(signal)) {
+      return;
+    }
+
+    if (session.handleUnauthorized(response)) {
+      return;
+    }
+
+    runInAction(() => {
+      if (response.ok) {
+        store.setConfirmed({ status: "ready", shows: response.data.shows });
+
+        return;
+      }
+
+      const { confirmed } = store;
+      const stateAfterRefreshFailure: FavoriteState =
+        confirmed.status === "ready"
+          ? { ...confirmed, refreshFailed: true }
+          : { status: "error" };
+      store.setConfirmed(stateAfterRefreshFailure);
+    });
+  },
+);

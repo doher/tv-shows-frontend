@@ -6,7 +6,9 @@
     "moduleResolution": "Bundler",
     "paths": {
       "~/api": ["./src/api/apiService.ts"],
-      "~/*": ["./src/*"]
+      "~/api/types": ["./src/api/types.ts"],
+      "~/route": ["./src/route/route.ts"],
+      "~/ui-kit/*": ["./src/ui-kit/*"]
     },
     "jsx": "react-jsx",
     "types": ["vite/client"],
