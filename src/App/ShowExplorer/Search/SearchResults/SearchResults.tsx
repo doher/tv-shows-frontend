@@ -1,4 +1,5 @@
 import type { SearchOutcome } from "~/api/types";
+
 import { ShowGrid } from "../../components/ShowGrid/ShowGrid";
 import type { FavoriteActions } from "../../types";
 import type { SearchState } from "../types";
@@ -6,9 +7,10 @@ import { GenreFilters } from "./GenreFilters/GenreFilters";
 import { usePresenter } from "./logic/usePresenter";
 import { Pagination } from "./Pagination/Pagination";
 import { SearchFeedback } from "./SearchFeedback/SearchFeedback";
-import styles from "./SearchResults.module.css";
 import { SearchResultsFooter } from "./SearchResultsFooter/SearchResultsFooter";
 import { SearchResultsHeader } from "./SearchResultsHeader/SearchResultsHeader";
+
+import styles from "./SearchResults.module.css";
 
 const RESULTS_TITLE_ID = "results-title";
 

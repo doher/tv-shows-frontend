@@ -1,10 +1,14 @@
 import { useState } from "react";
-import type { Show } from "~/api/types";
-import type { FavoritesData } from "../../types";
 
-interface RetainedFavorites {
-  visibleShows: readonly Show[] | null;
-  canRestore: boolean;
+import type { Show } from "~/api/types";
+
+import type { FavoritesData } from "../../types";
+import {
+  getVisibleFavorites,
+  type VisibleFavorites,
+} from "./getVisibleFavorites";
+
+interface RetainedFavorites extends VisibleFavorites {
   toggleFavorite: (show: Show) => void;
   onOpen: () => void;
   onAfterClose: () => void;
@@ -28,17 +32,11 @@ export const useRetainedFavorites = (
     onToggle(show);
   };
 
-  const removedShows = retained
-    ? [...retained.values()].filter((show) => !isFavorite(show))
-    : [];
-  const canRestore = removedShows.length > 0;
-
-  let visibleShows = retained === null ? null : favorites;
-  if (visibleShows && canRestore) {
-    visibleShows = [...visibleShows, ...removedShows].sort(
-      (first, second) => first.id - second.id,
-    );
-  }
+  const { visibleShows, canRestore } = getVisibleFavorites(
+    favorites,
+    retained,
+    isFavorite,
+  );
 
   return { visibleShows, canRestore, toggleFavorite, onOpen, onAfterClose };
 };

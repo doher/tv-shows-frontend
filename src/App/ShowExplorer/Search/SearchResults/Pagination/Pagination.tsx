@@ -1,6 +1,8 @@
 import { Button } from "~/ui-kit/Button/Button";
+
 import { usePresenter } from "./logic/usePresenter";
 import { PageNumbers } from "./PageNumbers/PageNumbers";
+
 import styles from "./Pagination.module.css";
 
 export interface PaginationProps {

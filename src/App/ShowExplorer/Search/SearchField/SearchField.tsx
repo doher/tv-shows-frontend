@@ -1,7 +1,8 @@
 import { ClearSearchButton } from "./ClearSearchButton/ClearSearchButton";
 import { usePresenter } from "./logic/usePresenter";
-import styles from "./SearchField.module.css";
 import { SearchIcon } from "./SearchIcon/SearchIcon";
+
+import styles from "./SearchField.module.css";
 
 export interface SearchFieldProps {
   query: string;

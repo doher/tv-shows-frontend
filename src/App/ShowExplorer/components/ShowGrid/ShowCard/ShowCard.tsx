@@ -1,14 +1,17 @@
 import type { Ref } from "react";
+
 import type { Show } from "~/api/types";
+
 import {
   FavoriteButton,
   type FavoriteButtonProps,
 } from "./FavoriteButton/FavoriteButton";
 import { usePresenter } from "./logic/usePresenter";
-import styles from "./ShowCard.module.css";
 import { ShowCardInfo } from "./ShowCardInfo/ShowCardInfo";
 import { ShowCardPoster } from "./ShowCardPoster/ShowCardPoster";
 import { ShowCardRating } from "./ShowCardRating/ShowCardRating";
+
+import styles from "./ShowCard.module.css";
 
 export interface ShowCardProps {
   ref?: Ref<HTMLLIElement>;

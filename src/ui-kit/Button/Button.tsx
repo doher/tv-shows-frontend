@@ -1,5 +1,6 @@
-import styles from "./Button.module.css";
 import type { ButtonProps } from "./types";
+
+import styles from "./Button.module.css";
 
 export const Button = ({
   className,

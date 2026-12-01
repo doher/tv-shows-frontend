@@ -1,10 +1,13 @@
 import { observer } from "mobx-react-lite";
 import type { ReactNode } from "react";
+
+import { PageHeader } from "../../components/PageHeader/PageHeader";
 import type { FavoriteActions } from "../types";
 import { usePresenter } from "./logic/usePresenter";
-import styles from "./Search.module.css";
-import { SearchHeader } from "./SearchHeader/SearchHeader";
+import { SearchField } from "./SearchField/SearchField";
 import { SearchResults } from "./SearchResults/SearchResults";
+
+import styles from "./Search.module.css";
 
 export interface SearchProps {
   token?: string;
@@ -18,7 +21,9 @@ export const Search = observer(
 
     return (
       <div className={styles.root}>
-        <SearchHeader searchField={searchField}>{children}</SearchHeader>
+        <PageHeader actions={children}>
+          <SearchField {...searchField} />
+        </PageHeader>
         <SearchResults {...searchResults} favoriteActions={favoriteActions} />
       </div>
     );

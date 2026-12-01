@@ -1,5 +1,7 @@
 import type { Ref } from "react";
+
 import type { SearchOutcome } from "~/api/types";
+
 import type { SearchFeedbackProps } from "../SearchFeedback/SearchFeedback";
 
 export const getSearchFeedback = (

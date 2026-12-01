@@ -1,5 +1,7 @@
 import { action } from "mobx";
+
 import type { Show } from "~/api/types";
+
 import type { FavoritesSession } from "../../favoritesSession";
 import { getConfirmedFavoriteIds } from "../../getConfirmedFavoriteIds";
 import { getFavoriteStatus } from "../../getFavoriteStatus";

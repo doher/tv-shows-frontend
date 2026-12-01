@@ -1,4 +1,5 @@
 import type { Session } from "~/api/types";
+
 import type { ShowExplorerProps } from "../ShowExplorer/ShowExplorer";
 import { clearSession } from "./tasks/clearSession";
 import { logOut } from "./tasks/logOut";

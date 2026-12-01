@@ -1,11 +1,15 @@
 .hero {
+  --kadr-horizon-height: 240px;
+
   position: relative;
   z-index: 1;
+  min-height: var(--kadr-horizon-height);
   padding: 25px 0 27px;
 }
 
 .toolbar {
   display: flex;
+  min-height: 44px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -16,5 +20,10 @@
   .hero {
     padding-top: 23px;
     padding-bottom: 21px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

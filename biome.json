@@ -82,7 +82,21 @@
   "assist": {
     "actions": {
       "source": {
-        "organizeImports": "on"
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "sortBareImports": true,
+            "groups": [
+              [":PACKAGE:", "!:STYLE:"],
+              ":BLANK_LINE:",
+              [":ALIAS:", "!:STYLE:"],
+              ":BLANK_LINE:",
+              ["**", "!:STYLE:"],
+              ":BLANK_LINE:",
+              ":STYLE:"
+            ]
+          }
+        }
       }
     }
   },

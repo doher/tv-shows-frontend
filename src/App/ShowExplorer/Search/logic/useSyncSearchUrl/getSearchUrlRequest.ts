@@ -1,4 +1,5 @@
 import type { SearchRequest } from "~/api/types";
+
 import type { SearchState } from "../../types";
 
 export const getSearchUrlRequest = (search: SearchState): SearchRequest => {

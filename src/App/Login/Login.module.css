@@ -1,16 +1,32 @@
 .page {
   display: grid;
+  grid-template-rows: auto 1fr;
+  max-width: 1100px;
   min-height: 100dvh;
-  place-items: center;
-  padding: 24px 16px;
+  margin-inline: auto;
+  padding: 0 clamp(16px, 5.4vw, 58px);
 }
 
 .card {
+  place-self: start center;
   width: min(100%, 400px);
-  padding: clamp(24px, 5vw, 40px);
+  margin-block: clamp(16px, 4dvh, 36px) 24px;
+  padding: clamp(16px, 3vw, 24px) 24px;
   border: 1px solid var(--kadr-line);
   border-radius: 10px;
   background: var(--kadr-field);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    animation: card-appear 180ms ease-out;
+  }
+}
+
+@keyframes card-appear {
+  from {
+    opacity: 0;
+  }
 }
 
 .title {
@@ -25,10 +41,20 @@
 }
 
 .back {
-  display: inline-block;
-  margin-top: 20px;
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  margin: 12px auto 0;
+  padding-inline: 10px;
+  border-radius: 6px;
   color: var(--kadr-muted);
-  text-underline-offset: 3px;
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--kadr-accent);
 }
 
 .back:focus-visible {

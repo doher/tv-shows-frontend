@@ -1,5 +1,6 @@
 import { apiService } from "~/api";
 import { HTTP_UNAUTHORIZED } from "~/api/types";
+
 import { readSessionToken } from "../sessionToken";
 import { sessionStore } from "../stores/sessionStore";
 import { clearSession } from "./clearSession";

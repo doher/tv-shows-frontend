@@ -1,4 +1,5 @@
 import { action } from "mobx";
+
 import { readSessionToken, writeSessionToken } from "../sessionToken";
 import { sessionStore } from "../stores/sessionStore";
 

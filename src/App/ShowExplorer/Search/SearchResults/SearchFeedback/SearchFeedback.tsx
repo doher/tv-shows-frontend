@@ -1,8 +1,10 @@
 import { FeedbackMessage } from "~/ui-kit/FeedbackMessage/FeedbackMessage";
+
 import {
   RetrySearchButton,
   type RetrySearchButtonProps,
 } from "./RetrySearchButton/RetrySearchButton";
+
 import styles from "./SearchFeedback.module.css";
 
 export type SearchFeedbackProps =

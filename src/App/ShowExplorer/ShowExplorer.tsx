@@ -1,6 +1,7 @@
 import { Account, type AccountProps } from "./Account/Account";
 import { Favorites } from "./Favorites/Favorites";
 import { Search } from "./Search/Search";
+
 import styles from "./ShowExplorer.module.css";
 
 export interface ShowExplorerProps {
@@ -13,22 +14,16 @@ export interface ShowExplorerProps {
 }
 
 export const ShowExplorer = ({ loginHref, session }: ShowExplorerProps) => {
-  if (session === null) {
-    return (
-      <Search>
-        <Account account={null} loginHref={loginHref} />
-      </Search>
-    );
-  }
-
-  const { token, account, onSessionExpired } = session;
+  const account: AccountProps = session
+    ? { account: session.account }
+    : { account: null, loginHref };
 
   return (
-    <Favorites key={token} token={token} onSessionExpired={onSessionExpired}>
+    <Favorites session={session}>
       {({ favoriteActions, panel }) => (
-        <Search favoriteActions={favoriteActions} token={token}>
+        <Search favoriteActions={favoriteActions} token={session?.token}>
           <div className={styles.actions}>
-            <Account account={account} />
+            <Account {...account} />
             {panel}
           </div>
         </Search>

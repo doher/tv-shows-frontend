@@ -11,14 +11,26 @@ export const getDisplayedSearch = (
     return null;
   }
 
-  if (completed.token !== token) {
-    return null;
-  }
-
   const hasCards =
     completed.status === "success" && completed.results.shows.length > 0;
   const shouldDisplaySearch =
     hasCards || completed.request.query === query.trim();
 
-  return shouldDisplaySearch ? completed : null;
+  if (!shouldDisplaySearch) {
+    return null;
+  }
+
+  if (completed.token === token) {
+    return completed;
+  }
+
+  if (completed.status === "error") {
+    return { ...completed, token };
+  }
+
+  const shows = completed.results.shows.map((show) =>
+    show.isFavorite ? { ...show, isFavorite: false } : show,
+  );
+
+  return { ...completed, token, results: { ...completed.results, shows } };
 };

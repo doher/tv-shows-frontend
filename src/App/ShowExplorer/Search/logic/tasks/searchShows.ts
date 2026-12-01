@@ -1,5 +1,6 @@
 import { apiService } from "~/api";
 import type { SearchRequest } from "~/api/types";
+
 import { getDisplayedSearch } from "../getDisplayedSearch";
 import { searchRequests } from "../searchRequests";
 import { searchStore } from "../stores/searchStore";

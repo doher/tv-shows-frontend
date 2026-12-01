@@ -1,4 +1,5 @@
 import { type RefCallback, type RefObject, useId } from "react";
+
 import type { FavoritesDrawerProps } from "../FavoritesDrawer";
 import type { FavoritesListProps } from "../FavoritesList/FavoritesList";
 import { useDrawerDialog } from "./useDrawerDialog";

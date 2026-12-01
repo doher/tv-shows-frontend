@@ -1,5 +1,6 @@
-import styles from "./Toast.module.css";
 import type { ToastProps } from "./types";
+
+import styles from "./Toast.module.css";
 
 export const Toast = ({ notice }: ToastProps) => (
   <div className={styles.root}>

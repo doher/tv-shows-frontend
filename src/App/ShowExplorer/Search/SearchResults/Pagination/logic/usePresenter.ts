@@ -1,4 +1,5 @@
 import type { FocusEvent, MouseEvent, RefObject } from "react";
+
 import type { PaginationProps } from "../Pagination";
 import { usePaginationFocus } from "./usePaginationFocus";
 

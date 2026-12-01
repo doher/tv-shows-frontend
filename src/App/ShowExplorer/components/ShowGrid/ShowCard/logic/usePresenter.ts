@@ -1,4 +1,5 @@
 import type { Show } from "~/api/types";
+
 import { formatShowMetadata } from "./formatShowMetadata";
 
 interface ShowCardPresenter {

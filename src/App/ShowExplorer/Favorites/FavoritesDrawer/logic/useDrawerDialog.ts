@@ -1,4 +1,10 @@
-import { type RefObject, useImperativeHandle, useRef } from "react";
+import {
+  type RefObject,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+} from "react";
+
 import type { FavoritesDrawerProps } from "../FavoritesDrawer";
 
 const SCROLLBAR_WIDTH = "--favorites-scrollbar-width";
@@ -21,6 +27,18 @@ export const useDrawerDialog = ({
   onClose,
 }: DrawerDialogOptions): DrawerDialog => {
   const dialog = useRef<HTMLDialogElement>(null);
+
+  useLayoutEffect(() => {
+    const panel = dialog.current;
+
+    return () => {
+      if (panel?.open) {
+        panel.close();
+      }
+
+      document.documentElement.style.removeProperty(SCROLLBAR_WIDTH);
+    };
+  }, []);
 
   const open = () => {
     onOpen();

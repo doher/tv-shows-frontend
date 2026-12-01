@@ -1,4 +1,5 @@
 import type { Show } from "~/api/types";
+
 import type { FavoritesSession } from "../../favoritesSession";
 import type { FavoriteChangeResult } from "./applyFavoriteResponse";
 import { writeLatestFavorite } from "./writeLatestFavorite";

@@ -1,4 +1,5 @@
 import { type ApiResponse, HTTP_UNAUTHORIZED } from "~/api/types";
+
 import { FavoritesRequests } from "./favoritesRequests";
 import { FavoritesStore } from "./stores/favoritesStore";
 

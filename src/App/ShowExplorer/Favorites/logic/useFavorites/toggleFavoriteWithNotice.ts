@@ -1,4 +1,5 @@
 import type { Show } from "~/api/types";
+
 import type { FavoritesSession } from "../favoritesSession";
 import { toggleFavorite } from "../tasks/toggleFavorite/toggleFavorite";
 import type { ShowFavoriteNotice } from "./useFavoriteNotice";

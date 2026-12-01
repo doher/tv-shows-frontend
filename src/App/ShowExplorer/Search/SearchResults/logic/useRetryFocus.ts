@@ -1,4 +1,5 @@
 import { type RefObject, useLayoutEffect, useRef } from "react";
+
 import type { SearchState } from "../../types";
 
 interface RetryFocus {

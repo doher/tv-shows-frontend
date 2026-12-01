@@ -1,4 +1,5 @@
 import { usePresenter } from "./logic/usePresenter";
+
 import styles from "./ShowCardPoster.module.css";
 
 interface ShowCardPosterProps {

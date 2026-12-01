@@ -1,4 +1,5 @@
 import { GenreChip } from "./GenreChip/GenreChip";
+
 import styles from "./GenreFilters.module.css";
 
 export interface GenreFiltersProps {

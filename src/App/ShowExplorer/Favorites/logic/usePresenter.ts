@@ -1,10 +1,13 @@
 import { useId, useRef, useState } from "react";
+
 import type { ToastMessage } from "~/ui-kit/Toast/types";
+
 import type { FavoriteActions } from "../../types";
 import type { FavoritesProps } from "../Favorites";
 import type { FavoritesDrawerProps } from "../FavoritesDrawer/FavoritesDrawer";
 import type { FavoritesDrawerHandle } from "../FavoritesDrawer/types";
 import type { FavoritesTriggerProps } from "../FavoritesTrigger/FavoritesTrigger";
+import { FavoritesSession } from "./favoritesSession";
 import { useFavorites } from "./useFavorites/useFavorites";
 
 interface FavoritesPresenter {
@@ -15,13 +18,27 @@ interface FavoritesPresenter {
 }
 
 export const usePresenter = (
-  session: Pick<FavoritesProps, "token" | "onSessionExpired">,
-): FavoritesPresenter => {
-  const favorites = useFavorites(session);
+  session: FavoritesProps["session"],
+): FavoritesPresenter | null => {
+  const [active, setActive] = useState<FavoritesSession | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
+
+  if (active?.token !== session?.token) {
+    const nextSession = session
+      ? new FavoritesSession(session.token, session.onSessionExpired)
+      : null;
+    setActive(nextSession);
+    setIsOpen(false);
+  }
+
+  const favorites = useFavorites(active);
   const trigger = useRef<HTMLButtonElement>(null);
   const drawer = useRef<FavoritesDrawerHandle>(null);
   const panelId = useId();
-  const [isOpen, setIsOpen] = useState(false);
+
+  if (!favorites) {
+    return null;
+  }
 
   const open = () => {
     drawer.current?.open();

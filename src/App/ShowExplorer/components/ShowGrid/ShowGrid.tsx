@@ -1,8 +1,11 @@
 import type { RefCallback } from "react";
+
 import type { Show } from "~/api/types";
+
 import type { FavoriteActions } from "../../types";
 import { usePresenter } from "./logic/usePresenter";
 import { ShowCard } from "./ShowCard/ShowCard";
+
 import styles from "./ShowGrid.module.css";
 
 export interface ShowGridProps {

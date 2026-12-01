@@ -4,6 +4,7 @@ import {
   useLayoutEffect,
   useRef,
 } from "react";
+
 import { shouldRestoreFocus } from "./shouldRestoreFocus";
 
 interface PaginationFocus {

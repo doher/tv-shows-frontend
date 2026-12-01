@@ -1,4 +1,5 @@
 import type { FavoriteUpdate, Show } from "~/api/types";
+
 import { getFavoriteShowsWithChanges } from "../../getFavoriteShowsWithChanges";
 import type { FavoritesStore } from "../../stores/favoritesStore";
 

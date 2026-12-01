@@ -1,5 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+
 import type { ToastMessage } from "~/ui-kit/Toast/types";
+
+import type { FavoritesStore } from "../stores/favoritesStore";
 
 const TOAST_DURATION_MS = 5000;
 
@@ -13,26 +16,30 @@ interface FavoriteNotice {
   showNotice: ShowFavoriteNotice;
 }
 
-export const useFavoriteNotice = (): FavoriteNotice => {
-  const [notice, setNotice] = useState<ToastMessage | null>(null);
+export const useFavoriteNotice = (
+  store: FavoritesStore | null,
+): FavoriteNotice => {
+  const notice = store?.notice ?? null;
   const lastNoticeId = useRef(0);
 
   const showNotice: ShowFavoriteNotice = (kind, message) => {
     lastNoticeId.current += 1;
-    setNotice({ id: lastNoticeId.current, kind, message });
+    store?.setNotice({ id: lastNoticeId.current, kind, message });
   };
 
   useEffect(() => {
-    if (notice === null) {
+    if (!store || !notice) {
       return;
     }
 
-    const timer = setTimeout(
-      () => setNotice((current) => (current === notice ? null : current)),
-      TOAST_DURATION_MS,
-    );
+    const timer = setTimeout(() => {
+      if (store.notice === notice) {
+        store.setNotice(null);
+      }
+    }, TOAST_DURATION_MS);
+
     return () => clearTimeout(timer);
-  }, [notice]);
+  }, [store, notice]);
 
   return { notice, showNotice };
 };

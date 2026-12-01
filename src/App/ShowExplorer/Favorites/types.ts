@@ -1,5 +1,6 @@
 import type { Show } from "~/api/types";
 import type { ToastMessage } from "~/ui-kit/Toast/types";
+
 import type { FavoriteActions } from "../types";
 
 export type FavoriteState =

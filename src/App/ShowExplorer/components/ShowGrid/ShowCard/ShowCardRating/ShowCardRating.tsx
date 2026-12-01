@@ -1,4 +1,5 @@
 import { StarIcon } from "~/ui-kit/StarIcon/StarIcon";
+
 import styles from "./ShowCardRating.module.css";
 
 const RATING_DECIMAL_PLACES = 1;

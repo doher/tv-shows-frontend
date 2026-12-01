@@ -1,9 +1,12 @@
 import type { ReactNode } from "react";
+
 import type { Show } from "~/api/types";
 import { FeedbackMessage } from "~/ui-kit/FeedbackMessage/FeedbackMessage";
+
 import type { FavoriteState } from "../../types";
-import styles from "./FavoritesList.module.css";
 import { FavoritesLoadStatus } from "./FavoritesLoadStatus/FavoritesLoadStatus";
+
+import styles from "./FavoritesList.module.css";
 
 export interface FavoritesListProps {
   loadStatus: FavoriteState["status"];

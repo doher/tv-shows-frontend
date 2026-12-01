@@ -1,12 +1,15 @@
 import type { Ref } from "react";
+
 import { Toast } from "~/ui-kit/Toast/Toast";
+
 import { ShowGrid } from "../../components/ShowGrid/ShowGrid";
 import type { FavoritesData } from "../types";
-import styles from "./FavoritesDrawer.module.css";
 import { FavoritesHeader } from "./FavoritesHeader/FavoritesHeader";
 import { FavoritesList } from "./FavoritesList/FavoritesList";
 import { usePresenter } from "./logic/usePresenter";
 import type { FavoritesDrawerHandle } from "./types";
+
+import styles from "./FavoritesDrawer.module.css";
 
 export interface FavoritesDrawerProps extends FavoritesData {
   ref: Ref<FavoritesDrawerHandle>;

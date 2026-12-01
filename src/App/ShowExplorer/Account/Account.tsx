@@ -1,7 +1,9 @@
 import { Button } from "~/ui-kit/Button/Button";
 import { FeedbackMessage } from "~/ui-kit/FeedbackMessage/FeedbackMessage";
-import styles from "./Account.module.css";
+
 import { usePresenter } from "./logic/usePresenter";
+
+import styles from "./Account.module.css";
 
 export type AccountProps =
   | { account: null; loginHref: string }
@@ -11,17 +13,18 @@ export type AccountProps =
     };
 
 export const Account = ({ account, loginHref }: AccountProps) => {
-  const { status, handleLogout } = usePresenter(account?.onLogout);
+  const { status, handleLogout, loginLink } = usePresenter(account?.onLogout);
 
   if (account === null) {
     return (
-      <a className={styles.login} href={loginHref}>
+      <a className={styles.login} href={loginHref} ref={loginLink}>
         Войти
       </a>
     );
   }
 
   const { email } = account;
+  const isLoggingOut = status === "pending";
 
   return (
     <div className={styles.root}>
@@ -29,11 +32,12 @@ export const Account = ({ account, loginHref }: AccountProps) => {
         {email}
       </span>
       <Button
-        className="kadr-button-compact"
+        className={styles.logout}
         onClick={handleLogout}
-        disabled={status === "pending"}
+        disabled={isLoggingOut}
+        aria-busy={isLoggingOut}
       >
-        {status === "pending" ? "Выходим…" : "Выйти"}
+        Выйти
       </Button>
       {status === "error" && (
         <div className={styles.error}>

@@ -1,20 +1,35 @@
 .root {
-  display: flex;
+  display: grid;
   min-width: 0;
   max-width: 100%;
-  flex-wrap: wrap;
+  grid-template-columns: minmax(0, auto) max-content;
   align-items: center;
-  justify-content: flex-end;
-  gap: 4px 10px;
+  gap: 4px 8px;
 }
 
 .email {
   min-width: 0;
   max-width: min(34ch, 100%);
   overflow: hidden;
-  color: var(--kadr-muted);
+  padding: 0 10px;
+  border: 1px solid var(--kadr-line);
+  border-radius: 6px;
+  background: var(--kadr-field);
+  color: var(--kadr-text);
+  line-height: 42px;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.logout {
+  min-height: 44px;
+  padding: 6px 10px;
+  font: inherit;
+  white-space: nowrap;
+}
+
+.logout[aria-busy="true"] {
+  cursor: wait;
 }
 
 .login {
@@ -27,6 +42,19 @@
   background: var(--kadr-field);
   color: var(--kadr-text);
   text-decoration: none;
+  animation: show-login 150ms ease-out;
+}
+
+@keyframes show-login {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login {
+    animation: none;
+  }
 }
 
 .login:hover {
@@ -39,7 +67,7 @@
 }
 
 .error {
-  flex-basis: 100%;
+  grid-column: 1 / -1;
   font-size: 13px;
   text-align: end;
 }

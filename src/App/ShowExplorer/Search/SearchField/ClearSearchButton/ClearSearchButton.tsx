@@ -1,4 +1,5 @@
 import { Button } from "~/ui-kit/Button/Button";
+
 import styles from "./ClearSearchButton.module.css";
 
 interface ClearSearchButtonProps {

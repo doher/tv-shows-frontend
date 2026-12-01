@@ -1,5 +1,7 @@
 import type { Ref } from "react";
+
 import { Button } from "~/ui-kit/Button/Button";
+
 import styles from "./PageNumbers.module.css";
 
 interface PageNumbersProps {

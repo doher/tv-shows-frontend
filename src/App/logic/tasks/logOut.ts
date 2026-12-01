@@ -1,4 +1,5 @@
 import { apiService } from "~/api";
+
 import { clearSession } from "./clearSession";
 
 export const logOut = async (token: string): Promise<boolean> => {

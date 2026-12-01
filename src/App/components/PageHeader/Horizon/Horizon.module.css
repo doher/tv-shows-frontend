@@ -1,7 +1,8 @@
 .horizon {
   position: absolute;
   z-index: -1;
-  inset: 0 0 0 29%;
+  inset: 0 0 auto 29%;
+  height: var(--kadr-horizon-height);
   overflow: hidden;
   pointer-events: none;
   opacity: 0.93;

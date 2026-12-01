@@ -1,5 +1,7 @@
 import type { Ref } from "react";
+
 import type { ResultRange } from "~/api/types";
+
 import styles from "./SearchResultsHeader.module.css";
 
 interface SearchResultsHeaderProps {

@@ -1,9 +1,14 @@
 import { useEffect } from "react";
+
 import type { FavoritesSession } from "../favoritesSession";
 import { refreshFavorites } from "../tasks/refreshFavorites";
 
-export const useFavoritesRefresh = (session: FavoritesSession): void => {
+export const useFavoritesRefresh = (session: FavoritesSession | null): void => {
   useEffect(() => {
+    if (!session) {
+      return;
+    }
+
     const refreshWhenVisible = () => {
       if (document.visibilityState === "visible") {
         void refreshFavorites(session);

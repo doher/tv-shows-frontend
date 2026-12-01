@@ -1,6 +1,7 @@
 import { configure } from "mobx";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+
 import { App } from "./App/App";
 
 configure({ enforceActions: "always" });

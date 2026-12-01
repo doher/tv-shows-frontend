@@ -1,4 +1,4 @@
-import type { SearchFieldProps } from "../SearchHeader/SearchField/SearchField";
+import type { SearchFieldProps } from "../SearchField/SearchField";
 import type { SearchResultsProps } from "../SearchResults/SearchResults";
 import { getDisplayedSearch } from "./getDisplayedSearch";
 import { getPendingSearch } from "./getPendingSearch";
