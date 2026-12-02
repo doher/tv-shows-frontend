@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 import type { ToastMessage } from "~/ui-kit/Toast/types";
 
@@ -22,10 +22,13 @@ export const useFavoriteNotice = (
   const notice = store?.notice ?? null;
   const lastNoticeId = useRef(0);
 
-  const showNotice: ShowFavoriteNotice = (kind, message) => {
-    lastNoticeId.current += 1;
-    store?.setNotice({ id: lastNoticeId.current, kind, message });
-  };
+  const showNotice = useCallback<ShowFavoriteNotice>(
+    (kind, message) => {
+      lastNoticeId.current += 1;
+      store?.setNotice({ id: lastNoticeId.current, kind, message });
+    },
+    [store],
+  );
 
   useEffect(() => {
     if (!store || !notice) {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
 import type { Show } from "~/api/types";
 
@@ -24,13 +24,21 @@ export const useRetainedFavorites = (
   const onOpen = () => setRetained(new Map());
   const onAfterClose = () => setRetained(null);
 
-  const toggleFavorite = (show: Show) => {
-    if (isFavorite(show)) {
-      setRetained((current) => new Map(current).set(show.id, show));
-    }
+  const toggleFavorite = useCallback(
+    (show: Show) => {
+      setRetained((current) => {
+        // Карточка с пустой звездой уже отображается из этой коллекции.
+        if (current === null || current.get(show.id) === show) {
+          return current;
+        }
 
-    onToggle(show);
-  };
+        return new Map(current).set(show.id, show);
+      });
+
+      onToggle(show);
+    },
+    [onToggle],
+  );
 
   const { visibleShows, canRestore } = getVisibleFavorites(
     favorites,

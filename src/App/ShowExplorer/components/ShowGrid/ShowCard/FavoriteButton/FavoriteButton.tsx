@@ -3,7 +3,7 @@ import { StarIcon } from "~/ui-kit/StarIcon/StarIcon";
 
 import styles from "./FavoriteButton.module.css";
 
-export interface FavoriteButtonProps {
+interface FavoriteButtonProps {
   name: string;
   isFavorite: boolean;
   onToggle: () => void;

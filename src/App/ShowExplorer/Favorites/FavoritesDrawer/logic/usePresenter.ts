@@ -1,4 +1,4 @@
-import { type RefCallback, type RefObject, useId } from "react";
+import { type RefCallback, type RefObject, useId, useMemo } from "react";
 
 import type { FavoritesDrawerProps } from "../FavoritesDrawer";
 import type { FavoritesListProps } from "../FavoritesList/FavoritesList";
@@ -43,10 +43,11 @@ export const usePresenter = ({
     closeButton.current?.focus();
     refresh();
   };
-  const actions = {
-    ...favoriteActions,
-    onToggle: toggleFavorite,
-  };
+  const { isFavorite } = favoriteActions;
+  const actions = useMemo(
+    () => ({ isFavorite, onToggle: toggleFavorite }),
+    [isFavorite, toggleFavorite],
+  );
 
   return {
     dialog,

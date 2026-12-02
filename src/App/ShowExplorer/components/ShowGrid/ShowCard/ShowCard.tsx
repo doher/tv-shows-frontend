@@ -1,11 +1,8 @@
-import type { Ref } from "react";
+import { memo, type Ref } from "react";
 
 import type { Show } from "~/api/types";
 
-import {
-  FavoriteButton,
-  type FavoriteButtonProps,
-} from "./FavoriteButton/FavoriteButton";
+import { FavoriteButton } from "./FavoriteButton/FavoriteButton";
 import { usePresenter } from "./logic/usePresenter";
 import { ShowCardInfo } from "./ShowCardInfo/ShowCardInfo";
 import { ShowCardPoster } from "./ShowCardPoster/ShowCardPoster";
@@ -16,11 +13,17 @@ import styles from "./ShowCard.module.css";
 export interface ShowCardProps {
   ref?: Ref<HTMLLIElement>;
   show: Show;
-  favorite: Omit<FavoriteButtonProps, "name"> | null;
+  isFavorite?: boolean;
+  onToggle?: (show: Show) => void;
 }
 
-export const ShowCard = ({ ref, show, favorite }: ShowCardProps) => {
-  const { metadata } = usePresenter(show);
+export const ShowCard = memo(function ShowCard({
+  ref,
+  show,
+  isFavorite,
+  onToggle,
+}: ShowCardProps) {
+  const { metadata, handleToggle } = usePresenter(show, onToggle);
 
   return (
     <li className={styles.root} ref={ref}>
@@ -36,7 +39,13 @@ export const ShowCard = ({ ref, show, favorite }: ShowCardProps) => {
         </div>
         <ShowCardInfo name={show.name} metadata={metadata} />
       </a>
-      {favorite && <FavoriteButton name={show.name} {...favorite} />}
+      {isFavorite !== undefined && (
+        <FavoriteButton
+          name={show.name}
+          isFavorite={isFavorite}
+          onToggle={handleToggle}
+        />
+      )}
     </li>
   );
-};
+});
