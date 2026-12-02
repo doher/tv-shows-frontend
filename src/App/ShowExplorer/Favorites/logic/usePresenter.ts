@@ -1,63 +1,33 @@
-import { useId, useRef, useState } from "react";
+import { type RefObject, useCallback, useId, useRef, useState } from "react";
 
-import type { ToastMessage } from "~/ui-kit/Toast/types";
-
-import type { FavoriteActions } from "../../types";
-import type { FavoritesProps } from "../Favorites";
-import type { FavoritesDrawerProps } from "../FavoritesDrawer/FavoritesDrawer";
+import type { FavoritesModel } from "../../types";
 import type { FavoritesDrawerHandle } from "../FavoritesDrawer/types";
-import type { FavoritesTriggerProps } from "../FavoritesTrigger/FavoritesTrigger";
-import { FavoritesSession } from "./favoritesSession";
-import { useFavorites } from "./useFavorites/useFavorites";
 
 interface FavoritesPresenter {
-  favoriteActions: FavoriteActions;
-  trigger: FavoritesTriggerProps;
-  drawer: FavoritesDrawerProps;
-  notice: ToastMessage | null;
+  isOpen: boolean;
+  panelId: string;
+  trigger: RefObject<HTMLButtonElement | null>;
+  drawer: RefObject<FavoritesDrawerHandle | null>;
+  open: () => void;
+  close: () => void;
 }
 
-export const usePresenter = (
-  session: FavoritesProps["session"],
-): FavoritesPresenter | null => {
-  const [active, setActive] = useState<FavoritesSession | null>(null);
+export const usePresenter = (model: FavoritesModel): FavoritesPresenter => {
   const [isOpen, setIsOpen] = useState(false);
-
-  if (active?.token !== session?.token) {
-    const nextSession = session
-      ? new FavoritesSession(session.token, session.onSessionExpired)
-      : null;
-    setActive(nextSession);
-    setIsOpen(false);
-  }
-
-  const favorites = useFavorites(active);
   const trigger = useRef<HTMLButtonElement>(null);
   const drawer = useRef<FavoritesDrawerHandle>(null);
   const panelId = useId();
 
-  if (!favorites) {
-    return null;
-  }
-
-  const open = () => {
+  const open = useCallback((): void => {
     drawer.current?.open();
     setIsOpen(true);
-    favorites.refresh();
-  };
+    void model.refresh();
+  }, [model]);
 
-  const close = () => {
+  const close = useCallback((): void => {
     setIsOpen(false);
     trigger.current?.focus({ preventScroll: true });
-  };
+  }, []);
 
-  const count =
-    favorites.list.status === "ready" ? favorites.list.shows.length : null;
-
-  return {
-    favoriteActions: favorites.favoriteActions,
-    trigger: { ref: trigger, count, isOpen, panelId, onOpen: open },
-    drawer: { ...favorites, ref: drawer, panelId, onClose: close },
-    notice: isOpen ? null : favorites.notice,
-  };
+  return { isOpen, panelId, trigger, drawer, open, close };
 };

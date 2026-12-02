@@ -1,6 +1,6 @@
 import type { FavoriteUpdate, Show } from "~/api/types";
 
-import { getFavoriteShowsWithChanges } from "../../getFavoriteShowsWithChanges";
+import { applyFavoriteChanges } from "../../applyFavoriteChanges";
 import type { FavoritesStore } from "../../stores/favoritesStore";
 
 interface FavoriteResponse {
@@ -23,13 +23,12 @@ export const applyFavoriteResponse = (
     store.setConfirmed({ status: "ready", shows: update.shows });
   } else if (update && confirmed.status === "ready") {
     const saved = update.shows.find((show) => show.id === id) ?? null;
-    const mergedShows = getFavoriteShowsWithChanges(confirmed.shows, [
-      [id, saved],
-    ]);
-    store.setConfirmed({ ...confirmed, shows: mergedShows });
+    const merged = applyFavoriteChanges(confirmed, new Map([[id, saved]]));
+    store.setConfirmed(merged);
   }
 
   const latestFavorite = changes.get(id) !== null;
+
   if (latestFavorite !== shouldFavorite) {
     return "superseded";
   }

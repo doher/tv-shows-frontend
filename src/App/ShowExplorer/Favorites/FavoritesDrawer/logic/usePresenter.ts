@@ -1,10 +1,13 @@
-import { type RefCallback, type RefObject, useId, useMemo } from "react";
+import { type RefCallback, type RefObject, useCallback, useId } from "react";
 
 import type { FavoritesDrawerProps } from "../FavoritesDrawer";
 import type { FavoritesListProps } from "../FavoritesList/FavoritesList";
 import { useDrawerDialog } from "./useDrawerDialog";
 import { useRemovedCardFocus } from "./useRemovedCardFocus";
-import { useRetainedFavorites } from "./useRetainedFavorites";
+import {
+  type RetainedFavorites,
+  useRetainedFavorites,
+} from "./useRetainedFavorites";
 
 interface FavoritesDrawerPresenter {
   dialog: RefObject<HTMLDialogElement | null>;
@@ -12,24 +15,20 @@ interface FavoritesDrawerPresenter {
   handleClose: () => void;
   closeButton: RefObject<HTMLButtonElement | null>;
   list: Omit<FavoritesListProps, "children">;
-  favoriteActions: FavoritesDrawerProps["favoriteActions"];
+  toggleFavorite: RetainedFavorites["toggleFavorite"];
   cardRef: RefCallback<HTMLLIElement>;
 }
 
 export const usePresenter = ({
-  list,
-  favoriteActions,
-  refresh,
+  model,
   ref,
   onClose,
-}: Omit<
-  FavoritesDrawerProps,
-  "panelId" | "notice"
->): FavoritesDrawerPresenter => {
+}: Omit<FavoritesDrawerProps, "panelId">): FavoritesDrawerPresenter => {
   const titleId = useId();
+  const { list } = model;
   const favorites = list.status === "ready" ? list.shows : null;
   const { onOpen, visibleShows, onAfterClose, canRestore, toggleFavorite } =
-    useRetainedFavorites(favorites, favoriteActions);
+    useRetainedFavorites(favorites, model.onToggle);
   const { dialog, handleClose } = useDrawerDialog({
     ref,
     onOpen,
@@ -39,22 +38,17 @@ export const usePresenter = ({
   const { closeButton, cardRef } = useRemovedCardFocus();
   const refreshFailed = list.status === "ready" && list.refreshFailed;
 
-  const onRetry = () => {
+  const onRetry = useCallback((): void => {
     closeButton.current?.focus();
-    refresh();
-  };
-  const { isFavorite } = favoriteActions;
-  const actions = useMemo(
-    () => ({ isFavorite, onToggle: toggleFavorite }),
-    [isFavorite, toggleFavorite],
-  );
+    void model.refresh();
+  }, [closeButton, model]);
 
   return {
     dialog,
     titleId,
     handleClose,
     closeButton,
-    favoriteActions: actions,
+    toggleFavorite,
     cardRef,
     list: {
       loadStatus: refreshFailed ? "error" : list.status,

@@ -2,22 +2,23 @@ import { memo, type RefCallback } from "react";
 
 import type { Show } from "~/api/types";
 
-import type { FavoriteActions } from "../../types";
-import { ShowCard } from "./ShowCard/ShowCard";
+import { ShowCard, type ShowCardProps } from "./ShowCard/ShowCard";
 
 import styles from "./ShowGrid.module.css";
 
 export interface ShowGridProps {
   label: string;
   shows: readonly Show[];
-  favoriteActions?: FavoriteActions;
+  isFavorite?: ShowCardProps["isFavorite"];
+  onToggle?: ShowCardProps["onToggle"];
   cardRef?: RefCallback<HTMLLIElement>;
 }
 
 export const ShowGrid = memo(function ShowGrid({
   label,
   shows,
-  favoriteActions,
+  isFavorite,
+  onToggle,
   cardRef,
 }: ShowGridProps) {
   return (
@@ -27,8 +28,8 @@ export const ShowGrid = memo(function ShowGrid({
           key={show.id}
           ref={cardRef}
           show={show}
-          isFavorite={favoriteActions?.isFavorite(show)}
-          onToggle={favoriteActions?.onToggle}
+          isFavorite={isFavorite}
+          onToggle={onToggle}
         />
       ))}
     </ul>

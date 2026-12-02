@@ -1,7 +1,5 @@
 import type { Show } from "~/api/types";
 
-import type { FavoritesData } from "../../types";
-
 export interface VisibleFavorites {
   visibleShows: readonly Show[] | null;
   canRestore: boolean;
@@ -10,24 +8,27 @@ export interface VisibleFavorites {
 export const getVisibleFavorites = (
   favorites: readonly Show[] | null,
   retained: ReadonlyMap<number, Show> | null,
-  isFavorite: FavoritesData["favoriteActions"]["isFavorite"],
 ): VisibleFavorites => {
-  if (retained === null) {
+  if (retained === null || favorites === null) {
     return { visibleShows: null, canRestore: false };
   }
 
-  const removedShows = [...retained.values()].filter(
-    (show) => !isFavorite(show),
-  );
-  const canRestore = removedShows.length > 0;
-
-  if (!favorites || !canRestore) {
-    return { visibleShows: favorites, canRestore };
+  if (retained.size === 0) {
+    return { visibleShows: favorites, canRestore: false };
   }
 
-  const visibleShows = [...favorites, ...removedShows].sort(
+  const removedShows = new Map(retained);
+  for (const show of favorites) {
+    removedShows.delete(show.id);
+  }
+
+  if (removedShows.size === 0) {
+    return { visibleShows: favorites, canRestore: false };
+  }
+
+  const visibleShows = [...favorites, ...removedShows.values()].sort(
     (first, second) => first.id - second.id,
   );
 
-  return { visibleShows, canRestore };
+  return { visibleShows, canRestore: true };
 };

@@ -1,7 +1,7 @@
-import type { SearchOutcome } from "~/api/types";
+import type { ReactNode } from "react";
 
-import { ShowGrid } from "../../components/ShowGrid/ShowGrid";
-import type { FavoriteActions } from "../../types";
+import type { SearchOutcome, Show } from "~/api/types";
+
 import type { SearchState } from "../types";
 import { GenreFilters } from "./GenreFilters/GenreFilters";
 import { usePresenter } from "./logic/usePresenter";
@@ -15,17 +15,17 @@ import styles from "./SearchResults.module.css";
 const RESULTS_TITLE_ID = "results-title";
 
 export interface SearchResultsProps {
+  renderShows: (shows: readonly Show[]) => ReactNode;
   displayed: SearchOutcome | null;
   requestStatus: SearchState["status"];
   isBusy: boolean;
   onRetry: () => void;
   onSelectGenre?: (genre: string | null) => void;
   onSelectPage?: (page: number) => void;
-  favoriteActions?: FavoriteActions;
 }
 
 export const SearchResults = ({
-  favoriteActions,
+  renderShows,
   onSelectGenre,
   ...search
 }: SearchResultsProps) => {
@@ -58,11 +58,7 @@ export const SearchResults = ({
             selectedGenre={matches.selectedGenre}
             onSelectGenre={onSelectGenre}
           />
-          <ShowGrid
-            label="Найденные сериалы"
-            shows={matches.shows}
-            favoriteActions={favoriteActions}
-          />
+          {renderShows(matches.shows)}
         </>
       )}
 

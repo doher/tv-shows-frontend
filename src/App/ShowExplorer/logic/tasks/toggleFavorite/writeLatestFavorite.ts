@@ -13,18 +13,19 @@ export const writeLatestFavorite = async (
   session: FavoritesSession,
   id: number,
 ): Promise<FavoriteChangeResult> => {
-  const { store, requests, token } = session;
+  const { store, listRequest, token } = session;
   const { changes, confirmed } = store;
   const shouldFavorite = changes.get(id) !== null;
   const confirmedAtSend = confirmed.status === "ready" ? confirmed.shows : null;
   const response = await apiService.setFavorite(id, shouldFavorite, token);
+
   if (session.handleUnauthorized(response)) {
     return null;
   }
 
   const update = response.ok ? response.data : null;
-  const shouldRefresh = requests.pending || update === null;
-  requests.cancel();
+  const shouldRefresh = listRequest.pending || update === null;
+  listRequest.cancel();
 
   const result = runInAction(() =>
     applyFavoriteResponse(store, {

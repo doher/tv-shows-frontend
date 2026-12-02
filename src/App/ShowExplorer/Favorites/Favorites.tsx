@@ -1,43 +1,39 @@
-import { observer } from "mobx-react-lite";
-import type { ReactNode } from "react";
+import { Observer } from "mobx-react-lite";
 
 import { Toast } from "~/ui-kit/Toast/Toast";
 
-import type { FavoriteActions } from "../types";
+import type { FavoritesModel } from "../types";
 import { FavoritesDrawer } from "./FavoritesDrawer/FavoritesDrawer";
 import { FavoritesTrigger } from "./FavoritesTrigger/FavoritesTrigger";
 import { usePresenter } from "./logic/usePresenter";
 
 import styles from "./Favorites.module.css";
 
-interface FavoritesContent {
-  favoriteActions?: FavoriteActions;
-  panel: ReactNode;
+interface FavoritesProps {
+  model: FavoritesModel;
 }
 
-export interface FavoritesProps {
-  session: {
-    token: string;
-    onSessionExpired: () => void;
-  } | null;
-  children: (content: FavoritesContent) => ReactNode;
-}
+export const Favorites = ({ model }: FavoritesProps) => {
+  const { isOpen, panelId, trigger, drawer, open, close } = usePresenter(model);
 
-export const Favorites = observer(({ session, children }: FavoritesProps) => {
-  const favorites = usePresenter(session);
-
-  if (!favorites) {
-    return children({ panel: null });
-  }
-
-  const { favoriteActions, trigger, drawer, notice } = favorites;
-  const panel = (
-    <div key={session?.token} className={styles.root}>
-      <FavoritesTrigger {...trigger} />
-      <Toast notice={notice} />
-      <FavoritesDrawer {...drawer} />
+  return (
+    <div className={styles.root}>
+      <FavoritesTrigger
+        ref={trigger}
+        model={model}
+        isOpen={isOpen}
+        panelId={panelId}
+        onOpen={open}
+      />
+      <Observer>
+        {() => <Toast notice={isOpen ? null : model.notice} />}
+      </Observer>
+      <FavoritesDrawer
+        ref={drawer}
+        model={model}
+        panelId={panelId}
+        onClose={close}
+      />
     </div>
   );
-
-  return children({ favoriteActions, panel });
-});
+};

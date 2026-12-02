@@ -1,4 +1,5 @@
-import { memo, type Ref } from "react";
+import { observer } from "mobx-react-lite";
+import type { Ref } from "react";
 
 import type { Show } from "~/api/types";
 
@@ -13,17 +14,21 @@ import styles from "./ShowCard.module.css";
 export interface ShowCardProps {
   ref?: Ref<HTMLLIElement>;
   show: Show;
-  isFavorite?: boolean;
+  isFavorite?: (show: Show) => boolean;
   onToggle?: (show: Show) => void;
 }
 
-export const ShowCard = memo(function ShowCard({
+export const ShowCard = observer(function ShowCard({
   ref,
   show,
   isFavorite,
   onToggle,
 }: ShowCardProps) {
-  const { metadata, handleToggle } = usePresenter(show, onToggle);
+  const { metadata, favoriteStatus, handleToggle } = usePresenter({
+    show,
+    isFavorite,
+    onToggle,
+  });
 
   return (
     <li className={styles.root} ref={ref}>
@@ -39,10 +44,10 @@ export const ShowCard = memo(function ShowCard({
         </div>
         <ShowCardInfo name={show.name} metadata={metadata} />
       </a>
-      {isFavorite !== undefined && (
+      {favoriteStatus !== undefined && (
         <FavoriteButton
           name={show.name}
-          isFavorite={isFavorite}
+          isFavorite={favoriteStatus}
           onToggle={handleToggle}
         />
       )}

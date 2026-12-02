@@ -11,7 +11,7 @@ import { useSyncSearchUrl } from "./useSyncSearchUrl/useSyncSearchUrl";
 
 interface SearchPresenter {
   searchField: SearchFieldProps;
-  searchResults: Omit<SearchResultsProps, "favoriteActions">;
+  searchResults: Omit<SearchResultsProps, "renderShows">;
 }
 
 export const usePresenter = (token: string | undefined): SearchPresenter => {

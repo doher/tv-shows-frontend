@@ -7,18 +7,18 @@ import type { FavoritesSession } from "../favoritesSession";
 
 export const refreshFavorites = action(
   async (session: FavoritesSession): Promise<void> => {
-    const { store, requests, token } = session;
-    if (requests.pending) {
+    const { store, listRequest, token } = session;
+    if (listRequest.pending) {
       return;
     }
 
-    const signal = requests.start();
+    const signal = listRequest.start();
     if (store.confirmed.status === "error") {
       store.setConfirmed({ status: "loading" });
     }
 
     const response = await apiService.getFavoriteShows(signal, token);
-    if (!requests.finish(signal)) {
+    if (!listRequest.finish(signal)) {
       return;
     }
 

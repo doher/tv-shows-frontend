@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
-import type { FavoritesSession } from "../favoritesSession";
-import { refreshFavorites } from "../tasks/refreshFavorites";
+import type { FavoritesSession } from "./favoritesSession";
+import { refreshFavorites } from "./tasks/refreshFavorites";
 
 export const useFavoritesRefresh = (session: FavoritesSession | null): void => {
   useEffect(() => {
@@ -9,7 +9,7 @@ export const useFavoritesRefresh = (session: FavoritesSession | null): void => {
       return;
     }
 
-    const refreshWhenVisible = () => {
+    const refreshWhenVisible = (): void => {
       if (document.visibilityState === "visible") {
         void refreshFavorites(session);
       }
@@ -22,7 +22,7 @@ export const useFavoritesRefresh = (session: FavoritesSession | null): void => {
     return () => {
       removeEventListener("focus", refreshWhenVisible);
       document.removeEventListener("visibilitychange", refreshWhenVisible);
-      session.requests.cancel();
+      session.listRequest.cancel();
     };
   }, [session]);
 };

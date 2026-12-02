@@ -1,5 +1,9 @@
+import type { ReactElement } from "react";
+
 import { Account, type AccountProps } from "./Account/Account";
+import { ShowGrid, type ShowGridProps } from "./components/ShowGrid/ShowGrid";
 import { Favorites } from "./Favorites/Favorites";
+import { usePresenter } from "./logic/usePresenter";
 import { Search } from "./Search/Search";
 
 import styles from "./ShowExplorer.module.css";
@@ -13,21 +17,22 @@ export interface ShowExplorerProps {
   } | null;
 }
 
+const renderSearchGrid = (props: ShowGridProps): ReactElement => (
+  <ShowGrid {...props} />
+);
+
 export const ShowExplorer = ({ loginHref, session }: ShowExplorerProps) => {
+  const { favorites, renderShows } = usePresenter(session, renderSearchGrid);
   const account: AccountProps = session
     ? { account: session.account }
     : { account: null, loginHref };
 
   return (
-    <Favorites session={session}>
-      {({ favoriteActions, panel }) => (
-        <Search favoriteActions={favoriteActions} token={session?.token}>
-          <div className={styles.actions}>
-            <Account {...account} />
-            {panel}
-          </div>
-        </Search>
-      )}
-    </Favorites>
+    <Search token={session?.token} renderShows={renderShows}>
+      <div className={styles.actions}>
+        <Account {...account} />
+        {favorites && <Favorites key={session?.token} model={favorites} />}
+      </div>
+    </Search>
   );
 };

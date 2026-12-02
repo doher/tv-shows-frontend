@@ -1,4 +1,4 @@
-export class FavoritesRequests {
+export class FavoritesListRequest {
   private active: AbortController | null = null;
 
   get pending(): boolean {
