@@ -5,50 +5,50 @@ export type ApiResponse<T> =
   | { ok: false; status?: number };
 
 export type Session = {
-  email: string;
-  token: string;
+  readonly email: string;
+  readonly token: string;
 };
 
 export type Show = {
-  id: number;
-  isFavorite: boolean;
-  name: string;
-  url: string;
-  genres: string[];
-  premiered: string | null;
-  image: { medium: string } | null;
-  rating: { average: number | null };
+  readonly id: number;
+  readonly isFavorite: boolean;
+  readonly name: string;
+  readonly url: string;
+  readonly genres: readonly string[];
+  readonly premiered: string | null;
+  readonly image: { readonly medium: string } | null;
+  readonly rating: { readonly average: number | null };
 };
 
 export type SearchRequest = {
-  query: string;
-  genre: string | null;
-  page: number;
+  readonly query: string;
+  readonly genre: string | null;
+  readonly page: number;
 };
 
 export type ResultRange = {
-  first: number;
-  last: number;
-  total: number;
+  readonly first: number;
+  readonly last: number;
+  readonly total: number;
 };
 
 export type SearchPage = {
-  shows: Show[];
-  genres: string[];
-  selectedGenre: string | null;
-  page: number;
-  pageCount: number;
-  resultRange: ResultRange;
+  readonly shows: readonly Show[];
+  readonly genres: readonly string[];
+  readonly selectedGenre: string | null;
+  readonly page: number;
+  readonly pageCount: number;
+  readonly resultRange: ResultRange;
 };
 
 export type SearchErrorReason = "rateLimited" | "requestFailed";
 
 export type SearchOutcome =
-  | { status: "success"; results: SearchPage }
-  | { status: "error"; errorReason: SearchErrorReason };
+  | { readonly status: "success"; readonly results: SearchPage }
+  | { readonly status: "error"; readonly errorReason: SearchErrorReason };
 
 export interface FavoriteList {
-  shows: Show[];
+  readonly shows: readonly Show[];
 }
 
 export interface FavoriteUpdate extends FavoriteList {

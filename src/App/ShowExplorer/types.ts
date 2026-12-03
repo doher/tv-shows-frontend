@@ -2,12 +2,12 @@ import type { Show } from "~/api/types";
 import type { ToastMessage } from "~/ui-kit/Toast/types";
 
 export type FavoriteState =
-  | { status: "loading" }
-  | { status: "error" }
+  | { readonly status: "loading" }
+  | { readonly status: "error" }
   | {
-      status: "ready";
-      shows: readonly Show[];
-      refreshFailed?: true;
+      readonly status: "ready";
+      readonly shows: readonly Show[];
+      readonly refreshFailed?: true;
     };
 
 export interface FavoritesModel {

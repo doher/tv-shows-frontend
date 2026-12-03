@@ -6,7 +6,7 @@ import { usePresenter } from "./logic/usePresenter";
 import styles from "./GenreFilters.module.css";
 
 export interface GenreFiltersProps {
-  genres: string[];
+  genres: readonly string[];
   selectedGenre: string | null;
   onSelectGenre?: (genre: string | null) => void;
 }
