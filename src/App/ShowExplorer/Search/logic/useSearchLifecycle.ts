@@ -6,8 +6,7 @@ import type { SearchDependencies } from "./searchDependencies";
 import { SearchRequests } from "./searchRequests";
 import { SearchStore } from "./stores/searchStore";
 import { changeSearchSession } from "./tasks/changeSearchSession";
-import { resetSearch } from "./tasks/resetSearch";
-import { searchShows } from "./tasks/searchShows";
+import { restoreSearch } from "./tasks/restoreSearch";
 
 export const useSearchLifecycle = (
   readInitialRequest: () => SearchRequest,
@@ -21,13 +20,7 @@ export const useSearchLifecycle = (
 
   useLayoutEffect(() => {
     const initial = readInitialRequest();
-
-    if (initial.query) {
-      dependencies.store.setQuery(initial.query);
-      void searchShows(dependencies, initial, previousToken.current);
-    } else {
-      resetSearch(dependencies);
-    }
+    restoreSearch(dependencies, initial, previousToken.current);
 
     return () => dependencies.requests.cancel();
   }, [dependencies, readInitialRequest]);
