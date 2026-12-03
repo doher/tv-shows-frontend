@@ -1,4 +1,4 @@
-import type { Ref } from "react";
+import type { MouseEvent, Ref } from "react";
 
 import { Button } from "~/ui-kit/Button/Button";
 
@@ -6,19 +6,18 @@ import styles from "./PageNumbers.module.css";
 
 interface PageNumbersProps {
   page: number;
-  pageCount: number;
+  pageNumbers: readonly number[];
   currentPageButton: Ref<HTMLButtonElement>;
-  onSelectPage?: (page: number) => void;
+  onPageClick?: (event: MouseEvent<HTMLButtonElement>) => void;
 }
 
 export const PageNumbers = ({
   page,
-  pageCount,
+  pageNumbers,
   currentPageButton,
-  onSelectPage,
+  onPageClick,
 }: PageNumbersProps) =>
-  Array.from({ length: pageCount }, (_, index) => {
-    const number = index + 1;
+  pageNumbers.map((number) => {
     const isCurrent = number === page;
 
     return (
@@ -27,9 +26,10 @@ export const PageNumbers = ({
         className={styles.number}
         ref={isCurrent ? currentPageButton : undefined}
         aria-label={`Страница ${number}`}
-        aria-disabled={!onSelectPage || undefined}
+        aria-disabled={!onPageClick || undefined}
         aria-current={isCurrent ? "page" : undefined}
-        onClick={onSelectPage ? () => onSelectPage(number) : undefined}
+        value={number}
+        onClick={onPageClick}
       >
         {number}
       </Button>

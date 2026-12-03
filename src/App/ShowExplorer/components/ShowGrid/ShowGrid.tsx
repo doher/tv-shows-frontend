@@ -14,14 +14,8 @@ export interface ShowGridProps {
   cardRef?: RefCallback<HTMLLIElement>;
 }
 
-export const ShowGrid = memo(function ShowGrid({
-  label,
-  shows,
-  isFavorite,
-  onToggle,
-  cardRef,
-}: ShowGridProps) {
-  return (
+export const ShowGrid = memo(
+  ({ label, shows, isFavorite, onToggle, cardRef }: ShowGridProps) => (
     <ul className={styles.grid} aria-label={label}>
       {shows.map((show) => (
         <ShowCard
@@ -33,5 +27,5 @@ export const ShowGrid = memo(function ShowGrid({
         />
       ))}
     </ul>
-  );
-});
+  ),
+);

@@ -1,4 +1,10 @@
-import { type ChangeEvent, type RefObject, useId, useRef } from "react";
+import {
+  type ChangeEvent,
+  type RefObject,
+  useCallback,
+  useId,
+  useRef,
+} from "react";
 
 interface SearchFieldPresenter {
   inputId: string;
@@ -13,14 +19,17 @@ export const usePresenter = (
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const changeQuery = (event: ChangeEvent<HTMLInputElement>) => {
-    onQueryChange(event.currentTarget.value);
-  };
+  const changeQuery = useCallback(
+    (event: ChangeEvent<HTMLInputElement>): void => {
+      onQueryChange(event.currentTarget.value);
+    },
+    [onQueryChange],
+  );
 
-  const clearQuery = () => {
+  const clearQuery = useCallback((): void => {
     inputRef.current?.focus();
     onQueryChange("");
-  };
+  }, [onQueryChange]);
 
   return {
     inputId,

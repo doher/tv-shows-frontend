@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 
 import type { SearchOutcome, Show } from "~/api/types";
 
@@ -24,47 +24,45 @@ export interface SearchResultsProps {
   onSelectPage?: (page: number) => void;
 }
 
-export const SearchResults = ({
-  renderShows,
-  onSelectGenre,
-  ...search
-}: SearchResultsProps) => {
-  const presentation = usePresenter(search);
+export const SearchResults = memo(
+  ({ renderShows, onSelectGenre, ...search }: SearchResultsProps) => {
+    const presentation = usePresenter(search);
 
-  if (!presentation) {
-    return null;
-  }
+    if (!presentation) {
+      return null;
+    }
 
-  const { heading, feedback, matches, pagination } = presentation;
+    const { heading, feedback, matches, pagination } = presentation;
 
-  return (
-    <section
-      className={styles.root}
-      aria-labelledby={RESULTS_TITLE_ID}
-      aria-busy={search.isBusy}
-    >
-      <SearchResultsHeader
-        titleId={RESULTS_TITLE_ID}
-        headingRef={heading}
-        range={matches?.resultRange ?? null}
-      />
+    return (
+      <section
+        className={styles.root}
+        aria-labelledby={RESULTS_TITLE_ID}
+        aria-busy={search.isBusy}
+      >
+        <SearchResultsHeader
+          titleId={RESULTS_TITLE_ID}
+          headingRef={heading}
+          range={matches?.resultRange ?? null}
+        />
 
-      {feedback !== null && <SearchFeedback {...feedback} />}
+        {feedback !== null && <SearchFeedback {...feedback} />}
 
-      {matches && (
-        <>
-          <GenreFilters
-            genres={matches.genres}
-            selectedGenre={matches.selectedGenre}
-            onSelectGenre={onSelectGenre}
-          />
-          {renderShows(matches.shows)}
-        </>
-      )}
+        {matches && (
+          <>
+            <GenreFilters
+              genres={matches.genres}
+              selectedGenre={matches.selectedGenre}
+              onSelectGenre={onSelectGenre}
+            />
+            {renderShows(matches.shows)}
+          </>
+        )}
 
-      <SearchResultsFooter>
-        {pagination && <Pagination {...pagination} />}
-      </SearchResultsFooter>
-    </section>
-  );
-};
+        <SearchResultsFooter>
+          {pagination && <Pagination {...pagination} />}
+        </SearchResultsFooter>
+      </section>
+    );
+  },
+);

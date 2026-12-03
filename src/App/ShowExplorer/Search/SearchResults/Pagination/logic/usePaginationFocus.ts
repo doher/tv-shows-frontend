@@ -1,6 +1,7 @@
 import {
   type FocusEvent,
   type RefObject,
+  useCallback,
   useLayoutEffect,
   useRef,
 } from "react";
@@ -38,19 +39,25 @@ export const usePaginationFocus = (
     }
   }, [page, pageCount]);
 
-  const handleArrowBlur = (event: FocusEvent<HTMLButtonElement>) => {
-    if (!event.currentTarget.disabled) {
-      focusAfterPageChange.current = null;
-    }
-  };
+  const handleArrowBlur = useCallback(
+    (event: FocusEvent<HTMLButtonElement>): void => {
+      if (!event.currentTarget.disabled) {
+        focusAfterPageChange.current = null;
+      }
+    },
+    [],
+  );
 
-  const rememberArrowFocus = (button: HTMLButtonElement, nextPage: number) => {
-    const isArrowFocused = button === button.ownerDocument.activeElement;
+  const rememberArrowFocus = useCallback(
+    (button: HTMLButtonElement, nextPage: number): void => {
+      const isArrowFocused = button === button.ownerDocument.activeElement;
 
-    focusAfterPageChange.current = isArrowFocused
-      ? { page: nextPage, arrow: button }
-      : null;
-  };
+      focusAfterPageChange.current = isArrowFocused
+        ? { page: nextPage, arrow: button }
+        : null;
+    },
+    [],
+  );
 
   return { currentPageButton, handleArrowBlur, rememberArrowFocus };
 };

@@ -10,13 +10,15 @@ type Selection = { genre: string | null } | { page: number };
 
 export const changeSearchSelection = (
   selection: Selection,
-  displayed: SuccessfulSearch,
+  displayed: SuccessfulSearch | null,
   token: string | undefined,
 ): void => {
   const { search, query } = searchStore;
   const current = getDisplayedSearch(search, query, token);
+  const canChangeSelection =
+    displayed !== null && displayed === getSelectableResults(current, query);
 
-  if (displayed !== getSelectableResults(current, query)) {
+  if (!canChangeSelection) {
     return;
   }
 

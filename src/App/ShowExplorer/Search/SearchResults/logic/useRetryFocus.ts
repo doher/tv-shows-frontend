@@ -1,4 +1,4 @@
-import { type RefObject, useLayoutEffect, useRef } from "react";
+import { type RefObject, useCallback, useLayoutEffect, useRef } from "react";
 
 import type { SearchState } from "../../types";
 
@@ -32,7 +32,7 @@ export const useRetryFocus = (
     }
   }, [status]);
 
-  const retry = () => {
+  const retry = useCallback((): void => {
     waitingForRetry.current = document.activeElement === retryButton.current;
 
     if (waitingForRetry.current) {
@@ -40,7 +40,7 @@ export const useRetryFocus = (
     }
 
     onRetry();
-  };
+  }, [onRetry]);
 
   return { heading, retryButton, retry };
 };
