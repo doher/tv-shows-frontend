@@ -16,12 +16,11 @@ export interface PaginationProps {
 
 export const Pagination = memo(
   ({ page, pageCount, select }: PaginationProps) => {
-    const {
-      currentPageButton,
-      onPageClick,
-      handleArrowBlur,
-      handleArrowClick,
-    } = usePresenter(page, pageCount, select);
+    const { currentPageButton, onPageClick, handleArrowBlur } = usePresenter(
+      page,
+      pageCount,
+      select,
+    );
 
     if (pageCount <= 1) {
       return null;
@@ -35,7 +34,7 @@ export const Pagination = memo(
           disabled={page <= 1}
           value={page - 1}
           onBlur={handleArrowBlur}
-          onClick={handleArrowClick}
+          onClick={onPageClick}
         >
           ‹
         </Button>
@@ -51,7 +50,7 @@ export const Pagination = memo(
           disabled={page >= pageCount}
           value={page + 1}
           onBlur={handleArrowBlur}
-          onClick={handleArrowClick}
+          onClick={onPageClick}
         >
           ›
         </Button>

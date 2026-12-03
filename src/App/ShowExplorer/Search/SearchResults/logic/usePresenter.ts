@@ -1,51 +1,46 @@
-import { type RefObject, useId } from "react";
-
-import type { SearchPage } from "~/api/types";
-
-import type { SearchResultsProps } from "../SearchResults";
-import { getSearchFeedback } from "./getSearchFeedback";
-import { useRetryFocus } from "./useRetryFocus";
+import {
+  type RefObject,
+  useCallback,
+  useId,
+  useLayoutEffect,
+  useRef,
+} from "react";
 
 interface SearchResultsPresenter {
   titleId: string;
-  rangeLabel: string | null;
-  isBusy: boolean;
   heading: RefObject<HTMLHeadingElement | null>;
-  matches: SearchPage | null;
-  select: SearchResultsProps["model"]["select"];
   retryButton: RefObject<HTMLButtonElement | null>;
   onRetry?: () => void;
-  feedback: ReturnType<typeof getSearchFeedback>;
 }
 
 export const usePresenter = (
-  model: SearchResultsProps["model"],
-): SearchResultsPresenter | null => {
-  const { displayed, status, isBusy, retry: retrySearch } = model;
+  isBusy: boolean,
+  retrySearch: () => void,
+): SearchResultsPresenter => {
   const titleId = useId();
-  const { heading, retryButton, retry } = useRetryFocus(status, retrySearch);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const retryButton = useRef<HTMLButtonElement>(null);
+  const restoreRetryFocus = useRef(false);
 
-  if (!displayed) {
-    return null;
-  }
+  useLayoutEffect(() => {
+    if (isBusy || !restoreRetryFocus.current) {
+      return;
+    }
 
-  const results = displayed.status === "success" ? displayed.results : null;
-  const matches = results && results.resultRange.total > 0 ? results : null;
-  const range = matches?.resultRange;
-  const rangeLabel = range
-    ? `${range.first}–${range.last} из ${range.total}`
-    : null;
-  const feedback = getSearchFeedback(displayed);
+    restoreRetryFocus.current = false;
+    if (document.activeElement === heading.current) {
+      retryButton.current?.focus();
+    }
+  }, [isBusy]);
 
-  return {
-    titleId,
-    rangeLabel,
-    isBusy,
-    heading,
-    retryButton,
-    onRetry: isBusy ? undefined : retry,
-    matches,
-    select: matches ? model.select : undefined,
-    feedback,
-  };
+  const retry = useCallback((): void => {
+    restoreRetryFocus.current = document.activeElement === retryButton.current;
+    if (restoreRetryFocus.current) {
+      heading.current?.focus({ preventScroll: true });
+    }
+
+    retrySearch();
+  }, [retrySearch]);
+
+  return { titleId, heading, retryButton, onRetry: isBusy ? undefined : retry };
 };

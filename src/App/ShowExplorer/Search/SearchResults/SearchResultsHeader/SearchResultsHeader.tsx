@@ -1,21 +1,23 @@
 import { memo, type Ref } from "react";
 
+import type { ResultRange } from "~/api/types";
+
 import styles from "./SearchResultsHeader.module.css";
 
 interface SearchResultsHeaderProps {
   titleId: string;
   headingRef: Ref<HTMLHeadingElement>;
-  rangeLabel: string | null;
+  range?: ResultRange;
 }
 
 export const SearchResultsHeader = memo(
-  ({ titleId, headingRef, rangeLabel }: SearchResultsHeaderProps) => (
+  ({ titleId, headingRef, range }: SearchResultsHeaderProps) => (
     <div className={styles.heading}>
       <h2 id={titleId} ref={headingRef} tabIndex={-1}>
         Результаты
       </h2>
       <p className={styles.count} role="status">
-        {rangeLabel}
+        {range && `${range.first}–${range.last} из ${range.total}`}
       </p>
     </div>
   ),

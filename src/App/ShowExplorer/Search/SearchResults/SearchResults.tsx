@@ -1,7 +1,5 @@
 import { observer } from "mobx-react-lite";
 
-import { Button } from "~/ui-kit/Button/Button";
-
 import type { SearchProps } from "../Search";
 import type { SearchModel } from "../types";
 import { GenreFilters } from "./GenreFilters/GenreFilters";
@@ -14,32 +12,26 @@ import { SearchResultsHeader } from "./SearchResultsHeader/SearchResultsHeader";
 import styles from "./SearchResults.module.css";
 
 export interface SearchResultsProps {
-  model: Pick<
-    SearchModel,
-    "displayed" | "status" | "isBusy" | "retry" | "select"
-  >;
+  model: Pick<SearchModel, "displayed" | "isBusy" | "retry" | "select">;
   renderShows: SearchProps["renderShows"];
 }
 
 export const SearchResults = observer(
   ({ model, renderShows }: SearchResultsProps) => {
-    const presentation = usePresenter(model);
+    const { displayed, isBusy } = model;
+    const { titleId, heading, retryButton, onRetry } = usePresenter(
+      isBusy,
+      model.retry,
+    );
 
-    if (!presentation) {
+    if (!displayed) {
       return null;
     }
 
-    const {
-      titleId,
-      rangeLabel,
-      heading,
-      feedback,
-      matches,
-      select,
-      isBusy,
-      retryButton,
-      onRetry,
-    } = presentation;
+    const matches =
+      displayed.status === "success" && displayed.results.resultRange.total > 0
+        ? displayed.results
+        : null;
 
     return (
       <section
@@ -50,33 +42,26 @@ export const SearchResults = observer(
         <SearchResultsHeader
           titleId={titleId}
           headingRef={heading}
-          rangeLabel={rangeLabel}
+          range={matches?.resultRange}
         />
 
-        {feedback && (
-          <SearchFeedback {...feedback}>
-            {feedback.role === "alert" && (
-              <Button
-                className={styles.retryButton}
-                ref={retryButton}
-                onClick={onRetry}
-                aria-disabled={!onRetry}
-              >
-                Повторить поиск
-              </Button>
-            )}
-          </SearchFeedback>
-        )}
-
-        {matches && (
+        {matches ? (
           <>
             <GenreFilters
-              select={select}
+              select={model.select}
               genres={matches.genres}
               selectedGenre={matches.selectedGenre}
             />
             {renderShows(matches.shows)}
           </>
+        ) : (
+          <SearchFeedback
+            errorReason={
+              displayed.status === "error" ? displayed.errorReason : undefined
+            }
+            retryButton={retryButton}
+            onRetry={onRetry}
+          />
         )}
 
         <SearchResultsFooter>
@@ -84,7 +69,7 @@ export const SearchResults = observer(
             <Pagination
               page={matches.page}
               pageCount={matches.pageCount}
-              select={select}
+              select={model.select}
             />
           )}
         </SearchResultsFooter>

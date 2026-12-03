@@ -23,7 +23,6 @@ export type SearchState =
 export interface SearchModel {
   readonly query: string;
   readonly isBusy: boolean;
-  readonly status: SearchState["status"];
   readonly displayed: SearchOutcome | null;
   readonly select: ((selection: SearchSelection) => void) | undefined;
   readonly changeQuery: (value: string) => void;

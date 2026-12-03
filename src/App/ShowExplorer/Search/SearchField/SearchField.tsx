@@ -12,8 +12,10 @@ export interface SearchFieldProps {
 }
 
 export const SearchField = observer(({ model }: SearchFieldProps) => {
-  const { query, isBusy, inputId, inputRef, changeQuery, clearQuery } =
-    usePresenter(model);
+  const { query, isBusy } = model;
+  const { inputId, inputRef, changeQuery, clearQuery } = usePresenter(
+    model.changeQuery,
+  );
 
   return (
     <>

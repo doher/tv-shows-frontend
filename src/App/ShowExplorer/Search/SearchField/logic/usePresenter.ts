@@ -9,19 +9,15 @@ import {
 import type { SearchFieldProps } from "../SearchField";
 
 interface SearchFieldPresenter {
-  query: string;
-  isBusy: boolean;
   inputId: string;
   inputRef: RefObject<HTMLInputElement | null>;
   changeQuery: (event: ChangeEvent<HTMLInputElement>) => void;
   clearQuery: () => void;
 }
 
-export const usePresenter = ({
-  query,
-  isBusy,
-  changeQuery: setQuery,
-}: SearchFieldProps["model"]): SearchFieldPresenter => {
+export const usePresenter = (
+  setQuery: SearchFieldProps["model"]["changeQuery"],
+): SearchFieldPresenter => {
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -37,12 +33,5 @@ export const usePresenter = ({
     setQuery("");
   }, [setQuery]);
 
-  return {
-    query,
-    isBusy,
-    inputId,
-    inputRef,
-    changeQuery,
-    clearQuery,
-  };
+  return { inputId, inputRef, changeQuery, clearQuery };
 };

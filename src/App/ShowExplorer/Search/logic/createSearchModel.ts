@@ -26,9 +26,6 @@ export const createSearchModel = (
       get isBusy() {
         return getCurrentSearch(store)?.status === "pending";
       },
-      get status() {
-        return store.search.status;
-      },
       get displayed() {
         return getDisplayedSearch(store, token);
       },
