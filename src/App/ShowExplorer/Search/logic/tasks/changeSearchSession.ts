@@ -1,38 +1,36 @@
-import { getDisplayedSearch } from "../getDisplayedSearch";
-import type { SearchScope } from "../searchScope";
+import type { SearchDependencies } from "../searchDependencies";
+import { getDisplayedSearch } from "../stores/getDisplayedSearch";
+import {
+  getCurrentSearch,
+  getNormalizedQuery,
+} from "../stores/searchSelectors";
 import { searchShows } from "./searchShows";
 
 export const changeSearchSession = (
-  scope: SearchScope,
+  dependencies: SearchDependencies,
   token: string | undefined,
 ): void => {
-  const { store, requests } = scope;
+  const { store, requests } = dependencies;
   requests.cancel();
-  const { search, query } = store;
-  const currentQuery = query.trim();
-  if (!currentQuery) {
+  const query = getNormalizedQuery(store);
+  const currentSearch = getCurrentSearch(store);
+
+  if (!query) {
     return;
   }
 
-  const hasUnsentQuery =
-    search.status === "idle" || search.request.query !== currentQuery;
-  if (hasUnsentQuery) {
-    void searchShows(
-      scope,
-      { query: currentQuery, genre: null, page: 1 },
-      token,
-    );
+  const needsFreshResults =
+    !currentSearch || currentSearch.status === "pending" || token !== undefined;
 
-    return;
-  }
-
-  if (search.status === "pending" || token !== undefined) {
-    void searchShows(scope, search.request, token);
+  if (needsFreshResults) {
+    const request = currentSearch?.request ?? { query, genre: null, page: 1 };
+    void searchShows(dependencies, request, token);
 
     return;
   }
 
-  const displayed = getDisplayedSearch(search, currentQuery, token);
+  const displayed = getDisplayedSearch(store, token);
+
   if (displayed) {
     store.setSearch(displayed);
   }

@@ -1,10 +1,6 @@
 import type { SearchRequest } from "~/api/types";
 
-export const replaceSearchUrl = ({
-  query,
-  genre,
-  page,
-}: SearchRequest): void => {
+export const writeSearchUrl = ({ query, genre, page }: SearchRequest): void => {
   const currentHref = location.href;
   const url = new URL(currentHref);
   const shouldIncludePage = query !== "" && page > 1;

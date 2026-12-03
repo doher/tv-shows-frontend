@@ -4,7 +4,6 @@ import type { Show } from "~/api/types";
 
 import { PageHeader } from "../../components/PageHeader/PageHeader";
 import { usePresenter } from "./logic/usePresenter";
-import { Pagination } from "./Pagination/Pagination";
 import { SearchField } from "./SearchField/SearchField";
 import { SearchResults } from "./SearchResults/SearchResults";
 
@@ -24,11 +23,7 @@ export const Search = memo(({ token, renderShows, children }: SearchProps) => {
       <PageHeader actions={children}>
         <SearchField model={model} />
       </PageHeader>
-      <SearchResults
-        model={model}
-        renderShows={renderShows}
-        pagination={<Pagination model={model} />}
-      />
+      <SearchResults model={model} renderShows={renderShows} />
     </div>
   );
 });

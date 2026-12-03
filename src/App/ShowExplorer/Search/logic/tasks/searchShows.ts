@@ -1,17 +1,16 @@
 import { apiService } from "~/api";
 import type { SearchRequest } from "~/api/types";
 
-import { getDisplayedSearch } from "../getDisplayedSearch";
-import type { SearchScope } from "../searchScope";
+import type { SearchDependencies } from "../searchDependencies";
+import { getDisplayedSearch } from "../stores/getDisplayedSearch";
+import { getNormalizedQuery } from "../stores/searchSelectors";
 
 export const searchShows = async (
-  scope: SearchScope,
+  { store, requests }: SearchDependencies,
   request: SearchRequest,
   token: string | undefined,
 ): Promise<void> => {
-  const { store, requests } = scope;
-  const { query, search } = store;
-  if (request.query !== query.trim()) {
+  if (request.query !== getNormalizedQuery(store)) {
     return;
   }
 
@@ -19,10 +18,11 @@ export const searchShows = async (
   store.setSearch({
     status: "pending",
     request,
-    previous: getDisplayedSearch(search, query, token),
+    previous: getDisplayedSearch(store, token),
   });
 
   const result = await apiService.getSearchPage(request, signal, token);
+
   if (signal.aborted) {
     return;
   }

@@ -1,5 +1,4 @@
 import { observer } from "mobx-react-lite";
-import type { ReactNode } from "react";
 
 import { Button } from "~/ui-kit/Button/Button";
 
@@ -7,6 +6,7 @@ import type { SearchProps } from "../Search";
 import type { SearchModel } from "../types";
 import { GenreFilters } from "./GenreFilters/GenreFilters";
 import { usePresenter } from "./logic/usePresenter";
+import { Pagination } from "./Pagination/Pagination";
 import { SearchFeedback } from "./SearchFeedback/SearchFeedback";
 import { SearchResultsFooter } from "./SearchResultsFooter/SearchResultsFooter";
 import { SearchResultsHeader } from "./SearchResultsHeader/SearchResultsHeader";
@@ -19,11 +19,10 @@ export interface SearchResultsProps {
     "displayed" | "status" | "isBusy" | "retry" | "select"
   >;
   renderShows: SearchProps["renderShows"];
-  pagination: ReactNode;
 }
 
 export const SearchResults = observer(
-  ({ model, renderShows, pagination }: SearchResultsProps) => {
+  ({ model, renderShows }: SearchResultsProps) => {
     const presentation = usePresenter(model);
 
     if (!presentation) {
@@ -36,6 +35,7 @@ export const SearchResults = observer(
       heading,
       feedback,
       matches,
+      select,
       isBusy,
       retryButton,
       onRetry,
@@ -71,7 +71,7 @@ export const SearchResults = observer(
         {matches && (
           <>
             <GenreFilters
-              model={model}
+              select={select}
               genres={matches.genres}
               selectedGenre={matches.selectedGenre}
             />
@@ -79,7 +79,15 @@ export const SearchResults = observer(
           </>
         )}
 
-        <SearchResultsFooter>{pagination}</SearchResultsFooter>
+        <SearchResultsFooter>
+          {matches && (
+            <Pagination
+              page={matches.page}
+              pageCount={matches.pageCount}
+              select={select}
+            />
+          )}
+        </SearchResultsFooter>
       </section>
     );
   },

@@ -2,7 +2,7 @@ import { type RefObject, useId } from "react";
 
 import type { SearchPage } from "~/api/types";
 
-import type { SearchModel } from "../../types";
+import type { SearchResultsProps } from "../SearchResults";
 import { getSearchFeedback } from "./getSearchFeedback";
 import { useRetryFocus } from "./useRetryFocus";
 
@@ -12,20 +12,16 @@ interface SearchResultsPresenter {
   isBusy: boolean;
   heading: RefObject<HTMLHeadingElement | null>;
   matches: SearchPage | null;
+  select: SearchResultsProps["model"]["select"];
   retryButton: RefObject<HTMLButtonElement | null>;
   onRetry?: () => void;
   feedback: ReturnType<typeof getSearchFeedback>;
 }
 
-export const usePresenter = ({
-  displayed,
-  status,
-  isBusy,
-  retry: retrySearch,
-}: Pick<
-  SearchModel,
-  "displayed" | "status" | "isBusy" | "retry"
->): SearchResultsPresenter | null => {
+export const usePresenter = (
+  model: SearchResultsProps["model"],
+): SearchResultsPresenter | null => {
+  const { displayed, status, isBusy, retry: retrySearch } = model;
   const titleId = useId();
   const { heading, retryButton, retry } = useRetryFocus(status, retrySearch);
 
@@ -49,6 +45,7 @@ export const usePresenter = ({
     retryButton,
     onRetry: isBusy ? undefined : retry,
     matches,
+    select: matches ? model.select : undefined,
     feedback,
   };
 };

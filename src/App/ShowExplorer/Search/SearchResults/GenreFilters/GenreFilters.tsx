@@ -1,25 +1,24 @@
-import { observer } from "mobx-react-lite";
-import { type ReactElement, useMemo } from "react";
+import { memo, type ReactElement, useMemo } from "react";
 
-import type { SearchModel } from "../../types";
+import type { SearchSelection } from "../../types";
 import { GenreChip } from "./GenreChip/GenreChip";
 import { usePresenter } from "./logic/usePresenter";
 
 import styles from "./GenreFilters.module.css";
 
 export interface GenreFiltersProps {
-  model: Pick<SearchModel, "select">;
+  select?: (selection: SearchSelection) => void;
   genres: readonly string[];
   selectedGenre: string | null;
 }
 
-export const GenreFilters = observer(
+export const GenreFilters = memo(
   ({
-    model,
+    select,
     genres,
     selectedGenre,
   }: GenreFiltersProps): ReactElement | null => {
-    const { selectGenre } = usePresenter(model);
+    const { selectGenre } = usePresenter(select);
     const chips = useMemo(
       () =>
         genres.map((genre) => (

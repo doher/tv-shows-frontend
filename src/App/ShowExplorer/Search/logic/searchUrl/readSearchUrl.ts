@@ -1,6 +1,6 @@
 import type { SearchRequest } from "~/api/types";
 
-const parsePage = (param: string) => {
+const parsePage = (param: string): number => {
   if (!/^\d+$/.test(param)) {
     return 1;
   }

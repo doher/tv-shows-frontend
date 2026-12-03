@@ -1,19 +1,22 @@
-import { getPendingSearch } from "../getPendingSearch";
-import type { SearchScope } from "../searchScope";
+import type { SearchDependencies } from "../searchDependencies";
+import {
+  getCurrentSearch,
+  getNormalizedQuery,
+} from "../stores/searchSelectors";
 import { resetSearch } from "./resetSearch";
 import { searchShows } from "./searchShows";
 
 export const typeQuery = (
-  scope: SearchScope,
+  dependencies: SearchDependencies,
   value: string,
   token: string | undefined,
 ): void => {
-  const { store, requests } = scope;
-  const previousQuery = store.query.trim();
+  const { store, requests } = dependencies;
+  const previousQuery = getNormalizedQuery(store);
   const query = value.trim();
 
   if (!query) {
-    resetSearch(scope, value);
+    resetSearch(dependencies, value);
 
     return;
   }
@@ -24,25 +27,21 @@ export const typeQuery = (
     return;
   }
 
-  const { search } = store;
-  const pending = getPendingSearch(search, query);
+  const current = getCurrentSearch(store);
 
-  if (pending) {
-    void searchShows(scope, pending.request, token);
+  if (current?.status === "pending") {
+    void searchShows(dependencies, current.request, token);
 
     return;
   }
 
-  const isCurrentQuery =
-    search.status !== "idle" && search.request.query === query;
-
-  if (isCurrentQuery) {
+  if (current) {
     requests.cancel();
 
     return;
   }
 
   requests.schedule(() => {
-    void searchShows(scope, { query, genre: null, page: 1 }, token);
+    void searchShows(dependencies, { query, genre: null, page: 1 }, token);
   });
 };

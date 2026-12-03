@@ -1,9 +1,9 @@
 import { runInAction } from "mobx";
 
-import type { SearchScope } from "../searchScope";
+import type { SearchDependencies } from "../searchDependencies";
 
 export const resetSearch = (
-  { store, requests }: SearchScope,
+  { store, requests }: SearchDependencies,
   query = "",
 ): void => {
   requests.cancel();

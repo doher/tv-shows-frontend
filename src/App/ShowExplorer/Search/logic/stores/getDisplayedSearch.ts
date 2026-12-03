@@ -1,20 +1,21 @@
-import type { CompletedSearch, SearchState } from "../types";
+import type { CompletedSearch } from "../../types";
+import { getLastResult, getNormalizedQuery } from "./searchSelectors";
+import type { SearchStore } from "./searchStore";
 
 export const getDisplayedSearch = (
-  search: SearchState,
-  query: string,
+  store: SearchStore,
   token: string | undefined,
 ): CompletedSearch | null => {
-  const completed = search.status === "pending" ? search.previous : search;
+  const completed = getLastResult(store);
 
-  if (!completed || completed.status === "idle") {
+  if (!completed) {
     return null;
   }
 
   const hasCards =
     completed.status === "success" && completed.results.shows.length > 0;
   const shouldDisplaySearch =
-    hasCards || completed.request.query === query.trim();
+    hasCards || completed.request.query === getNormalizedQuery(store);
 
   if (!shouldDisplaySearch) {
     return null;

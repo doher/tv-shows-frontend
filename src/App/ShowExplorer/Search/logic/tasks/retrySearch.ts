@@ -1,14 +1,16 @@
-import type { SearchScope } from "../searchScope";
+import type { SearchDependencies } from "../searchDependencies";
+import { getCurrentSearch } from "../stores/searchSelectors";
 import { searchShows } from "./searchShows";
 
 export const retrySearch = (
-  scope: SearchScope,
+  dependencies: SearchDependencies,
   token: string | undefined,
 ): void => {
-  const current = scope.store.search;
-  if (current.status !== "error") {
+  const current = getCurrentSearch(dependencies.store);
+
+  if (current?.status !== "error" || current.token !== token) {
     return;
   }
 
-  void searchShows(scope, current.request, token);
+  void searchShows(dependencies, current.request, token);
 };

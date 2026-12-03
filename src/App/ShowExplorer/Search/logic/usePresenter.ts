@@ -1,13 +1,17 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import type { SearchModel } from "../types";
 import { createSearchModel } from "./createSearchModel";
-import { SearchScope } from "./searchScope";
-import { useSyncSearchUrl } from "./useSyncSearchUrl/useSyncSearchUrl";
+import { readSearchUrl } from "./searchUrl/readSearchUrl";
+import { useSyncSearchUrl } from "./searchUrl/useSyncSearchUrl";
+import { useSearchLifecycle } from "./useSearchLifecycle";
 
 export const usePresenter = (token: string | undefined): SearchModel => {
-  const [scope] = useState(() => new SearchScope());
-  useSyncSearchUrl(scope, token);
+  const dependencies = useSearchLifecycle(readSearchUrl, token);
+  useSyncSearchUrl(dependencies.store);
 
-  return useMemo(() => createSearchModel(scope, token), [scope, token]);
+  return useMemo(
+    () => createSearchModel(dependencies, token),
+    [dependencies, token],
+  );
 };

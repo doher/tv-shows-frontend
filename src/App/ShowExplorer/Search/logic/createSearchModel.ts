@@ -1,20 +1,22 @@
 import { computed, observable } from "mobx";
 
-import type { CompletedSearch, SearchModel } from "../types";
-import { getDisplayedSearch } from "./getDisplayedSearch";
-import { getPendingSearch } from "./getPendingSearch";
-import { getSelectableResults } from "./getSelectableResults";
-import type { SearchScope } from "./searchScope";
+import type { SearchModel } from "../types";
+import type { SearchDependencies } from "./searchDependencies";
+import { getDisplayedSearch } from "./stores/getDisplayedSearch";
+import {
+  getCurrentSearch,
+  getSelectableResults,
+} from "./stores/searchSelectors";
 import { changeSearchSelection } from "./tasks/changeSearchSelection";
 import { retrySearch } from "./tasks/retrySearch";
 import { typeQuery } from "./tasks/typeQuery";
 
 export const createSearchModel = (
-  scope: SearchScope,
+  dependencies: SearchDependencies,
   token: string | undefined,
 ): SearchModel => {
-  const { store } = scope;
-  const query = computed(() => store.query.trim());
+  const { store } = dependencies;
+  const selectable = computed(() => getSelectableResults(store, token));
 
   return observable(
     {
@@ -22,25 +24,26 @@ export const createSearchModel = (
         return store.query;
       },
       get isBusy() {
-        return getPendingSearch(store.search, query.get()) !== null;
+        return getCurrentSearch(store)?.status === "pending";
       },
       get status() {
         return store.search.status;
       },
-      get displayed(): CompletedSearch | null {
-        return getDisplayedSearch(store.search, query.get(), token);
+      get displayed() {
+        return getDisplayedSearch(store, token);
       },
       get select(): SearchModel["select"] {
-        const shown = getSelectableResults(this.displayed, query.get());
+        const shown = selectable.get();
+
         if (!shown) {
           return undefined;
         }
 
         return (selection) =>
-          changeSearchSelection(scope, selection, shown, token);
+          changeSearchSelection(dependencies, selection, shown);
       },
-      changeQuery: (value: string) => typeQuery(scope, value, token),
-      retry: () => retrySearch(scope, token),
+      changeQuery: (value: string) => typeQuery(dependencies, value, token),
+      retry: () => retrySearch(dependencies, token),
     },
     {},
     { deep: false },
