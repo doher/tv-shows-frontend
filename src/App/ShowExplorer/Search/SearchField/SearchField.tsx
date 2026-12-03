@@ -1,3 +1,6 @@
+import { observer } from "mobx-react-lite";
+
+import type { SearchModel } from "../types";
 import { ClearSearchButton } from "./ClearSearchButton/ClearSearchButton";
 import { usePresenter } from "./logic/usePresenter";
 import { SearchIcon } from "./SearchIcon/SearchIcon";
@@ -5,18 +8,12 @@ import { SearchIcon } from "./SearchIcon/SearchIcon";
 import styles from "./SearchField.module.css";
 
 export interface SearchFieldProps {
-  query: string;
-  isBusy: boolean;
-  onQueryChange: (value: string) => void;
+  model: Pick<SearchModel, "query" | "isBusy" | "changeQuery">;
 }
 
-export const SearchField = ({
-  query,
-  isBusy,
-  onQueryChange,
-}: SearchFieldProps) => {
-  const { inputId, inputRef, changeQuery, clearQuery } =
-    usePresenter(onQueryChange);
+export const SearchField = observer(({ model }: SearchFieldProps) => {
+  const { query, isBusy, inputId, inputRef, changeQuery, clearQuery } =
+    usePresenter(model);
 
   return (
     <>
@@ -40,4 +37,4 @@ export const SearchField = ({
       </search>
     </>
   );
-};
+});

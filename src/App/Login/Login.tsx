@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 import { PageHeader } from "../components/PageHeader/PageHeader";
 import { LoginForm, type LoginFormProps } from "./LoginForm/LoginForm";
 
@@ -8,7 +10,7 @@ export interface LoginProps {
   onLogin: LoginFormProps["onLogin"];
 }
 
-export const Login = ({ searchHref, onLogin }: LoginProps) => (
+export const Login = memo(({ searchHref, onLogin }: LoginProps) => (
   <section className={styles.page}>
     <PageHeader />
     <div className={styles.card}>
@@ -22,4 +24,4 @@ export const Login = ({ searchHref, onLogin }: LoginProps) => (
       </a>
     </div>
   </section>
-);
+));

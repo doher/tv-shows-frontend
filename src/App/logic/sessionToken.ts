@@ -17,7 +17,5 @@ export const writeSessionToken = (token: string | null): void => {
     }
 
     sessionStorage.setItem(TOKEN_KEY, token);
-  } catch {
-    // Если хранилище вкладки недоступно, сессия продолжает работать в памяти.
-  }
+  } catch {}
 };

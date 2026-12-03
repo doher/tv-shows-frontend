@@ -6,15 +6,16 @@ interface GenreFiltersPresenter {
   selectGenre?: MouseEventHandler<HTMLButtonElement>;
 }
 
-export const usePresenter = (
-  onSelectGenre: GenreFiltersProps["onSelectGenre"],
-): GenreFiltersPresenter => {
+export const usePresenter = ({
+  select,
+}: GenreFiltersProps["model"]): GenreFiltersPresenter => {
   const selectGenre = useCallback(
     (event: MouseEvent<HTMLButtonElement>): void => {
-      onSelectGenre?.(event.currentTarget.getAttribute("value"));
+      const genre = event.currentTarget.getAttribute("value");
+      select?.({ genre });
     },
-    [onSelectGenre],
+    [select],
   );
 
-  return { selectGenre: onSelectGenre ? selectGenre : undefined };
+  return { selectGenre: select ? selectGenre : undefined };
 };

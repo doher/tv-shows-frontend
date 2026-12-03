@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 import { usePresenter } from "./logic/usePresenter";
 
 import styles from "./ShowCardPoster.module.css";
@@ -6,7 +8,7 @@ interface ShowCardPosterProps {
   posterUrl?: string;
 }
 
-export const ShowCardPoster = ({ posterUrl }: ShowCardPosterProps) => {
+export const ShowCardPoster = memo(({ posterUrl }: ShowCardPosterProps) => {
   const { poster, handlePosterError } = usePresenter(posterUrl);
 
   return poster ? (
@@ -19,4 +21,4 @@ export const ShowCardPoster = ({ posterUrl }: ShowCardPosterProps) => {
   ) : (
     <span className={styles.sun} aria-hidden="true" />
   );
-};
+});

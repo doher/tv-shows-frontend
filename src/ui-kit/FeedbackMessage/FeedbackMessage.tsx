@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 import styles from "./FeedbackMessage.module.css";
 
 interface FeedbackMessageProps {
@@ -5,8 +7,10 @@ interface FeedbackMessageProps {
   children: string;
 }
 
-export const FeedbackMessage = ({ role, children }: FeedbackMessageProps) => (
-  <p className={styles.message} role={role}>
-    {children}
-  </p>
+export const FeedbackMessage = memo(
+  ({ role, children }: FeedbackMessageProps) => (
+    <p className={styles.message} role={role}>
+      {children}
+    </p>
+  ),
 );

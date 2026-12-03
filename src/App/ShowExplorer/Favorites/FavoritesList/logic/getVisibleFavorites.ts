@@ -7,9 +7,9 @@ export interface VisibleFavorites {
 
 export const getVisibleFavorites = (
   favorites: readonly Show[] | null,
-  retained: ReadonlyMap<number, Show> | null,
+  retained: ReadonlyMap<number, Show>,
 ): VisibleFavorites => {
-  if (retained === null || favorites === null) {
+  if (favorites === null) {
     return { visibleShows: null, canRestore: false };
   }
 

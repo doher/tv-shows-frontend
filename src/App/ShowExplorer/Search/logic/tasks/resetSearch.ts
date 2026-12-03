@@ -1,12 +1,14 @@
 import { runInAction } from "mobx";
 
-import { searchRequests } from "../searchRequests";
-import { searchStore } from "../stores/searchStore";
+import type { SearchScope } from "../searchScope";
 
-export const resetSearch = (query = ""): void => {
-  searchRequests.cancel();
+export const resetSearch = (
+  { store, requests }: SearchScope,
+  query = "",
+): void => {
+  requests.cancel();
   runInAction(() => {
-    searchStore.setQuery(query);
-    searchStore.setSearch({ status: "idle" });
+    store.setQuery(query);
+    store.setSearch({ status: "idle" });
   });
 };

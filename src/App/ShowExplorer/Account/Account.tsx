@@ -1,3 +1,6 @@
+import { memo } from "react";
+
+import type { Session } from "~/api/types";
 import { Button } from "~/ui-kit/Button/Button";
 import { FeedbackMessage } from "~/ui-kit/FeedbackMessage/FeedbackMessage";
 
@@ -5,17 +8,18 @@ import { usePresenter } from "./logic/usePresenter";
 
 import styles from "./Account.module.css";
 
-export type AccountProps =
-  | { account: null; loginHref: string }
-  | {
-      account: { email: string; onLogout: () => Promise<boolean> };
-      loginHref?: never;
-    };
+export interface AccountProps {
+  session: Session | null;
+  onLogout: (token: string) => Promise<boolean>;
+}
 
-export const Account = ({ account, loginHref }: AccountProps) => {
-  const { status, handleLogout, loginLink } = usePresenter(account?.onLogout);
+export const Account = memo(({ session, onLogout }: AccountProps) => {
+  const { status, handleLogout, loginLink, loginHref } = usePresenter(
+    session?.token,
+    onLogout,
+  );
 
-  if (account === null) {
+  if (!session) {
     return (
       <a className={styles.login} href={loginHref} ref={loginLink}>
         Войти
@@ -23,13 +27,12 @@ export const Account = ({ account, loginHref }: AccountProps) => {
     );
   }
 
-  const { email } = account;
   const isLoggingOut = status === "pending";
 
   return (
     <div className={styles.root}>
-      <span className={styles.email} title={email}>
-        {email}
+      <span className={styles.email} title={session.email}>
+        {session.email}
       </span>
       <Button
         className={styles.logout}
@@ -48,4 +51,4 @@ export const Account = ({ account, loginHref }: AccountProps) => {
       )}
     </div>
   );
-};
+});

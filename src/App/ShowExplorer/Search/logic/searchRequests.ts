@@ -1,6 +1,6 @@
 const DEBOUNCE_MS = 350;
 
-class SearchRequests {
+export class SearchRequests {
   private debounceTimer?: ReturnType<typeof setTimeout>;
   private active?: AbortController;
 
@@ -12,6 +12,7 @@ class SearchRequests {
   start() {
     this.cancel();
     this.active = new AbortController();
+
     return this.active.signal;
   }
 
@@ -21,5 +22,3 @@ class SearchRequests {
     this.active = undefined;
   }
 }
-
-export const searchRequests = new SearchRequests();

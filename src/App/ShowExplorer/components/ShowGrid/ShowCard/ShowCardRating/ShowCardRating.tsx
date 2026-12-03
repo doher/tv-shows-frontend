@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 import { StarIcon } from "~/ui-kit/StarIcon/StarIcon";
 
 import styles from "./ShowCardRating.module.css";
@@ -8,7 +10,7 @@ interface ShowCardRatingProps {
   value: number | null;
 }
 
-export const ShowCardRating = ({ value }: ShowCardRatingProps) => {
+export const ShowCardRating = memo(({ value }: ShowCardRatingProps) => {
   if (value === null) {
     return null;
   }
@@ -23,4 +25,4 @@ export const ShowCardRating = ({ value }: ShowCardRatingProps) => {
       <span className={styles.visuallyHidden}> из 10</span>
     </span>
   );
-};
+});

@@ -1,22 +1,20 @@
-import type { SuccessfulSearch } from "../../types";
+import type { SearchSelection, SuccessfulSearch } from "../../types";
 import { getDisplayedSearch } from "../getDisplayedSearch";
 import { getPendingSearch } from "../getPendingSearch";
 import { getSelectableResults } from "../getSelectableResults";
-import { searchRequests } from "../searchRequests";
-import { searchStore } from "../stores/searchStore";
+import type { SearchScope } from "../searchScope";
 import { searchShows } from "./searchShows";
 
-type Selection = { genre: string | null } | { page: number };
-
 export const changeSearchSelection = (
-  selection: Selection,
-  displayed: SuccessfulSearch | null,
+  scope: SearchScope,
+  selection: SearchSelection,
+  displayed: SuccessfulSearch,
   token: string | undefined,
 ): void => {
-  const { search, query } = searchStore;
+  const { store, requests } = scope;
+  const { search, query } = store;
   const current = getDisplayedSearch(search, query, token);
-  const canChangeSelection =
-    displayed !== null && displayed === getSelectableResults(current, query);
+  const canChangeSelection = displayed === getSelectableResults(current, query);
 
   if (!canChangeSelection) {
     return;
@@ -36,8 +34,8 @@ export const changeSearchSelection = (
   const isDisplayedSelection = nextGenre === selectedGenre && nextPage === page;
 
   if (isDisplayedSelection) {
-    searchRequests.cancel();
-    searchStore.setSearch(displayed);
+    requests.cancel();
+    store.setSearch(displayed);
 
     return;
   }
@@ -47,5 +45,5 @@ export const changeSearchSelection = (
     genre: nextGenre,
     page: nextPage,
   };
-  void searchShows(request, token);
+  void searchShows(scope, request, token);
 };

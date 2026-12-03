@@ -2,20 +2,21 @@ import { apiService } from "~/api";
 import type { SearchRequest } from "~/api/types";
 
 import { getDisplayedSearch } from "../getDisplayedSearch";
-import { searchRequests } from "../searchRequests";
-import { searchStore } from "../stores/searchStore";
+import type { SearchScope } from "../searchScope";
 
 export const searchShows = async (
+  scope: SearchScope,
   request: SearchRequest,
   token: string | undefined,
 ): Promise<void> => {
-  const { query, search } = searchStore;
+  const { store, requests } = scope;
+  const { query, search } = store;
   if (request.query !== query.trim()) {
     return;
   }
 
-  const signal = searchRequests.start();
-  searchStore.setSearch({
+  const signal = requests.start();
+  store.setSearch({
     status: "pending",
     request,
     previous: getDisplayedSearch(search, query, token),
@@ -26,5 +27,5 @@ export const searchShows = async (
     return;
   }
 
-  searchStore.setSearch({ ...result, request, token });
+  store.setSearch({ ...result, request, token });
 };

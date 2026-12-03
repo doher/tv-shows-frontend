@@ -1,27 +1,47 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { replaceRoute, routes, useRoute } from "~/route";
 
 import type { LoginProps } from "../Login/Login";
 import type { SessionFeedbackProps } from "../SessionFeedback/SessionFeedback";
 import type { ShowExplorerProps } from "../ShowExplorer/ShowExplorer";
-import { getExplorerSession } from "./getExplorerSession";
-import { sessionStore } from "./stores/sessionStore";
+import { SessionStore } from "./stores/sessionStore";
+import { clearSession } from "./tasks/clearSession";
 import { logIn } from "./tasks/logIn";
+import { logOut } from "./tasks/logOut";
 import { useSessionRestore } from "./useSessionRestore";
 
 interface AppPresenter {
-  restore: SessionFeedbackProps;
-  login: LoginProps | null;
+  onLogin: LoginProps["onLogin"];
   explorer: ShowExplorerProps;
+  showLogin: boolean;
+  searchHref: string;
+  restore: SessionFeedbackProps | null;
 }
 
 export const usePresenter = (): AppPresenter => {
-  const { status: restoreStatus, retry: retryRestore } = useSessionRestore();
+  const [store] = useState(() => new SessionStore());
+  const { status, retry } = useSessionRestore(store);
   const isLoginRoute = useRoute() === "login";
-  const session = sessionStore.session;
-  const showLogin = restoreStatus !== "loading" && isLoginRoute && !session;
-  const shouldReturnToSearch = isLoginRoute && session !== null;
+  const session = store.session;
+  const isSignedIn = session !== null;
+  const isRestoring = status === "loading";
+  const showLogin = !isRestoring && isLoginRoute && !isSignedIn;
+  const shouldReturnToSearch = isLoginRoute && isSignedIn;
+  const showFeedback = isRestoring || (!isSignedIn && status !== "ready");
+
+  const onLogin = useCallback<LoginProps["onLogin"]>(
+    (email, signal) => logIn(store, email, signal),
+    [store],
+  );
+  const onLogout = useCallback<ShowExplorerProps["onLogout"]>(
+    (token) => logOut(store, token),
+    [store],
+  );
+  const onSessionExpired = useCallback<ShowExplorerProps["onSessionExpired"]>(
+    (token) => clearSession(store, token),
+    [store],
+  );
 
   useEffect(() => {
     if (shouldReturnToSearch) {
@@ -29,12 +49,11 @@ export const usePresenter = (): AppPresenter => {
     }
   }, [shouldReturnToSearch]);
 
-  const restore = { status: restoreStatus, onRetry: retryRestore };
-  const login = showLogin
-    ? { searchHref: routes.search, onLogin: logIn }
-    : null;
-  const explorerSession = session && getExplorerSession(session);
-  const explorer = { loginHref: routes.login, session: explorerSession };
-
-  return { restore, login, explorer };
+  return {
+    onLogin,
+    explorer: { session, onLogout, onSessionExpired },
+    showLogin,
+    searchHref: routes.search,
+    restore: showFeedback ? { status, onRetry: retry } : null,
+  };
 };

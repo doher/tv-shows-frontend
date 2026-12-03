@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 import { Button } from "~/ui-kit/Button/Button";
 
 import styles from "./ClearSearchButton.module.css";
@@ -6,7 +8,7 @@ interface ClearSearchButtonProps {
   onClick: () => void;
 }
 
-export const ClearSearchButton = ({ onClick }: ClearSearchButtonProps) => (
+export const ClearSearchButton = memo(({ onClick }: ClearSearchButtonProps) => (
   <Button
     className={styles.button}
     aria-label="Очистить поиск"
@@ -14,4 +16,4 @@ export const ClearSearchButton = ({ onClick }: ClearSearchButtonProps) => (
   >
     <span aria-hidden="true">×</span>
   </Button>
-);
+));

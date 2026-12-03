@@ -8,18 +8,16 @@ import { ShowExplorer } from "./ShowExplorer/ShowExplorer";
 import styles from "./App.module.css";
 
 export const App = observer(() => {
-  const { restore, login, explorer } = usePresenter();
-  const isRestoring = restore.status === "loading";
-  const showSessionFeedback = isRestoring || explorer.session === null;
+  const { showLogin, searchHref, restore, onLogin, explorer } = usePresenter();
 
   return (
     <main className={styles.root}>
-      {login ? (
-        <Login {...login} />
+      {showLogin ? (
+        <Login searchHref={searchHref} onLogin={onLogin} />
       ) : (
         <>
-          {showSessionFeedback && <SessionFeedback {...restore} />}
-          {!isRestoring && <ShowExplorer {...explorer} />}
+          {restore && <SessionFeedback {...restore} />}
+          {restore?.status !== "loading" && <ShowExplorer {...explorer} />}
         </>
       )}
     </main>

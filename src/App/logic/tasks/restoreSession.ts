@@ -2,10 +2,13 @@ import { apiService } from "~/api";
 import { HTTP_UNAUTHORIZED } from "~/api/types";
 
 import { readSessionToken } from "../sessionToken";
-import { sessionStore } from "../stores/sessionStore";
+import type { SessionStore } from "../stores/sessionStore";
 import { clearSession } from "./clearSession";
 
-export const restoreSession = async (signal: AbortSignal): Promise<boolean> => {
+export const restoreSession = async (
+  store: SessionStore,
+  signal: AbortSignal,
+): Promise<boolean> => {
   const token = readSessionToken();
 
   if (token === null) {
@@ -20,7 +23,7 @@ export const restoreSession = async (signal: AbortSignal): Promise<boolean> => {
   }
 
   if (response.ok) {
-    sessionStore.setSession({ token, email: response.data.email });
+    store.setSession({ token, email: response.data.email });
 
     return true;
   }
@@ -29,7 +32,7 @@ export const restoreSession = async (signal: AbortSignal): Promise<boolean> => {
     return false;
   }
 
-  clearSession(token);
+  clearSession(store, token);
 
   return true;
 };

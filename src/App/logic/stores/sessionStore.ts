@@ -2,7 +2,7 @@ import { makeAutoObservable } from "mobx";
 
 import type { Session } from "~/api/types";
 
-class SessionStore {
+export class SessionStore {
   private current: Session | null = null;
 
   constructor() {
@@ -17,5 +17,3 @@ class SessionStore {
     this.current = session;
   }
 }
-
-export const sessionStore = new SessionStore();

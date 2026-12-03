@@ -1,7 +1,7 @@
 import { autorun } from "mobx";
 import { useLayoutEffect, useRef } from "react";
 
-import { searchStore } from "../stores/searchStore";
+import type { SearchScope } from "../searchScope";
 import { changeSearchSession } from "../tasks/changeSearchSession";
 import { resetSearch } from "../tasks/resetSearch";
 import { searchShows } from "../tasks/searchShows";
@@ -9,33 +9,36 @@ import { getSearchUrlRequest } from "./getSearchUrlRequest";
 import { readSearchUrl } from "./readSearchUrl";
 import { replaceSearchUrl } from "./replaceSearchUrl";
 
-export const useSyncSearchUrl = (token: string | undefined): void => {
+export const useSyncSearchUrl = (
+  scope: SearchScope,
+  token: string | undefined,
+): void => {
   const previousToken = useRef(token);
 
   useLayoutEffect(() => {
     const initial = readSearchUrl();
 
     if (initial.query) {
-      searchStore.setQuery(initial.query);
-      void searchShows(initial, previousToken.current);
+      scope.store.setQuery(initial.query);
+      void searchShows(scope, initial, previousToken.current);
     } else {
-      resetSearch();
+      resetSearch(scope);
     }
 
     const stopSync = autorun(() => {
-      replaceSearchUrl(getSearchUrlRequest(searchStore.search));
+      replaceSearchUrl(getSearchUrlRequest(scope.store.search));
     });
 
     return () => {
       stopSync();
-      resetSearch();
+      resetSearch(scope);
     };
-  }, []);
+  }, [scope]);
 
   useLayoutEffect(() => {
     if (previousToken.current !== token) {
       previousToken.current = token;
-      changeSearchSession(token);
+      changeSearchSession(scope, token);
     }
-  }, [token]);
+  }, [scope, token]);
 };

@@ -1,15 +1,15 @@
-import type { ButtonProps } from "./types";
+import { type ComponentProps, memo } from "react";
 
 import styles from "./Button.module.css";
 
-export const Button = ({
-  className,
-  type = "button",
-  ...props
-}: ButtonProps) => {
-  const buttonClassName = className
-    ? `${styles.button} ${className}`
-    : styles.button;
+type ButtonProps = ComponentProps<"button">;
 
-  return <button {...props} type={type} className={buttonClassName} />;
-};
+export const Button = memo(
+  ({ className, type = "button", ...props }: ButtonProps) => {
+    const buttonClassName = className
+      ? `${styles.button} ${className}`
+      : styles.button;
+
+    return <button {...props} type={type} className={buttonClassName} />;
+  },
+);

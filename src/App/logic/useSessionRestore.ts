@@ -2,14 +2,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { SessionFeedbackProps } from "../SessionFeedback/SessionFeedback";
 import { readSessionToken } from "./sessionToken";
+import type { SessionStore } from "./stores/sessionStore";
 import { restoreSession } from "./tasks/restoreSession";
 
 interface SessionRestore {
-  status: SessionFeedbackProps["status"];
+  status: SessionFeedbackProps["status"] | "ready";
   retry: () => void;
 }
 
-export const useSessionRestore = (): SessionRestore => {
+export const useSessionRestore = (store: SessionStore): SessionRestore => {
   const [status, setStatus] = useState<SessionRestore["status"]>(() =>
     readSessionToken() === null ? "ready" : "loading",
   );
@@ -19,12 +20,12 @@ export const useSessionRestore = (): SessionRestore => {
     request.current?.abort();
     const controller = new AbortController();
     request.current = controller;
-    const restored = await restoreSession(controller.signal);
+    const restored = await restoreSession(store, controller.signal);
 
     if (!controller.signal.aborted) {
       setStatus(restored ? "ready" : "error");
     }
-  }, []);
+  }, [store]);
 
   useEffect(() => {
     void checkSession();
@@ -32,10 +33,10 @@ export const useSessionRestore = (): SessionRestore => {
     return () => request.current?.abort();
   }, [checkSession]);
 
-  const retry = (): void => {
+  const retry = useCallback((): void => {
     setStatus("retrying");
     void checkSession();
-  };
+  }, [checkSession]);
 
   const sessionWasCleared = status === "error" && readSessionToken() === null;
 

@@ -1,6 +1,8 @@
+import { memo } from "react";
+
 import styles from "./SearchIcon.module.css";
 
-export const SearchIcon = () => (
+export const SearchIcon = memo(() => (
   <svg
     className={styles.icon}
     aria-hidden="true"
@@ -13,4 +15,4 @@ export const SearchIcon = () => (
     <circle cx="11" cy="11" r="7" />
     <path d="m16 16 4 4" />
   </svg>
-);
+));

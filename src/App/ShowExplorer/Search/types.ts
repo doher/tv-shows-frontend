@@ -7,6 +7,8 @@ export type CompletedSearch = {
 
 export type SuccessfulSearch = Extract<CompletedSearch, { status: "success" }>;
 
+export type SearchSelection = { genre: string | null } | { page: number };
+
 export type PendingSearch = {
   readonly status: "pending";
   readonly request: SearchRequest;
@@ -17,3 +19,13 @@ export type SearchState =
   | { readonly status: "idle" }
   | PendingSearch
   | CompletedSearch;
+
+export interface SearchModel {
+  readonly query: string;
+  readonly isBusy: boolean;
+  readonly status: SearchState["status"];
+  readonly displayed: SearchOutcome | null;
+  readonly select: ((selection: SearchSelection) => void) | undefined;
+  readonly changeQuery: (value: string) => void;
+  readonly retry: () => void;
+}

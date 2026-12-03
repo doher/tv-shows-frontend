@@ -1,9 +1,12 @@
-import { Observer } from "mobx-react-lite";
-
-import { Toast } from "~/ui-kit/Toast/Toast";
+import { memo, useCallback } from "react";
 
 import type { FavoritesModel } from "../types";
-import { FavoritesDrawer } from "./FavoritesDrawer/FavoritesDrawer";
+import {
+  FavoritesDrawer,
+  type FavoritesDrawerProps,
+} from "./FavoritesDrawer/FavoritesDrawer";
+import { FavoritesList } from "./FavoritesList/FavoritesList";
+import { FavoritesNotice } from "./FavoritesNotice/FavoritesNotice";
 import { FavoritesTrigger } from "./FavoritesTrigger/FavoritesTrigger";
 import { usePresenter } from "./logic/usePresenter";
 
@@ -13,27 +16,43 @@ interface FavoritesProps {
   model: FavoritesModel;
 }
 
-export const Favorites = ({ model }: FavoritesProps) => {
-  const { isOpen, panelId, trigger, drawer, open, close } = usePresenter(model);
+export const Favorites = memo(({ model }: FavoritesProps) => {
+  const { isOpen, panelId, trigger, drawer, open, close } = usePresenter(
+    model.refresh,
+  );
+
+  const renderContent = useCallback<FavoritesDrawerProps["renderContent"]>(
+    (contentKey, closeButton) => (
+      <>
+        {contentKey !== null && (
+          <FavoritesList
+            key={contentKey}
+            model={model}
+            closeButton={closeButton}
+          />
+        )}
+        <FavoritesNotice model={model} active={contentKey !== null} />
+      </>
+    ),
+    [model],
+  );
 
   return (
     <div className={styles.root}>
       <FavoritesTrigger
-        ref={trigger}
         model={model}
+        ref={trigger}
         isOpen={isOpen}
         panelId={panelId}
         onOpen={open}
       />
-      <Observer>
-        {() => <Toast notice={isOpen ? null : model.notice} />}
-      </Observer>
+      <FavoritesNotice model={model} active={!isOpen} />
       <FavoritesDrawer
         ref={drawer}
-        model={model}
         panelId={panelId}
         onClose={close}
+        renderContent={renderContent}
       />
     </div>
   );
-};
+});

@@ -1,8 +1,14 @@
-import type { ToastProps } from "./types";
+import { memo } from "react";
+
+import type { ToastMessage } from "./types";
 
 import styles from "./Toast.module.css";
 
-export const Toast = ({ notice }: ToastProps) => (
+interface ToastProps {
+  notice: ToastMessage | null;
+}
+
+export const Toast = memo(({ notice }: ToastProps) => (
   <div className={styles.root}>
     <div role="status">
       {notice?.kind === "success" && (
@@ -19,4 +25,4 @@ export const Toast = ({ notice }: ToastProps) => (
       )}
     </div>
   </div>
-);
+));

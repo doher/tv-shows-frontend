@@ -3,15 +3,15 @@ import {
   type MouseEvent,
   type RefObject,
   useCallback,
-  useMemo,
 } from "react";
 
 import type { PaginationProps } from "../Pagination";
 import { usePaginationFocus } from "./usePaginationFocus";
 
 interface PaginationPresenter {
+  page: number;
+  pageCount: number;
   currentPageButton: RefObject<HTMLButtonElement | null>;
-  pageNumbers: readonly number[];
   onPageClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   handleArrowBlur: (event: FocusEvent<HTMLButtonElement>) => void;
   hasPagination: boolean;
@@ -21,43 +21,42 @@ interface PaginationPresenter {
 }
 
 export const usePresenter = ({
-  page,
-  pageCount,
-  onSelectPage,
-}: PaginationProps): PaginationPresenter => {
+  displayed,
+  select,
+}: PaginationProps["model"]): PaginationPresenter => {
+  const results = displayed?.status === "success" ? displayed.results : null;
+  const page = results?.page ?? 1;
+  const pageCount = results?.pageCount ?? 0;
   const { currentPageButton, handleArrowBlur, rememberArrowFocus } =
     usePaginationFocus(page, pageCount);
 
-  const pageNumbers = useMemo(
-    () => Array.from({ length: pageCount }, (_, index) => index + 1),
-    [pageCount],
-  );
   const handlePageClick = useCallback(
     (event: MouseEvent<HTMLButtonElement>): void => {
       const nextPage = Number(event.currentTarget.value);
-      onSelectPage?.(nextPage);
+      select?.({ page: nextPage });
     },
-    [onSelectPage],
+    [select],
   );
 
   const handleArrowClick = useCallback(
     (event: MouseEvent<HTMLButtonElement>): void => {
-      if (!onSelectPage) {
+      if (!select) {
         return;
       }
 
       const arrow = event.currentTarget;
       const nextPage = Number(arrow.value);
       rememberArrowFocus(arrow, nextPage);
-      onSelectPage(nextPage);
+      select({ page: nextPage });
     },
-    [onSelectPage, rememberArrowFocus],
+    [select, rememberArrowFocus],
   );
 
   return {
+    page,
+    pageCount,
     currentPageButton,
-    pageNumbers,
-    onPageClick: onSelectPage ? handlePageClick : undefined,
+    onPageClick: select ? handlePageClick : undefined,
     handleArrowBlur,
     hasPagination: pageCount > 1,
     canGoBack: page > 1,

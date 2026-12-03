@@ -1,3 +1,4 @@
+import { runInAction } from "mobx";
 import { useCallback, useMemo, useState } from "react";
 
 import type { Show } from "~/api/types";
@@ -7,36 +8,33 @@ import {
   getVisibleFavorites,
   type VisibleFavorites,
 } from "./getVisibleFavorites";
+import { RetainedFavoritesStore } from "./stores/retainedFavoritesStore";
 
 export interface RetainedFavorites extends VisibleFavorites {
   toggleFavorite: (show: Show) => void;
-  onOpen: () => void;
-  onAfterClose: () => void;
 }
 
 export const useRetainedFavorites = (
   favorites: readonly Show[] | null,
   onToggle: FavoritesModel["onToggle"],
 ): RetainedFavorites => {
-  const [retained, setRetained] = useState<ReadonlyMap<number, Show> | null>(
-    null,
-  );
-  const onOpen = (): void => setRetained(new Map());
-  const onAfterClose = (): void => setRetained(null);
+  const [store] = useState(() => new RetainedFavoritesStore());
+  const retained = store.shows;
 
   const toggleFavorite = useCallback(
     (show: Show): void => {
-      setRetained((current) => {
-        if (current === null || current.get(show.id) === show) {
-          return current;
+      runInAction(() => {
+        const current = store.shows;
+
+        if (current.get(show.id) !== show) {
+          const nextShows = new Map(current).set(show.id, show);
+          store.setShows(nextShows);
         }
 
-        return new Map(current).set(show.id, show);
+        void onToggle(show);
       });
-
-      void onToggle(show);
     },
-    [onToggle],
+    [store, onToggle],
   );
 
   const { visibleShows, canRestore } = useMemo(
@@ -44,5 +42,5 @@ export const useRetainedFavorites = (
     [favorites, retained],
   );
 
-  return { visibleShows, canRestore, toggleFavorite, onOpen, onAfterClose };
+  return { visibleShows, canRestore, toggleFavorite };
 };

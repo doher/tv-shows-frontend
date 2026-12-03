@@ -1,26 +1,22 @@
-import type { Ref } from "react";
-
 import type { SearchOutcome } from "~/api/types";
 
 import type { SearchFeedbackProps } from "../SearchFeedback/SearchFeedback";
 
 export const getSearchFeedback = (
   search: SearchOutcome,
-  retryButton: Ref<HTMLButtonElement>,
-  onRetry?: () => void,
-): SearchFeedbackProps | null => {
+): Pick<SearchFeedbackProps, "role" | "message"> | null => {
   if (search.status === "error") {
     const message =
       search.errorReason === "rateLimited"
         ? "Слишком много запросов. Попробуйте через несколько секунд."
         : "Не удалось загрузить сериалы. Попробуйте ещё раз.";
 
-    return { kind: "error", message, retryButton, onRetry };
+    return { role: "alert", message };
   }
 
   if (search.results.resultRange.total === 0) {
     return {
-      kind: "status",
+      role: "status",
       message: "Ничего не найдено. Попробуйте другое название.",
     };
   }

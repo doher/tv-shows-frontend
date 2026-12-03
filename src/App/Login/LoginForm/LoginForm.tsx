@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 import { Button } from "~/ui-kit/Button/Button";
 import { FeedbackMessage } from "~/ui-kit/FeedbackMessage/FeedbackMessage";
 
@@ -9,7 +11,7 @@ export interface LoginFormProps {
   onLogin: (email: string, signal: AbortSignal) => Promise<boolean>;
 }
 
-export const LoginForm = ({ onLogin }: LoginFormProps) => {
+export const LoginForm = memo(({ onLogin }: LoginFormProps) => {
   const { email, status, changeEmail, submit } = usePresenter(onLogin);
   const isPending = status === "pending";
 
@@ -38,4 +40,4 @@ export const LoginForm = ({ onLogin }: LoginFormProps) => {
       </Button>
     </form>
   );
-};
+});

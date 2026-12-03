@@ -2,7 +2,7 @@ import { makeAutoObservable } from "mobx";
 
 import type { SearchState } from "../../types";
 
-class SearchStore {
+export class SearchStore {
   private queryValue = "";
   private searchValue: SearchState = { status: "idle" };
 
@@ -26,5 +26,3 @@ class SearchStore {
     this.searchValue = value;
   }
 }
-
-export const searchStore = new SearchStore();

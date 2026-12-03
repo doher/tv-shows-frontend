@@ -7,6 +7,10 @@
   list-style: none;
 }
 
+.item {
+  position: relative;
+}
+
 @container shows (max-width: 530px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);

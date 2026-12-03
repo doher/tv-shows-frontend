@@ -1,3 +1,5 @@
+@value retryButton: kadr-button-compact;
+
 .root {
   container: shows / inline-size;
   padding-top: 17px;

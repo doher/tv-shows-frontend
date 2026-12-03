@@ -1,38 +1,53 @@
-import type { ReactElement } from "react";
+import { memo, useCallback } from "react";
+
+import type { Show } from "~/api/types";
 
 import { Account, type AccountProps } from "./Account/Account";
-import { ShowGrid, type ShowGridProps } from "./components/ShowGrid/ShowGrid";
+import { FavoriteButton } from "./components/FavoriteButton/FavoriteButton";
+import { ShowGrid } from "./components/ShowGrid/ShowGrid";
 import { Favorites } from "./Favorites/Favorites";
 import { usePresenter } from "./logic/usePresenter";
-import { Search } from "./Search/Search";
+import { Search, type SearchProps } from "./Search/Search";
 
 import styles from "./ShowExplorer.module.css";
 
-export interface ShowExplorerProps {
-  loginHref: string;
-  session: {
-    token: string;
-    account: NonNullable<AccountProps["account"]>;
-    onSessionExpired: () => void;
-  } | null;
+export interface ShowExplorerProps extends AccountProps {
+  onSessionExpired: (token: string) => void;
 }
 
-const renderSearchGrid = (props: ShowGridProps): ReactElement => (
-  <ShowGrid {...props} />
+export const ShowExplorer = memo(
+  ({ session, onLogout, onSessionExpired }: ShowExplorerProps) => {
+    const token = session?.token;
+    const { favorites } = usePresenter(token, onSessionExpired);
+    const renderFavoriteButton = useCallback(
+      (show: Show) =>
+        favorites && (
+          <FavoriteButton
+            show={show}
+            isFavorite={favorites.isFavorite}
+            onToggle={favorites.onToggle}
+          />
+        ),
+      [favorites],
+    );
+    const renderShows = useCallback<SearchProps["renderShows"]>(
+      (shows) => (
+        <ShowGrid
+          label="Найденные сериалы"
+          shows={shows}
+          renderAction={renderFavoriteButton}
+        />
+      ),
+      [renderFavoriteButton],
+    );
+
+    return (
+      <Search token={token} renderShows={renderShows}>
+        <div className={styles.actions}>
+          <Account session={session} onLogout={onLogout} />
+          {favorites && <Favorites key={token} model={favorites} />}
+        </div>
+      </Search>
+    );
+  },
 );
-
-export const ShowExplorer = ({ loginHref, session }: ShowExplorerProps) => {
-  const { favorites, renderShows } = usePresenter(session, renderSearchGrid);
-  const account: AccountProps = session
-    ? { account: session.account }
-    : { account: null, loginHref };
-
-  return (
-    <Search token={session?.token} renderShows={renderShows}>
-      <div className={styles.actions}>
-        <Account {...account} />
-        {favorites && <Favorites key={session?.token} model={favorites} />}
-      </div>
-    </Search>
-  );
-};

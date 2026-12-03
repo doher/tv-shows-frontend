@@ -8,16 +8,16 @@ import type { FavoritesModel } from "../../types";
 
 import styles from "./FavoritesTrigger.module.css";
 
-export interface FavoritesTriggerProps {
+interface FavoritesTriggerProps {
+  model: Pick<FavoritesModel, "count">;
   ref: Ref<HTMLButtonElement>;
-  model: FavoritesModel;
   isOpen: boolean;
   panelId: string;
   onOpen: () => void;
 }
 
 export const FavoritesTrigger = observer(
-  ({ ref, model, isOpen, panelId, onOpen }: FavoritesTriggerProps) => {
+  ({ model, ref, isOpen, panelId, onOpen }: FavoritesTriggerProps) => {
     const { count } = model;
 
     return (

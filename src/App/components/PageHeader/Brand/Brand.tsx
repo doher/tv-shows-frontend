@@ -1,6 +1,8 @@
+import { memo } from "react";
+
 import styles from "./Brand.module.css";
 
-export const Brand = () => {
+export const Brand = memo(() => {
   return (
     <p className={styles.brand}>
       <svg
@@ -21,4 +23,4 @@ export const Brand = () => {
       </span>
     </p>
   );
-};
+});

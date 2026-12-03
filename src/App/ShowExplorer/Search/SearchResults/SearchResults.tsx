@@ -1,67 +1,85 @@
-import { memo, type ReactNode } from "react";
+import { observer } from "mobx-react-lite";
+import type { ReactNode } from "react";
 
-import type { SearchOutcome, Show } from "~/api/types";
+import { Button } from "~/ui-kit/Button/Button";
 
-import type { SearchState } from "../types";
+import type { SearchProps } from "../Search";
+import type { SearchModel } from "../types";
 import { GenreFilters } from "./GenreFilters/GenreFilters";
 import { usePresenter } from "./logic/usePresenter";
-import { Pagination } from "./Pagination/Pagination";
 import { SearchFeedback } from "./SearchFeedback/SearchFeedback";
 import { SearchResultsFooter } from "./SearchResultsFooter/SearchResultsFooter";
 import { SearchResultsHeader } from "./SearchResultsHeader/SearchResultsHeader";
 
 import styles from "./SearchResults.module.css";
 
-const RESULTS_TITLE_ID = "results-title";
-
 export interface SearchResultsProps {
-  renderShows: (shows: readonly Show[]) => ReactNode;
-  displayed: SearchOutcome | null;
-  requestStatus: SearchState["status"];
-  isBusy: boolean;
-  onRetry: () => void;
-  onSelectGenre?: (genre: string | null) => void;
-  onSelectPage?: (page: number) => void;
+  model: Pick<
+    SearchModel,
+    "displayed" | "status" | "isBusy" | "retry" | "select"
+  >;
+  renderShows: SearchProps["renderShows"];
+  pagination: ReactNode;
 }
 
-export const SearchResults = memo(
-  ({ renderShows, onSelectGenre, ...search }: SearchResultsProps) => {
-    const presentation = usePresenter(search);
+export const SearchResults = observer(
+  ({ model, renderShows, pagination }: SearchResultsProps) => {
+    const presentation = usePresenter(model);
 
     if (!presentation) {
       return null;
     }
 
-    const { heading, feedback, matches, pagination } = presentation;
+    const {
+      titleId,
+      rangeLabel,
+      heading,
+      feedback,
+      matches,
+      isBusy,
+      retryButton,
+      onRetry,
+    } = presentation;
 
     return (
       <section
         className={styles.root}
-        aria-labelledby={RESULTS_TITLE_ID}
-        aria-busy={search.isBusy}
+        aria-labelledby={titleId}
+        aria-busy={isBusy}
       >
         <SearchResultsHeader
-          titleId={RESULTS_TITLE_ID}
+          titleId={titleId}
           headingRef={heading}
-          range={matches?.resultRange ?? null}
+          rangeLabel={rangeLabel}
         />
 
-        {feedback !== null && <SearchFeedback {...feedback} />}
+        {feedback && (
+          <SearchFeedback {...feedback}>
+            {feedback.role === "alert" && (
+              <Button
+                className={styles.retryButton}
+                ref={retryButton}
+                onClick={onRetry}
+                aria-disabled={!onRetry}
+              >
+                Повторить поиск
+              </Button>
+            )}
+          </SearchFeedback>
+        )}
 
         {matches && (
           <>
             <GenreFilters
+              model={model}
               genres={matches.genres}
               selectedGenre={matches.selectedGenre}
-              onSelectGenre={onSelectGenre}
             />
             {renderShows(matches.shows)}
           </>
         )}
 
-        <SearchResultsFooter>
-          {pagination && <Pagination {...pagination} />}
-        </SearchResultsFooter>
+        <SearchResultsFooter>{pagination}</SearchResultsFooter>
       </section>
     );
   },

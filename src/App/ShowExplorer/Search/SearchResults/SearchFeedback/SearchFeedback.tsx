@@ -1,32 +1,22 @@
-import { FeedbackMessage } from "~/ui-kit/FeedbackMessage/FeedbackMessage";
+import { memo, type ReactNode } from "react";
 
-import {
-  RetrySearchButton,
-  type RetrySearchButtonProps,
-} from "./RetrySearchButton/RetrySearchButton";
+import { FeedbackMessage } from "~/ui-kit/FeedbackMessage/FeedbackMessage";
 
 import styles from "./SearchFeedback.module.css";
 
-export type SearchFeedbackProps =
-  | { kind: "status"; message: string }
-  | ({ kind: "error"; message: string } & RetrySearchButtonProps);
+export interface SearchFeedbackProps {
+  role: "status" | "alert";
+  message: string;
+  children?: ReactNode;
+}
 
-export const SearchFeedback = ({
-  message,
-  ...feedback
-}: SearchFeedbackProps) => (
-  <div className={styles.feedback}>
-    <FeedbackMessage
-      key={feedback.kind}
-      role={feedback.kind === "error" ? "alert" : "status"}
-    >
-      {message}
-    </FeedbackMessage>
-    {feedback.kind === "error" && (
-      <RetrySearchButton
-        retryButton={feedback.retryButton}
-        onRetry={feedback.onRetry}
-      />
-    )}
-  </div>
+export const SearchFeedback = memo(
+  ({ role, message, children }: SearchFeedbackProps) => (
+    <div className={styles.feedback}>
+      <FeedbackMessage key={role} role={role}>
+        {message}
+      </FeedbackMessage>
+      {children}
+    </div>
+  ),
 );

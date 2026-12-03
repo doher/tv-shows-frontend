@@ -12,7 +12,9 @@ interface FavoritesPresenter {
   close: () => void;
 }
 
-export const usePresenter = (model: FavoritesModel): FavoritesPresenter => {
+export const usePresenter = (
+  refresh: FavoritesModel["refresh"],
+): FavoritesPresenter => {
   const [isOpen, setIsOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const drawer = useRef<FavoritesDrawerHandle>(null);
@@ -21,8 +23,8 @@ export const usePresenter = (model: FavoritesModel): FavoritesPresenter => {
   const open = useCallback((): void => {
     drawer.current?.open();
     setIsOpen(true);
-    void model.refresh();
-  }, [model]);
+    void refresh();
+  }, [refresh]);
 
   const close = useCallback((): void => {
     setIsOpen(false);

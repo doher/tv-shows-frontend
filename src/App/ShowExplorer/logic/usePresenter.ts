@@ -1,7 +1,5 @@
-import { type ReactNode, useCallback, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
-import type { ShowGridProps } from "../components/ShowGrid/ShowGrid";
-import type { SearchProps } from "../Search/Search";
 import type { ShowExplorerProps } from "../ShowExplorer";
 import type { FavoritesModel } from "../types";
 import { createFavoritesModel } from "./createFavoritesModel";
@@ -11,19 +9,19 @@ import { useFavoritesRefresh } from "./useFavoritesRefresh";
 
 interface ShowExplorerPresenter {
   favorites: FavoritesModel | null;
-  renderShows: SearchProps["renderShows"];
 }
 
 export const usePresenter = (
-  session: ShowExplorerProps["session"],
-  renderGrid: (props: ShowGridProps) => ReactNode,
+  token: string | undefined,
+  onSessionExpired: ShowExplorerProps["onSessionExpired"],
 ): ShowExplorerPresenter => {
   const [active, setActive] = useState<FavoritesSession | null>(null);
 
-  if (active?.token !== session?.token) {
-    const next = session
-      ? new FavoritesSession(session.token, session.onSessionExpired)
-      : null;
+  if (active?.token !== token) {
+    const next =
+      token !== undefined
+        ? new FavoritesSession(token, onSessionExpired)
+        : null;
     setActive(next);
   }
 
@@ -33,16 +31,6 @@ export const usePresenter = (
     () => active && createFavoritesModel(active),
     [active],
   );
-  const renderShows = useCallback<SearchProps["renderShows"]>(
-    (shows) =>
-      renderGrid({
-        label: "Найденные сериалы",
-        shows,
-        isFavorite: favorites?.isFavorite,
-        onToggle: favorites?.onToggle,
-      }),
-    [renderGrid, favorites],
-  );
 
-  return { favorites, renderShows };
+  return { favorites };
 };

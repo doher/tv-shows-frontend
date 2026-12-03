@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 import styles from "./ShowCardInfo.module.css";
 
 interface ShowCardInfoProps {
@@ -5,7 +7,7 @@ interface ShowCardInfoProps {
   metadata: string;
 }
 
-export const ShowCardInfo = ({ name, metadata }: ShowCardInfoProps) => (
+export const ShowCardInfo = memo(({ name, metadata }: ShowCardInfoProps) => (
   <div className={styles.info}>
     <h3 className={styles.title} title={name}>
       {name}
@@ -16,4 +18,4 @@ export const ShowCardInfo = ({ name, metadata }: ShowCardInfoProps) => (
       </p>
     )}
   </div>
-);
+));

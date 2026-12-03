@@ -6,32 +6,40 @@ import {
   useRef,
 } from "react";
 
+import type { SearchFieldProps } from "../SearchField";
+
 interface SearchFieldPresenter {
+  query: string;
+  isBusy: boolean;
   inputId: string;
   inputRef: RefObject<HTMLInputElement | null>;
   changeQuery: (event: ChangeEvent<HTMLInputElement>) => void;
   clearQuery: () => void;
 }
 
-export const usePresenter = (
-  onQueryChange: (value: string) => void,
-): SearchFieldPresenter => {
+export const usePresenter = ({
+  query,
+  isBusy,
+  changeQuery: setQuery,
+}: SearchFieldProps["model"]): SearchFieldPresenter => {
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
 
   const changeQuery = useCallback(
     (event: ChangeEvent<HTMLInputElement>): void => {
-      onQueryChange(event.currentTarget.value);
+      setQuery(event.currentTarget.value);
     },
-    [onQueryChange],
+    [setQuery],
   );
 
   const clearQuery = useCallback((): void => {
     inputRef.current?.focus();
-    onQueryChange("");
-  }, [onQueryChange]);
+    setQuery("");
+  }, [setQuery]);
 
   return {
+    query,
+    isBusy,
     inputId,
     inputRef,
     changeQuery,

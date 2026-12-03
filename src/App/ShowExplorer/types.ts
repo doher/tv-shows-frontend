@@ -10,11 +10,15 @@ export type FavoriteState =
       readonly refreshFailed?: true;
     };
 
-export interface FavoritesModel {
+export interface FavoriteControls {
+  isFavorite: (show: Show) => boolean;
+  onToggle: (show: Show) => void;
+}
+
+export interface FavoritesModel extends FavoriteControls {
   readonly list: FavoriteState;
   readonly count: number | null;
   readonly notice: ToastMessage | null;
-  isFavorite: (show: Show) => boolean;
   onToggle: (show: Show) => Promise<void>;
   refresh: () => Promise<void>;
 }

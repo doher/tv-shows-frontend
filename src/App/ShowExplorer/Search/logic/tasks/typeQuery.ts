@@ -1,29 +1,34 @@
 import { getPendingSearch } from "../getPendingSearch";
-import { searchRequests } from "../searchRequests";
-import { searchStore } from "../stores/searchStore";
+import type { SearchScope } from "../searchScope";
 import { resetSearch } from "./resetSearch";
 import { searchShows } from "./searchShows";
 
-export const typeQuery = (value: string, token: string | undefined): void => {
-  const previousQuery = searchStore.query.trim();
+export const typeQuery = (
+  scope: SearchScope,
+  value: string,
+  token: string | undefined,
+): void => {
+  const { store, requests } = scope;
+  const previousQuery = store.query.trim();
   const query = value.trim();
 
   if (!query) {
-    resetSearch(value);
+    resetSearch(scope, value);
+
     return;
   }
 
-  searchStore.setQuery(value);
+  store.setQuery(value);
 
   if (query === previousQuery) {
     return;
   }
 
-  const { search } = searchStore;
+  const { search } = store;
   const pending = getPendingSearch(search, query);
 
   if (pending) {
-    void searchShows(pending.request, token);
+    void searchShows(scope, pending.request, token);
 
     return;
   }
@@ -32,11 +37,12 @@ export const typeQuery = (value: string, token: string | undefined): void => {
     search.status !== "idle" && search.request.query === query;
 
   if (isCurrentQuery) {
-    searchRequests.cancel();
+    requests.cancel();
+
     return;
   }
 
-  searchRequests.schedule(() => {
-    void searchShows({ query, genre: null, page: 1 }, token);
+  requests.schedule(() => {
+    void searchShows(scope, { query, genre: null, page: 1 }, token);
   });
 };

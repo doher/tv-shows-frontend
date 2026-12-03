@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 
 import { Brand } from "./Brand/Brand";
 import { Horizon } from "./Horizon/Horizon";
@@ -10,7 +10,7 @@ export interface PageHeaderProps {
   children?: ReactNode;
 }
 
-export const PageHeader = ({ actions, children }: PageHeaderProps) => (
+export const PageHeader = memo(({ actions, children }: PageHeaderProps) => (
   <header className={styles.hero}>
     <Horizon />
     <div className={styles.toolbar}>
@@ -19,4 +19,4 @@ export const PageHeader = ({ actions, children }: PageHeaderProps) => (
     </div>
     {children}
   </header>
-);
+));

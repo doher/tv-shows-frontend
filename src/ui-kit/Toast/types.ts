@@ -3,7 +3,3 @@ export interface ToastMessage {
   readonly kind: "success" | "error";
   readonly message: string;
 }
-
-export interface ToastProps {
-  notice: ToastMessage | null;
-}

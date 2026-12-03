@@ -1,31 +1,35 @@
-import { memo, type RefCallback } from "react";
+import { memo, type ReactNode, type RefCallback, useMemo } from "react";
 
 import type { Show } from "~/api/types";
 
-import { ShowCard, type ShowCardProps } from "./ShowCard/ShowCard";
+import { ShowCard } from "./ShowCard/ShowCard";
 
 import styles from "./ShowGrid.module.css";
 
 export interface ShowGridProps {
   label: string;
   shows: readonly Show[];
-  isFavorite?: ShowCardProps["isFavorite"];
-  onToggle?: ShowCardProps["onToggle"];
   cardRef?: RefCallback<HTMLLIElement>;
+  renderAction?: (show: Show) => ReactNode;
 }
 
 export const ShowGrid = memo(
-  ({ label, shows, isFavorite, onToggle, cardRef }: ShowGridProps) => (
-    <ul className={styles.grid} aria-label={label}>
-      {shows.map((show) => (
-        <ShowCard
-          key={show.id}
-          ref={cardRef}
-          show={show}
-          isFavorite={isFavorite}
-          onToggle={onToggle}
-        />
-      ))}
-    </ul>
-  ),
+  ({ label, shows, cardRef, renderAction }: ShowGridProps) => {
+    const cards = useMemo(
+      () =>
+        shows.map((show) => (
+          <li key={show.id} ref={cardRef} className={styles.item}>
+            <ShowCard show={show} />
+            {renderAction?.(show)}
+          </li>
+        )),
+      [shows, cardRef, renderAction],
+    );
+
+    return (
+      <ul className={styles.grid} aria-label={label}>
+        {cards}
+      </ul>
+    );
+  },
 );

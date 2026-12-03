@@ -1,9 +1,10 @@
 import { apiService } from "~/api";
 
 import { writeSessionToken } from "../sessionToken";
-import { sessionStore } from "../stores/sessionStore";
+import type { SessionStore } from "../stores/sessionStore";
 
 export const logIn = async (
+  store: SessionStore,
   email: string,
   signal: AbortSignal,
 ): Promise<boolean> => {
@@ -14,7 +15,7 @@ export const logIn = async (
   }
 
   writeSessionToken(session.token);
-  sessionStore.setSession(session);
+  store.setSession(session);
 
   return true;
 };

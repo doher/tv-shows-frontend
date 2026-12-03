@@ -1,31 +1,33 @@
-import type { RefObject } from "react";
+import { type RefObject, useId } from "react";
 
 import type { SearchPage } from "~/api/types";
 
-import type { PaginationProps } from "../Pagination/Pagination";
-import type { SearchFeedbackProps } from "../SearchFeedback/SearchFeedback";
-import type { SearchResultsProps } from "../SearchResults";
+import type { SearchModel } from "../../types";
 import { getSearchFeedback } from "./getSearchFeedback";
 import { useRetryFocus } from "./useRetryFocus";
 
 interface SearchResultsPresenter {
+  titleId: string;
+  rangeLabel: string | null;
+  isBusy: boolean;
   heading: RefObject<HTMLHeadingElement | null>;
   matches: SearchPage | null;
-  pagination: PaginationProps | null;
-  feedback: SearchFeedbackProps | null;
+  retryButton: RefObject<HTMLButtonElement | null>;
+  onRetry?: () => void;
+  feedback: ReturnType<typeof getSearchFeedback>;
 }
 
 export const usePresenter = ({
   displayed,
-  requestStatus,
+  status,
   isBusy,
-  onRetry,
-  onSelectPage,
+  retry: retrySearch,
 }: Pick<
-  SearchResultsProps,
-  "displayed" | "requestStatus" | "isBusy" | "onRetry" | "onSelectPage"
+  SearchModel,
+  "displayed" | "status" | "isBusy" | "retry"
 >): SearchResultsPresenter | null => {
-  const { heading, retryButton, retry } = useRetryFocus(requestStatus, onRetry);
+  const titleId = useId();
+  const { heading, retryButton, retry } = useRetryFocus(status, retrySearch);
 
   if (!displayed) {
     return null;
@@ -33,16 +35,20 @@ export const usePresenter = ({
 
   const results = displayed.status === "success" ? displayed.results : null;
   const matches = results && results.resultRange.total > 0 ? results : null;
-  const handleRetry = isBusy ? undefined : retry;
-  const feedback = getSearchFeedback(displayed, retryButton, handleRetry);
-  const pagination = results
-    ? { page: results.page, pageCount: results.pageCount, onSelectPage }
+  const range = matches?.resultRange;
+  const rangeLabel = range
+    ? `${range.first}–${range.last} из ${range.total}`
     : null;
+  const feedback = getSearchFeedback(displayed);
 
   return {
+    titleId,
+    rangeLabel,
+    isBusy,
     heading,
+    retryButton,
+    onRetry: isBusy ? undefined : retry,
     matches,
-    pagination,
     feedback,
   };
 };

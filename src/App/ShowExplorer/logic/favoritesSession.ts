@@ -23,7 +23,7 @@ export class FavoritesSession {
 
   constructor(
     readonly token: string,
-    private readonly onSessionExpired: () => void,
+    private readonly onSessionExpired: (token: string) => void,
   ) {}
 
   isFavorite(show: Show): boolean {
@@ -45,7 +45,7 @@ export class FavoritesSession {
       return false;
     }
 
-    this.onSessionExpired();
+    this.onSessionExpired(this.token);
 
     return true;
   }
