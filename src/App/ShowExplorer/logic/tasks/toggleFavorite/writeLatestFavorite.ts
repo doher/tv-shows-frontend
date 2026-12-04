@@ -1,6 +1,6 @@
 import { runInAction } from "mobx";
 
-import { apiService } from "~/api";
+import { setFavorite } from "~/libs/http";
 
 import type { FavoritesSession } from "../../favoritesSession";
 import { refreshFavorites } from "../refreshFavorites";
@@ -17,7 +17,7 @@ export const writeLatestFavorite = async (
   const { changes, confirmed } = store;
   const shouldFavorite = changes.get(id) !== null;
   const confirmedAtSend = confirmed.status === "ready" ? confirmed.shows : null;
-  const response = await apiService.setFavorite(id, shouldFavorite, token);
+  const response = await setFavorite(id, shouldFavorite, token);
 
   if (session.handleUnauthorized(response)) {
     return null;

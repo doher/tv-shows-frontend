@@ -1,5 +1,4 @@
-import { apiService } from "~/api";
-import type { SearchRequest } from "~/api/types";
+import { getSearchPage, type SearchRequest } from "~/libs/http";
 
 import type { SearchDependencies } from "../searchDependencies";
 import { getDisplayedSearch } from "../stores/getDisplayedSearch";
@@ -21,7 +20,7 @@ export const searchShows = async (
     previous: getDisplayedSearch(store, token),
   });
 
-  const result = await apiService.getSearchPage(request, signal, token);
+  const result = await getSearchPage(request, signal, token);
 
   if (signal.aborted) {
     return;

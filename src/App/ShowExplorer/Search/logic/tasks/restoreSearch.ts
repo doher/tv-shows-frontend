@@ -1,4 +1,4 @@
-import type { SearchRequest } from "~/api/types";
+import type { SearchRequest } from "~/libs/http";
 
 import type { SearchDependencies } from "../searchDependencies";
 import { resetSearch } from "./resetSearch";

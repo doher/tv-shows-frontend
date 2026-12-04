@@ -1,6 +1,6 @@
 import { makeAutoObservable } from "mobx";
 
-import type { Show } from "~/api/types";
+import type { Show } from "~/libs/http";
 import type { ToastMessage } from "~/ui-kit/Toast/types";
 
 import type { FavoriteState } from "../../types";

@@ -26,3 +26,16 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.info[data-variant="poster"] {
+  position: relative;
+  grid-template-rows: auto;
+  padding: 48px 14px 16px;
+  padding-inline-start: var(--show-caption-inset, 14px);
+  background: linear-gradient(transparent, #100b1be8 44px, var(--kadr-bg));
+}
+
+.info[data-variant="poster"] .title {
+  block-size: auto;
+  text-wrap: balance;
+}

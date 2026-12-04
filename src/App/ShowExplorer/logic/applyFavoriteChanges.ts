@@ -1,4 +1,4 @@
-import type { Show } from "~/api/types";
+import type { Show } from "~/libs/http";
 
 import type { FavoriteState } from "../types";
 

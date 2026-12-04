@@ -1,6 +1,6 @@
 import { makeAutoObservable } from "mobx";
 
-import type { Show } from "~/api/types";
+import type { Show } from "~/libs/http";
 
 export class RetainedFavoritesStore {
   private retainedShows: ReadonlyMap<number, Show> = new Map();

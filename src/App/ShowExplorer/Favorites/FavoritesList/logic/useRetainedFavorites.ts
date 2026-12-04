@@ -1,7 +1,7 @@
 import { runInAction } from "mobx";
 import { useCallback, useMemo, useState } from "react";
 
-import type { Show } from "~/api/types";
+import type { Show } from "~/libs/http";
 
 import type { FavoritesModel } from "../../../types";
 import {

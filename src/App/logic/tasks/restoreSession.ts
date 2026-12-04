@@ -1,5 +1,4 @@
-import { apiService } from "~/api";
-import { HTTP_UNAUTHORIZED } from "~/api/types";
+import { getCurrentUser, HTTP_UNAUTHORIZED } from "~/libs/http";
 
 import { readSessionToken } from "../sessionToken";
 import type { SessionStore } from "../stores/sessionStore";
@@ -15,7 +14,7 @@ export const restoreSession = async (
     return true;
   }
 
-  const response = await apiService.getCurrentUser(token, signal);
+  const response = await getCurrentUser(token, signal);
   const isCurrentRequest = !signal.aborted && readSessionToken() === token;
 
   if (!isCurrentRequest) {

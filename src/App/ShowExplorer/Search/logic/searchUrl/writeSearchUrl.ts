@@ -1,4 +1,4 @@
-import type { SearchRequest } from "~/api/types";
+import type { SearchRequest } from "~/libs/http";
 
 export const writeSearchUrl = ({ query, genre, page }: SearchRequest): void => {
   const currentHref = location.href;

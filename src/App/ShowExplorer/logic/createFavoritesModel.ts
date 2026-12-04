@@ -1,6 +1,6 @@
 import { computed, makeObservable } from "mobx";
 
-import type { Show } from "~/api/types";
+import type { Show } from "~/libs/http";
 
 import type { FavoritesModel } from "../types";
 import { applyFavoriteChanges } from "./applyFavoriteChanges";

@@ -1,4 +1,4 @@
-import type { Show } from "~/api/types";
+import type { Show } from "~/libs/http";
 import type { ToastMessage } from "~/ui-kit/Toast/types";
 
 export type FavoriteState =

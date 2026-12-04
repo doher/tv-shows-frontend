@@ -1,6 +1,6 @@
 import { memo, type ReactNode } from "react";
 
-import type { Show } from "~/api/types";
+import type { Show } from "~/libs/http";
 
 import { PageHeader } from "../../components/PageHeader/PageHeader";
 import { usePresenter } from "./logic/usePresenter";

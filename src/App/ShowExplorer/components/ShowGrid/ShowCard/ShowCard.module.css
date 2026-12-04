@@ -42,4 +42,28 @@
     min-height: 110px;
     aspect-ratio: auto;
   }
+
+  .card[data-variant="poster"]:has(+ button) {
+    --show-caption-inset: 64px;
+  }
+}
+
+.card[data-variant="poster"] {
+  --show-poster-fit: cover;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  border-radius: 12px;
+}
+
+.card[data-variant="poster"] .art {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
 }

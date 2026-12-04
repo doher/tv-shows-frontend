@@ -1,6 +1,6 @@
 import { action, runInAction } from "mobx";
 
-import { apiService } from "~/api";
+import { getFavoriteShows } from "~/libs/http";
 
 import type { FavoriteState } from "../../types";
 import type { FavoritesSession } from "../favoritesSession";
@@ -17,7 +17,7 @@ export const refreshFavorites = action(
       store.setConfirmed({ status: "loading" });
     }
 
-    const response = await apiService.getFavoriteShows(signal, token);
+    const response = await getFavoriteShows(signal, token);
     if (!listRequest.finish(signal)) {
       return;
     }

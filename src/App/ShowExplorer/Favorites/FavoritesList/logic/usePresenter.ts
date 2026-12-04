@@ -1,6 +1,6 @@
 import { type RefCallback, type RefObject, useCallback } from "react";
 
-import type { Show } from "~/api/types";
+import type { Show } from "~/libs/http";
 
 import type { FavoriteState, FavoritesModel } from "../../../types";
 import { useRemovedCardFocus } from "./useRemovedCardFocus";

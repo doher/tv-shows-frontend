@@ -1,4 +1,4 @@
-import type { SearchOutcome, SearchRequest } from "~/api/types";
+import type { SearchOutcome, SearchRequest } from "~/libs/http";
 
 export type CompletedSearch = {
   readonly request: SearchRequest;

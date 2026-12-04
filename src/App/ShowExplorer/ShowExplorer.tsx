@@ -1,6 +1,6 @@
 import { memo, useCallback } from "react";
 
-import type { Show } from "~/api/types";
+import type { Show } from "~/libs/http";
 
 import { Account, type AccountProps } from "./Account/Account";
 import { FavoriteButton } from "./components/FavoriteButton/FavoriteButton";
@@ -18,7 +18,7 @@ export interface ShowExplorerProps extends AccountProps {
 export const ShowExplorer = memo(
   ({ session, onLogout, onSessionExpired }: ShowExplorerProps) => {
     const token = session?.token;
-    const { favorites } = usePresenter(token, onSessionExpired);
+    const { favorites, getCardVariant } = usePresenter(token, onSessionExpired);
     const renderFavoriteButton = useCallback(
       (show: Show) =>
         favorites && (
@@ -35,17 +35,24 @@ export const ShowExplorer = memo(
         <ShowGrid
           label="Найденные сериалы"
           shows={shows}
+          getCardVariant={getCardVariant}
           renderAction={renderFavoriteButton}
         />
       ),
-      [renderFavoriteButton],
+      [getCardVariant, renderFavoriteButton],
     );
 
     return (
       <Search token={token} renderShows={renderShows}>
         <div className={styles.actions}>
           <Account session={session} onLogout={onLogout} />
-          {favorites && <Favorites key={token} model={favorites} />}
+          {favorites && (
+            <Favorites
+              key={token}
+              model={favorites}
+              getCardVariant={getCardVariant}
+            />
+          )}
         </div>
       </Search>
     );

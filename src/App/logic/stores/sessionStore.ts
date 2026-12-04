@@ -1,6 +1,6 @@
 import { makeAutoObservable } from "mobx";
 
-import type { Session } from "~/api/types";
+import type { Session } from "~/libs/http";
 
 export class SessionStore {
   private current: Session | null = null;

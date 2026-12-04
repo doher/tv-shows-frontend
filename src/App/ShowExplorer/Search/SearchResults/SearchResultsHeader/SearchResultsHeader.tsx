@@ -1,6 +1,6 @@
 import { memo, type Ref } from "react";
 
-import type { ResultRange } from "~/api/types";
+import type { ResultRange } from "~/libs/http";
 
 import styles from "./SearchResultsHeader.module.css";
 

@@ -1,7 +1,7 @@
 import { autorun } from "mobx";
 import { useLayoutEffect } from "react";
 
-import type { SearchRequest } from "~/api/types";
+import type { SearchRequest } from "~/libs/http";
 
 import type { SearchState } from "../../types";
 import type { SearchStore } from "../stores/searchStore";

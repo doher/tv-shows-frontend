@@ -1,6 +1,6 @@
 import { memo } from "react";
 
-import type { Session } from "~/api/types";
+import type { Session } from "~/libs/http";
 import { Button } from "~/ui-kit/Button/Button";
 import { FeedbackMessage } from "~/ui-kit/FeedbackMessage/FeedbackMessage";
 

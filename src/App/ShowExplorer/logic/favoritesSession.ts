@@ -1,6 +1,6 @@
 import { computed } from "mobx";
 
-import { type ApiResponse, HTTP_UNAUTHORIZED, type Show } from "~/api/types";
+import { type ApiResponse, HTTP_UNAUTHORIZED, type Show } from "~/libs/http";
 import type { ToastMessage } from "~/ui-kit/Toast/types";
 
 import { FavoritesListRequest } from "./favoritesListRequest";

@@ -1,6 +1,6 @@
 import { observer } from "mobx-react-lite";
 
-import type { Show } from "~/api/types";
+import type { Show } from "~/libs/http";
 import { Button } from "~/ui-kit/Button/Button";
 import { StarIcon } from "~/ui-kit/StarIcon/StarIcon";
 

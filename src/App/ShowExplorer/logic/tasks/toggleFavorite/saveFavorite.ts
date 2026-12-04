@@ -1,4 +1,4 @@
-import type { Show } from "~/api/types";
+import type { Show } from "~/libs/http";
 
 import type { FavoritesSession } from "../../favoritesSession";
 import type { FavoriteChangeResult } from "./applyFavoriteResponse";

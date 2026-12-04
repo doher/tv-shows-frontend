@@ -1,7 +1,7 @@
 import { computed } from "mobx";
 import { useCallback, useMemo } from "react";
 
-import type { Show } from "~/api/types";
+import type { Show } from "~/libs/http";
 
 import type { FavoriteControls } from "../../../types";
 

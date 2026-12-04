@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import type { Show } from "~/api/types";
+import type { Show } from "~/libs/http";
 
 import { formatShowMetadata } from "./formatShowMetadata";
 

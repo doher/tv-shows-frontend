@@ -1,4 +1,4 @@
-import type { FavoriteUpdate, Show } from "~/api/types";
+import type { FavoriteUpdate, Show } from "~/libs/http";
 
 import { applyFavoriteChanges } from "../../applyFavoriteChanges";
 import type { FavoritesStore } from "../../stores/favoritesStore";

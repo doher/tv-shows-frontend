@@ -1,6 +1,6 @@
 import { memo, type Ref } from "react";
 
-import type { SearchErrorReason } from "~/api/types";
+import type { SearchErrorReason } from "~/libs/http";
 import { Button } from "~/ui-kit/Button/Button";
 import { FeedbackMessage } from "~/ui-kit/FeedbackMessage/FeedbackMessage";
 

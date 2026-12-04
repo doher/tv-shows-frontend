@@ -1,4 +1,4 @@
-import type { SearchRequest } from "~/api/types";
+import type { SearchRequest } from "~/libs/http";
 
 const parsePage = (param: string): number => {
   if (!/^\d+$/.test(param)) {

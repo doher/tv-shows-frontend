@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 
-import type { SearchRequest } from "~/api/types";
+import type { SearchRequest } from "~/libs/http";
 
 import type { SearchDependencies } from "./searchDependencies";
 import { SearchRequests } from "./searchRequests";

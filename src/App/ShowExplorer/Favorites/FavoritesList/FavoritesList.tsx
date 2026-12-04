@@ -16,11 +16,12 @@ import styles from "./FavoritesList.module.css";
 
 interface FavoritesListProps {
   model: Pick<FavoritesModel, "list" | "isFavorite" | "onToggle" | "refresh">;
+  getCardVariant: ShowGridProps["getCardVariant"];
   closeButton: RefObject<HTMLButtonElement | null>;
 }
 
 export const FavoritesList = observer(
-  ({ model, closeButton }: FavoritesListProps) => {
+  ({ model, getCardVariant, closeButton }: FavoritesListProps) => {
     const { shows, canRestore, loadStatus, onRetry, toggleFavorite, cardRef } =
       usePresenter(model, closeButton);
     const { isFavorite } = model;
@@ -46,6 +47,7 @@ export const FavoritesList = observer(
           <ShowGrid
             label="Избранные сериалы"
             shows={shows}
+            getCardVariant={getCardVariant}
             renderAction={renderAction}
             cardRef={cardRef}
           />

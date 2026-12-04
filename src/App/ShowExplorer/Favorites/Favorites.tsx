@@ -1,5 +1,6 @@
 import { memo, useCallback } from "react";
 
+import type { ShowGridProps } from "../components/ShowGrid/ShowGrid";
 import type { FavoritesModel } from "../types";
 import {
   FavoritesDrawer,
@@ -14,9 +15,10 @@ import styles from "./Favorites.module.css";
 
 interface FavoritesProps {
   model: FavoritesModel;
+  getCardVariant: ShowGridProps["getCardVariant"];
 }
 
-export const Favorites = memo(({ model }: FavoritesProps) => {
+export const Favorites = memo(({ model, getCardVariant }: FavoritesProps) => {
   const { isOpen, panelId, trigger, drawer, open, close } = usePresenter(
     model.refresh,
   );
@@ -28,13 +30,14 @@ export const Favorites = memo(({ model }: FavoritesProps) => {
           <FavoritesList
             key={contentKey}
             model={model}
+            getCardVariant={getCardVariant}
             closeButton={closeButton}
           />
         )}
         <FavoritesNotice model={model} active={contentKey !== null} />
       </>
     ),
-    [model],
+    [model, getCardVariant],
   );
 
   return (

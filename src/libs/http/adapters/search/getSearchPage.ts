@@ -1,5 +1,7 @@
+import { requestJson } from "../../core/requestJson";
+import { apiBaseUrl } from "../apiBaseUrl";
+import { createAuthorizationHeaders } from "../createAuthorizationHeaders";
 import type { SearchOutcome, SearchPage, SearchRequest } from "../types";
-import { request } from "./request";
 
 const HTTP_TOO_MANY_REQUESTS = 429;
 
@@ -14,10 +16,12 @@ export const getSearchPage = async (
     params.set("genre", genre);
   }
 
-  const response = await request<SearchPage>(
-    `/shows?${params}`,
-    { signal },
-    token,
+  const response = await requestJson<SearchPage>(
+    `${apiBaseUrl}/shows?${params}`,
+    {
+      headers: createAuthorizationHeaders(token),
+      signal,
+    },
   );
 
   if (response.ok) {
