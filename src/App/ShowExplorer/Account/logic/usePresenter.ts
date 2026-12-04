@@ -6,7 +6,7 @@ import {
   useState,
 } from "react";
 
-import { routes } from "~/route";
+import { routes } from "~/libs/router";
 
 import type { AccountProps } from "../Account";
 

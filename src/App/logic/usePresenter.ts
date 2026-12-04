@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { replaceRoute, routes, useRoute } from "~/route";
+import { replaceRoute, routes, useRoute } from "~/libs/router";
 
 import type { LoginProps } from "../Login/Login";
 import type { SessionFeedbackProps } from "../SessionFeedback/SessionFeedback";

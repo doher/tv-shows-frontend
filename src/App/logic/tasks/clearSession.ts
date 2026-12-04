@@ -1,6 +1,7 @@
 import { action } from "mobx";
 
-import { readSessionToken, writeSessionToken } from "../sessionToken";
+import { readSessionToken, writeSessionToken } from "~/libs/storage";
+
 import type { SessionStore } from "../stores/sessionStore";
 
 export const clearSession = action(

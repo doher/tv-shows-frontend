@@ -1,6 +1,6 @@
 import { login } from "~/libs/http";
+import { writeSessionToken } from "~/libs/storage";
 
-import { writeSessionToken } from "../sessionToken";
 import type { SessionStore } from "../stores/sessionStore";
 
 export const logIn = async (

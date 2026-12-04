@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { readSessionToken } from "~/libs/storage";
+
 import type { SessionFeedbackProps } from "../SessionFeedback/SessionFeedback";
-import { readSessionToken } from "./sessionToken";
 import type { SessionStore } from "./stores/sessionStore";
 import { restoreSession } from "./tasks/restoreSession";
 

@@ -7,7 +7,8 @@
     "paths": {
       "~/libs/featureFlags": ["./src/libs/featureFlags/index.ts"],
       "~/libs/http": ["./src/libs/http/index.ts"],
-      "~/route": ["./src/route/route.ts"],
+      "~/libs/router": ["./src/libs/router/index.ts"],
+      "~/libs/storage": ["./src/libs/storage/index.ts"],
       "~/ui-kit/*": ["./src/ui-kit/*"]
     },
     "jsx": "react-jsx",

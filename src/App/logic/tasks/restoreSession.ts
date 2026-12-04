@@ -1,6 +1,6 @@
 import { getCurrentUser } from "~/libs/http";
+import { readSessionToken } from "~/libs/storage";
 
-import { readSessionToken } from "../sessionToken";
 import type { SessionStore } from "../stores/sessionStore";
 import { clearSession } from "./clearSession";
 
