@@ -1,14 +1,25 @@
 import { requestJson } from "../../core/requestJson";
-import type { ApiResponse } from "../../core/response";
 import { apiBaseUrl } from "../apiBaseUrl";
 import { createAuthorizationHeaders } from "../createAuthorizationHeaders";
 import type { Session } from "../types";
+import {
+  getSessionRequestError,
+  type SessionRequestResult,
+} from "./sessionRequestResult";
 
-export const getCurrentUser = (
+export const getCurrentUser = async (
   token: string,
   signal: AbortSignal,
-): Promise<ApiResponse<Pick<Session, "email">>> =>
-  requestJson(`${apiBaseUrl}/auth/me`, {
-    headers: createAuthorizationHeaders(token),
-    signal,
-  });
+): Promise<SessionRequestResult<Session>> => {
+  const response = await requestJson<Pick<Session, "email">>(
+    `${apiBaseUrl}/auth/me`,
+    {
+      headers: createAuthorizationHeaders(token),
+      signal,
+    },
+  );
+
+  return response.ok
+    ? { status: "success", value: { token, email: response.data.email } }
+    : { status: getSessionRequestError(response.status) };
+};

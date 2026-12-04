@@ -17,13 +17,15 @@ export const writeLatestFavorite = async (
   const { changes, confirmed } = store;
   const shouldFavorite = changes.get(id) !== null;
   const confirmedAtSend = confirmed.status === "ready" ? confirmed.shows : null;
-  const response = await setFavorite(id, shouldFavorite, token);
+  const saveResult = await setFavorite(id, shouldFavorite, token);
 
-  if (session.handleUnauthorized(response)) {
+  if (saveResult.status === "sessionExpired") {
+    session.expire();
+
     return null;
   }
 
-  const update = response.ok ? response.data : null;
+  const update = saveResult.status === "success" ? saveResult.value : null;
   const shouldRefresh = listRequest.pending || update === null;
   listRequest.cancel();
 

@@ -1,6 +1,6 @@
 import { computed } from "mobx";
 
-import { type ApiResponse, HTTP_UNAUTHORIZED, type Show } from "~/libs/http";
+import type { Show } from "~/libs/http";
 import type { ToastMessage } from "~/ui-kit/Toast/types";
 
 import { FavoritesListRequest } from "./favoritesListRequest";
@@ -40,13 +40,7 @@ export class FavoritesSession {
     this.store.setNotice({ id: this.lastNoticeId, kind, message });
   }
 
-  handleUnauthorized(response: ApiResponse<unknown>): boolean {
-    if (response.ok || response.status !== HTTP_UNAUTHORIZED) {
-      return false;
-    }
-
+  expire(): void {
     this.onSessionExpired(this.token);
-
-    return true;
   }
 }

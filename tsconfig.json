@@ -5,6 +5,7 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "paths": {
+      "~/libs/featureFlags": ["./src/libs/featureFlags/index.ts"],
       "~/libs/http": ["./src/libs/http/index.ts"],
       "~/route": ["./src/route/route.ts"],
       "~/ui-kit/*": ["./src/ui-kit/*"]

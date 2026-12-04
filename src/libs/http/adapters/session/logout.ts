@@ -1,7 +1,7 @@
 import { requestJson } from "../../core/requestJson";
-import { HTTP_UNAUTHORIZED } from "../../core/response";
 import { apiBaseUrl } from "../apiBaseUrl";
 import { createAuthorizationHeaders } from "../createAuthorizationHeaders";
+import { getSessionRequestError } from "./sessionRequestResult";
 
 export const logout = async (token: string): Promise<boolean> => {
   const response = await requestJson<{ ok: true }>(
@@ -12,5 +12,7 @@ export const logout = async (token: string): Promise<boolean> => {
     },
   );
 
-  return response.ok || response.status === HTTP_UNAUTHORIZED;
+  return (
+    response.ok || getSessionRequestError(response.status) === "sessionExpired"
+  );
 };

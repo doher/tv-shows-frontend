@@ -1,17 +1,19 @@
-import { makeAutoObservable } from "mobx";
+import { makeAutoObservable, observableStruct } from "mobx";
+
+import type { FeatureFlags } from "~/libs/http";
 
 export class FeatureFlagsStore {
-  private cardsV2Enabled = false;
+  private current: FeatureFlags = { showCardsV2: false };
 
   constructor() {
-    makeAutoObservable(this);
+    makeAutoObservable<this, "current">(this, { current: observableStruct });
   }
 
-  get showCardsV2(): boolean {
-    return this.cardsV2Enabled;
+  get flags(): FeatureFlags {
+    return this.current;
   }
 
-  setShowCardsV2(enabled: boolean): void {
-    this.cardsV2Enabled = enabled;
+  setFlags(flags: FeatureFlags): void {
+    this.current = flags;
   }
 }

@@ -1,4 +1,4 @@
-import { getCurrentUser, HTTP_UNAUTHORIZED } from "~/libs/http";
+import { getCurrentUser } from "~/libs/http";
 
 import { readSessionToken } from "../sessionToken";
 import type { SessionStore } from "../stores/sessionStore";
@@ -14,20 +14,20 @@ export const restoreSession = async (
     return true;
   }
 
-  const response = await getCurrentUser(token, signal);
+  const result = await getCurrentUser(token, signal);
   const isCurrentRequest = !signal.aborted && readSessionToken() === token;
 
   if (!isCurrentRequest) {
     return true;
   }
 
-  if (response.ok) {
-    store.setSession({ token, email: response.data.email });
+  if (result.status === "success") {
+    store.setSession(result.value);
 
     return true;
   }
 
-  if (response.status !== HTTP_UNAUTHORIZED) {
+  if (result.status === "error") {
     return false;
   }
 

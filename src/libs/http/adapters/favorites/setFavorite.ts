@@ -1,18 +1,28 @@
 import { requestJson } from "../../core/requestJson";
-import type { ApiResponse } from "../../core/response";
 import { apiBaseUrl } from "../apiBaseUrl";
 import { createAuthorizationHeaders } from "../createAuthorizationHeaders";
+import {
+  getSessionRequestError,
+  type SessionRequestResult,
+} from "../session/sessionRequestResult";
 import type { FavoriteUpdate } from "../types";
 
-export const setFavorite = (
+export const setFavorite = async (
   id: number,
   shouldFavorite: boolean,
   token: string,
-): Promise<ApiResponse<FavoriteUpdate>> => {
+): Promise<SessionRequestResult<FavoriteUpdate>> => {
   const method = shouldFavorite ? "PUT" : "DELETE";
 
-  return requestJson(`${apiBaseUrl}/favorites/${id}`, {
-    method,
-    headers: createAuthorizationHeaders(token),
-  });
+  const response = await requestJson<FavoriteUpdate>(
+    `${apiBaseUrl}/favorites/${id}`,
+    {
+      method,
+      headers: createAuthorizationHeaders(token),
+    },
+  );
+
+  return response.ok
+    ? { status: "success", value: response.data }
+    : { status: getSessionRequestError(response.status) };
 };

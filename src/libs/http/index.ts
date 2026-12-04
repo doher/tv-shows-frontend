@@ -5,8 +5,8 @@ export { getSearchPage } from "./adapters/search/getSearchPage";
 export { getCurrentUser } from "./adapters/session/getCurrentUser";
 export { login } from "./adapters/session/login";
 export { logout } from "./adapters/session/logout";
+export type { SessionRequestResult } from "./adapters/session/sessionRequestResult";
 export type {
-  FavoriteList,
   FavoriteUpdate,
   FeatureFlags,
   ResultRange,
@@ -17,4 +17,3 @@ export type {
   Session,
   Show,
 } from "./adapters/types";
-export { type ApiResponse, HTTP_UNAUTHORIZED } from "./core/response";

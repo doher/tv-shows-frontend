@@ -17,18 +17,20 @@ export const refreshFavorites = action(
       store.setConfirmed({ status: "loading" });
     }
 
-    const response = await getFavoriteShows(signal, token);
+    const result = await getFavoriteShows(signal, token);
     if (!listRequest.finish(signal)) {
       return;
     }
 
-    if (session.handleUnauthorized(response)) {
+    if (result.status === "sessionExpired") {
+      session.expire();
+
       return;
     }
 
     runInAction(() => {
-      if (response.ok) {
-        store.setConfirmed({ status: "ready", shows: response.data.shows });
+      if (result.status === "success") {
+        store.setConfirmed({ status: "ready", shows: result.value });
 
         return;
       }
