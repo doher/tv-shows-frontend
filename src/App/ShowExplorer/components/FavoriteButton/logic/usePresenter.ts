@@ -1,7 +1,7 @@
-import { computed } from "mobx";
-import { useCallback, useMemo } from "react";
+import { useCallback } from "react";
 
 import type { Show } from "~/libs/http";
+import { useStoreValue } from "~/libs/state";
 
 import type { FavoriteControls } from "../../../types";
 
@@ -15,13 +15,11 @@ export const usePresenter = (
   isFavorite: FavoriteControls["isFavorite"],
   onToggle: FavoriteControls["onToggle"],
 ): FavoriteButtonPresenter => {
-  const favoriteStatus = useMemo(
-    () => computed(() => isFavorite(show)),
-    [isFavorite, show],
-  );
+  const getPressed = useCallback(() => isFavorite(show), [isFavorite, show]);
+  const pressed = useStoreValue(getPressed);
   const handleToggle = useCallback((): void => {
     onToggle(show);
   }, [onToggle, show]);
 
-  return { pressed: favoriteStatus.get(), handleToggle };
+  return { pressed, handleToggle };
 };

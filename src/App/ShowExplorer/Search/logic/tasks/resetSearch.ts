@@ -1,14 +1,11 @@
-import { runInAction } from "mobx";
+import { createStoreAction } from "~/libs/state";
 
 import type { SearchDependencies } from "../searchDependencies";
 
-export const resetSearch = (
-  { store, requests }: SearchDependencies,
-  query = "",
-): void => {
-  requests.cancel();
-  runInAction(() => {
+export const resetSearch = createStoreAction(
+  ({ store, requests }: SearchDependencies, query: string = ""): void => {
+    requests.cancel();
     store.setQuery(query);
     store.setSearch({ status: "idle" });
-  });
-};
+  },
+);

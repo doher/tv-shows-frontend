@@ -1,18 +1,13 @@
-import { makeAutoObservable } from "mobx";
-
 import type { Show } from "~/libs/http";
+import { createStore } from "~/libs/state";
 import type { ToastMessage } from "~/ui-kit/Toast/types";
 
 import type { FavoriteState } from "../../types";
 
-export class FavoritesStore {
+class FavoritesStore {
   private savedList: FavoriteState = { status: "loading" };
   private pendingChanges: ReadonlyMap<number, Show | null> = new Map();
   private currentNotice: ToastMessage | null = null;
-
-  constructor() {
-    makeAutoObservable(this, {}, { deep: false });
-  }
 
   get confirmed(): FavoriteState {
     return this.savedList;
@@ -38,3 +33,8 @@ export class FavoritesStore {
     this.currentNotice = notice;
   }
 }
+
+export type { FavoritesStore };
+
+export const createFavoritesStore = (): FavoritesStore =>
+  createStore(new FavoritesStore(), "reference");

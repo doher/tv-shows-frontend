@@ -1,5 +1,4 @@
-import { observer } from "mobx-react-lite";
-import { type RefObject, useCallback } from "react";
+import { memo, type RefObject, useCallback } from "react";
 
 import { FeedbackMessage } from "~/ui-kit/FeedbackMessage/FeedbackMessage";
 
@@ -15,12 +14,15 @@ import { usePresenter } from "./logic/usePresenter";
 import styles from "./FavoritesList.module.css";
 
 interface FavoritesListProps {
-  model: Pick<FavoritesModel, "list" | "isFavorite" | "onToggle" | "refresh">;
+  model: Pick<
+    FavoritesModel,
+    "getList" | "isFavorite" | "onToggle" | "refresh"
+  >;
   getCardVariant: ShowGridProps["getCardVariant"];
   closeButton: RefObject<HTMLButtonElement | null>;
 }
 
-export const FavoritesList = observer(
+export const FavoritesList = memo(
   ({ model, getCardVariant, closeButton }: FavoritesListProps) => {
     const { shows, canRestore, loadStatus, onRetry, toggleFavorite, cardRef } =
       usePresenter(model, closeButton);

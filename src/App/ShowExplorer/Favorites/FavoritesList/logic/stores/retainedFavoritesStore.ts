@@ -1,13 +1,8 @@
-import { makeAutoObservable } from "mobx";
-
 import type { Show } from "~/libs/http";
+import { createStore } from "~/libs/state";
 
-export class RetainedFavoritesStore {
+class RetainedFavoritesStore {
   private retainedShows: ReadonlyMap<number, Show> = new Map();
-
-  constructor() {
-    makeAutoObservable(this, {}, { deep: false });
-  }
 
   get shows(): ReadonlyMap<number, Show> {
     return this.retainedShows;
@@ -17,3 +12,8 @@ export class RetainedFavoritesStore {
     this.retainedShows = shows;
   }
 }
+
+export type { RetainedFavoritesStore };
+
+export const createRetainedFavoritesStore = (): RetainedFavoritesStore =>
+  createStore(new RetainedFavoritesStore(), "reference");

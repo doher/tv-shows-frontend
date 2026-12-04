@@ -1,6 +1,7 @@
 import { type RefCallback, type RefObject, useCallback } from "react";
 
 import type { Show } from "~/libs/http";
+import { useStoreValue } from "~/libs/state";
 
 import type { FavoriteState, FavoritesModel } from "../../../types";
 import { useRemovedCardFocus } from "./useRemovedCardFocus";
@@ -16,10 +17,11 @@ interface FavoritesListPresenter {
 }
 
 export const usePresenter = (
-  model: Pick<FavoritesModel, "list" | "onToggle" | "refresh">,
+  model: Pick<FavoritesModel, "getList" | "onToggle" | "refresh">,
   closeButton: RefObject<HTMLButtonElement | null>,
 ): FavoritesListPresenter => {
-  const { list, onToggle, refresh } = model;
+  const { getList, onToggle, refresh } = model;
+  const list = useStoreValue(getList);
   const favorites = list.status === "ready" ? list.shows : null;
   const { visibleShows, canRestore, toggleFavorite } = useRetainedFavorites(
     favorites,

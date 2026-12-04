@@ -1,6 +1,5 @@
-import { computed, makeObservable } from "mobx";
-
 import type { Show } from "~/libs/http";
+import { createStoreSelector } from "~/libs/state";
 
 import type { FavoritesModel } from "../types";
 import { applyFavoriteChanges } from "./applyFavoriteChanges";
@@ -12,6 +11,13 @@ export const createFavoritesModel = (
   session: FavoritesSession,
 ): FavoritesModel => {
   const { store } = session;
+  const getList = createStoreSelector(
+    () => ({ confirmed: store.confirmed, changes: store.changes }),
+    ({ confirmed, changes }) => applyFavoriteChanges(confirmed, changes),
+    (previous, next) =>
+      previous.confirmed === next.confirmed &&
+      previous.changes === next.changes,
+  );
   const onToggle = async (show: Show): Promise<void> => {
     const change = await toggleFavorite(session, show);
     switch (change) {
@@ -30,22 +36,16 @@ export const createFavoritesModel = (
     }
   };
 
-  const model: FavoritesModel = {
-    get list() {
-      return applyFavoriteChanges(store.confirmed, store.changes);
-    },
-    get count() {
-      const list = this.list;
+  return {
+    getList,
+    getCount: () => {
+      const list = getList();
 
       return list.status === "ready" ? list.shows.length : null;
     },
-    get notice() {
-      return store.notice;
-    },
+    getNotice: () => store.notice,
     isFavorite: (show) => session.isFavorite(show),
     onToggle,
     refresh: () => refreshFavorites(session),
   };
-
-  return makeObservable(model, { list: computed, count: computed });
 };

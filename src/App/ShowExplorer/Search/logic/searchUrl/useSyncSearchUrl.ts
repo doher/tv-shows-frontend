@@ -1,7 +1,7 @@
-import { autorun } from "mobx";
 import { useLayoutEffect } from "react";
 
 import type { SearchRequest } from "~/libs/http";
+import { watchStoreValue } from "~/libs/state";
 
 import type { SearchState } from "../../types";
 import type { SearchStore } from "../stores/searchStore";
@@ -24,10 +24,12 @@ const getSearchUrlRequest = (search: SearchState): SearchRequest => {
 };
 
 export const useSyncSearchUrl = (store: SearchStore): void => {
-  useLayoutEffect(() => {
-    return autorun(() => {
-      const request = getSearchUrlRequest(store.search);
-      writeSearchUrl(request);
-    });
-  }, [store]);
+  useLayoutEffect(
+    () =>
+      watchStoreValue(
+        () => store.search,
+        (search) => writeSearchUrl(getSearchUrlRequest(search)),
+      ),
+    [store],
+  );
 };

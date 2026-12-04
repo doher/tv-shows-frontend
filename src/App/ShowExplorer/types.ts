@@ -16,9 +16,9 @@ export interface FavoriteControls {
 }
 
 export interface FavoritesModel extends FavoriteControls {
-  readonly list: FavoriteState;
-  readonly count: number | null;
-  readonly notice: ToastMessage | null;
+  readonly getList: () => FavoriteState;
+  readonly getCount: () => number | null;
+  readonly getNotice: () => ToastMessage | null;
   onToggle: (show: Show) => Promise<void>;
   refresh: () => Promise<void>;
 }

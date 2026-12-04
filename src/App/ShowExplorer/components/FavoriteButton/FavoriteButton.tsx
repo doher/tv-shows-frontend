@@ -1,4 +1,4 @@
-import { observer } from "mobx-react-lite";
+import { memo } from "react";
 
 import type { Show } from "~/libs/http";
 import { Button } from "~/ui-kit/Button/Button";
@@ -13,7 +13,7 @@ interface FavoriteButtonProps extends FavoriteControls {
   show: Show;
 }
 
-export const FavoriteButton = observer(
+export const FavoriteButton = memo(
   ({ show, isFavorite, onToggle }: FavoriteButtonProps) => {
     const { pressed, handleToggle } = usePresenter(show, isFavorite, onToggle);
 

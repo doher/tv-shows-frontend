@@ -1,8 +1,8 @@
-import { observer } from "mobx-react-lite";
-import { type ReactNode, type RefCallback, useMemo } from "react";
+import { memo, type ReactNode, type RefCallback, useMemo } from "react";
 
 import type { Show } from "~/libs/http";
 
+import { usePresenter } from "./logic/usePresenter";
 import { ShowCard, type ShowCardVariant } from "./ShowCard/ShowCard";
 
 import styles from "./ShowGrid.module.css";
@@ -15,9 +15,9 @@ export interface ShowGridProps {
   renderAction?: (show: Show) => ReactNode;
 }
 
-export const ShowGrid = observer(
+export const ShowGrid = memo(
   ({ label, shows, getCardVariant, cardRef, renderAction }: ShowGridProps) => {
-    const variant = getCardVariant();
+    const { variant } = usePresenter(getCardVariant);
     const cards = useMemo(
       () =>
         shows.map((show) => (

@@ -1,10 +1,11 @@
-import { configure } from "mobx";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
+import { configureState } from "~/libs/state";
+
 import { App } from "./App/App";
 
-configure({ enforceActions: "always" });
+configureState();
 
 const root = document.getElementById("root");
 

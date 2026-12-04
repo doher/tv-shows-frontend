@@ -1,11 +1,28 @@
-import { action, runInAction } from "mobx";
-
-import { getFavoriteShows } from "~/libs/http";
+import { getFavoriteShows, type Show } from "~/libs/http";
+import { createStoreAction } from "~/libs/state";
 
 import type { FavoriteState } from "../../types";
 import type { FavoritesSession } from "../favoritesSession";
+import type { FavoritesStore } from "../stores/favoritesStore";
 
-export const refreshFavorites = action(
+const applyRefreshResult = createStoreAction(
+  (store: FavoritesStore, shows: readonly Show[] | null): void => {
+    if (shows !== null) {
+      store.setConfirmed({ status: "ready", shows });
+
+      return;
+    }
+
+    const { confirmed } = store;
+    const stateAfterRefreshFailure: FavoriteState =
+      confirmed.status === "ready"
+        ? { ...confirmed, refreshFailed: true }
+        : { status: "error" };
+    store.setConfirmed(stateAfterRefreshFailure);
+  },
+);
+
+export const refreshFavorites = createStoreAction(
   async (session: FavoritesSession): Promise<void> => {
     const { store, listRequest, token } = session;
     if (listRequest.pending) {
@@ -28,19 +45,7 @@ export const refreshFavorites = action(
       return;
     }
 
-    runInAction(() => {
-      if (result.status === "success") {
-        store.setConfirmed({ status: "ready", shows: result.value });
-
-        return;
-      }
-
-      const { confirmed } = store;
-      const stateAfterRefreshFailure: FavoriteState =
-        confirmed.status === "ready"
-          ? { ...confirmed, refreshFailed: true }
-          : { status: "error" };
-      store.setConfirmed(stateAfterRefreshFailure);
-    });
+    const shows = result.status === "success" ? result.value : null;
+    applyRefreshResult(store, shows);
   },
 );

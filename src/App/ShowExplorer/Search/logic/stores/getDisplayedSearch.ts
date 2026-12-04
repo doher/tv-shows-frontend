@@ -2,9 +2,8 @@ import type { CompletedSearch } from "../../types";
 import { getLastResult, getNormalizedQuery } from "./searchSelectors";
 import type { SearchStore } from "./searchStore";
 
-export const getDisplayedSearch = (
+export const getVisibleSearch = (
   store: SearchStore,
-  token: string | undefined,
 ): CompletedSearch | null => {
   const completed = getLastResult(store);
 
@@ -17,11 +16,14 @@ export const getDisplayedSearch = (
   const shouldDisplaySearch =
     hasCards || completed.request.query === getNormalizedQuery(store);
 
-  if (!shouldDisplaySearch) {
-    return null;
-  }
+  return shouldDisplaySearch ? completed : null;
+};
 
-  if (completed.token === token) {
+export const getSearchForSession = (
+  completed: CompletedSearch | null,
+  token: string | undefined,
+): CompletedSearch | null => {
+  if (!completed || completed.token === token) {
     return completed;
   }
 
@@ -35,3 +37,9 @@ export const getDisplayedSearch = (
 
   return { ...completed, token, results: { ...completed.results, shows } };
 };
+
+export const getDisplayedSearch = (
+  store: SearchStore,
+  token: string | undefined,
+): CompletedSearch | null =>
+  getSearchForSession(getVisibleSearch(store), token);

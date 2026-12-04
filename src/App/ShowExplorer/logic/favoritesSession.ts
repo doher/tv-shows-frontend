@@ -1,17 +1,16 @@
-import { computed } from "mobx";
-
 import type { Show } from "~/libs/http";
+import { createStoreSelector } from "~/libs/state";
 import type { ToastMessage } from "~/ui-kit/Toast/types";
 
 import { FavoritesListRequest } from "./favoritesListRequest";
-import { FavoritesStore } from "./stores/favoritesStore";
+import { createFavoritesStore } from "./stores/favoritesStore";
 
 export class FavoritesSession {
-  readonly store = new FavoritesStore();
+  readonly store = createFavoritesStore();
   readonly listRequest = new FavoritesListRequest();
-  private readonly confirmedIds = computed(
-    (): ReadonlySet<number> | undefined => {
-      const confirmed = this.store.confirmed;
+  private readonly getConfirmedIds = createStoreSelector(
+    () => this.store.confirmed,
+    (confirmed): ReadonlySet<number> | undefined => {
       if (confirmed.status !== "ready") {
         return undefined;
       }
@@ -32,7 +31,7 @@ export class FavoritesSession {
       return pending !== null;
     }
 
-    return this.confirmedIds.get()?.has(show.id) ?? show.isFavorite;
+    return this.getConfirmedIds()?.has(show.id) ?? show.isFavorite;
   }
 
   showNotice(kind: ToastMessage["kind"], message: string): void {

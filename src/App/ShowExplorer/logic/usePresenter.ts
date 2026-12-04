@@ -6,7 +6,7 @@ import type { FavoritesModel } from "../types";
 import { createFavoritesModel } from "./createFavoritesModel";
 import { FavoritesSession } from "./favoritesSession";
 import { useFeatureFlags } from "./featureFlags";
-import { FeatureFlagsStore } from "./stores/featureFlagsStore";
+import { createFeatureFlagsStore } from "./stores/featureFlagsStore";
 import { useFavoriteNoticeTimeout } from "./useFavoriteNoticeTimeout";
 import { useFavoritesRefresh } from "./useFavoritesRefresh";
 
@@ -19,7 +19,7 @@ export const usePresenter = (
   token: string | undefined,
   onSessionExpired: ShowExplorerProps["onSessionExpired"],
 ): ShowExplorerPresenter => {
-  const [flagsStore] = useState(() => new FeatureFlagsStore());
+  const [flagsStore] = useState(createFeatureFlagsStore);
   useFeatureFlags(flagsStore);
 
   const getCardVariant = useCallback<ShowGridProps["getCardVariant"]>(

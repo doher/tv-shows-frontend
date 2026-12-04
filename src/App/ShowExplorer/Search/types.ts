@@ -21,10 +21,12 @@ export type SearchState =
   | CompletedSearch;
 
 export interface SearchModel {
-  readonly query: string;
-  readonly isBusy: boolean;
-  readonly displayed: SearchOutcome | null;
-  readonly select: ((selection: SearchSelection) => void) | undefined;
+  readonly getQuery: () => string;
+  readonly isBusy: () => boolean;
+  readonly getDisplayed: () => SearchOutcome | null;
+  readonly getSelectHandler: () =>
+    | ((selection: SearchSelection) => void)
+    | undefined;
   readonly changeQuery: (value: string) => void;
   readonly retry: () => void;
 }

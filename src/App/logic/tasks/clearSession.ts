@@ -1,10 +1,9 @@
-import { action } from "mobx";
-
+import { createStoreAction } from "~/libs/state";
 import { readSessionToken, writeSessionToken } from "~/libs/storage";
 
 import type { SessionStore } from "../stores/sessionStore";
 
-export const clearSession = action(
+export const clearSession = createStoreAction(
   (store: SessionStore, token: string): void => {
     if (readSessionToken() === token) {
       writeSessionToken(null);

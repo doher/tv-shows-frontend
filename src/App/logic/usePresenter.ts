@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { replaceRoute, routes, useRoute } from "~/libs/router";
+import { useStoreValue } from "~/libs/state";
 
 import type { LoginProps } from "../Login/Login";
 import type { SessionFeedbackProps } from "../SessionFeedback/SessionFeedback";
 import type { ShowExplorerProps } from "../ShowExplorer/ShowExplorer";
-import { SessionStore } from "./stores/sessionStore";
+import { createSessionStore } from "./stores/sessionStore";
 import { clearSession } from "./tasks/clearSession";
 import { logIn } from "./tasks/logIn";
 import { logOut } from "./tasks/logOut";
@@ -20,10 +21,11 @@ interface AppPresenter {
 }
 
 export const usePresenter = (): AppPresenter => {
-  const [store] = useState(() => new SessionStore());
+  const [store] = useState(createSessionStore);
+  const getSession = useCallback(() => store.session, [store]);
+  const session = useStoreValue(getSession);
   const { status, retry } = useSessionRestore(store);
   const isLoginRoute = useRoute() === "login";
-  const session = store.session;
   const isSignedIn = session !== null;
   const isRestoring = status === "loading";
   const showLogin = !isRestoring && isLoginRoute && !isSignedIn;

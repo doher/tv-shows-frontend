@@ -1,28 +1,29 @@
-import { makeAutoObservable } from "mobx";
+import { createStore } from "~/libs/state";
 
 import type { SearchState } from "../../types";
 
-export class SearchStore {
+class SearchStore {
   private queryValue = "";
   private searchValue: SearchState = { status: "idle" };
 
-  constructor() {
-    makeAutoObservable(this, {}, { deep: false });
-  }
-
-  get query() {
+  get query(): string {
     return this.queryValue;
   }
 
-  setQuery(value: string) {
+  setQuery(value: string): void {
     this.queryValue = value;
   }
 
-  get search() {
+  get search(): SearchState {
     return this.searchValue;
   }
 
-  setSearch(value: SearchState) {
+  setSearch(value: SearchState): void {
     this.searchValue = value;
   }
 }
+
+export type { SearchStore };
+
+export const createSearchStore = (): SearchStore =>
+  createStore(new SearchStore(), "reference");

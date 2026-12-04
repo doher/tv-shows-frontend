@@ -1,24 +1,24 @@
-import { observer } from "mobx-react-lite";
-import type { Ref } from "react";
+import { memo, type Ref } from "react";
 
 import { Button } from "~/ui-kit/Button/Button";
 import { StarIcon } from "~/ui-kit/StarIcon/StarIcon";
 
 import type { FavoritesModel } from "../../types";
+import { usePresenter } from "./logic/usePresenter";
 
 import styles from "./FavoritesTrigger.module.css";
 
 interface FavoritesTriggerProps {
-  model: Pick<FavoritesModel, "count">;
+  model: Pick<FavoritesModel, "getCount">;
   ref: Ref<HTMLButtonElement>;
   isOpen: boolean;
   panelId: string;
   onOpen: () => void;
 }
 
-export const FavoritesTrigger = observer(
+export const FavoritesTrigger = memo(
   ({ model, ref, isOpen, panelId, onOpen }: FavoritesTriggerProps) => {
-    const { count } = model;
+    const { count } = usePresenter(model.getCount);
 
     return (
       <Button

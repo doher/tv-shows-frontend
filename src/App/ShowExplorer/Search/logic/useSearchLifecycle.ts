@@ -4,7 +4,7 @@ import type { SearchRequest } from "~/libs/http";
 
 import type { SearchDependencies } from "./searchDependencies";
 import { SearchRequests } from "./searchRequests";
-import { SearchStore } from "./stores/searchStore";
+import { createSearchStore } from "./stores/searchStore";
 import { changeSearchSession } from "./tasks/changeSearchSession";
 import { restoreSearch } from "./tasks/restoreSearch";
 
@@ -13,7 +13,7 @@ export const useSearchLifecycle = (
   token: string | undefined,
 ): SearchDependencies => {
   const [dependencies] = useState(() => ({
-    store: new SearchStore(),
+    store: createSearchStore(),
     requests: new SearchRequests(),
   }));
   const previousToken = useRef(token);

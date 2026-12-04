@@ -1,13 +1,8 @@
-import { makeAutoObservable, observableStruct } from "mobx";
-
 import type { FeatureFlags } from "~/libs/http";
+import { createStore } from "~/libs/state";
 
-export class FeatureFlagsStore {
+class FeatureFlagsStore {
   private current: FeatureFlags = { showCardsV2: false };
-
-  constructor() {
-    makeAutoObservable<this, "current">(this, { current: observableStruct });
-  }
 
   get flags(): FeatureFlags {
     return this.current;
@@ -17,3 +12,8 @@ export class FeatureFlagsStore {
     this.current = flags;
   }
 }
+
+export type { FeatureFlagsStore };
+
+export const createFeatureFlagsStore = (): FeatureFlagsStore =>
+  createStore(new FeatureFlagsStore());

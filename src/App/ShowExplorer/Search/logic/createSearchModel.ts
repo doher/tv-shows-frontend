@@ -1,8 +1,11 @@
-import { computed, observable } from "mobx";
+import { createStoreSelector } from "~/libs/state";
 
 import type { SearchModel } from "../types";
 import type { SearchDependencies } from "./searchDependencies";
-import { getDisplayedSearch } from "./stores/getDisplayedSearch";
+import {
+  getSearchForSession,
+  getVisibleSearch,
+} from "./stores/getDisplayedSearch";
 import {
   getCurrentSearch,
   getSelectableResults,
@@ -16,33 +19,22 @@ export const createSearchModel = (
   token: string | undefined,
 ): SearchModel => {
   const { store } = dependencies;
-  const selectable = computed(() => getSelectableResults(store, token));
 
-  return observable(
-    {
-      get query() {
-        return store.query;
-      },
-      get isBusy() {
-        return getCurrentSearch(store)?.status === "pending";
-      },
-      get displayed() {
-        return getDisplayedSearch(store, token);
-      },
-      get select(): SearchModel["select"] {
-        const shown = selectable.get();
-
-        if (!shown) {
-          return undefined;
-        }
-
-        return (selection) =>
-          changeSearchSelection(dependencies, selection, shown);
-      },
-      changeQuery: (value: string) => typeQuery(dependencies, value, token),
-      retry: () => retrySearch(dependencies, token),
-    },
-    {},
-    { deep: false },
-  );
+  return {
+    getQuery: () => store.query,
+    isBusy: () => getCurrentSearch(store)?.status === "pending",
+    getDisplayed: createStoreSelector(
+      () => getVisibleSearch(store),
+      (shown) => getSearchForSession(shown, token),
+    ),
+    getSelectHandler: createStoreSelector(
+      () => getSelectableResults(store, token),
+      (shown) =>
+        shown
+          ? (selection) => changeSearchSelection(dependencies, selection, shown)
+          : undefined,
+    ),
+    changeQuery: (value) => typeQuery(dependencies, value, token),
+    retry: () => retrySearch(dependencies, token),
+  };
 };

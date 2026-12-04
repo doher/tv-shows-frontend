@@ -1,5 +1,6 @@
-import { action, autorun } from "mobx";
 import { useEffect } from "react";
+
+import { createStoreAction, watchStoreValue } from "~/libs/state";
 
 import type { FavoritesSession } from "./favoritesSession";
 
@@ -15,21 +16,23 @@ export const useFavoriteNoticeTimeout = (
 
     const { store } = session;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const stop = autorun(() => {
-      const notice = store.notice;
-      clearTimeout(timer);
+    const stop = watchStoreValue(
+      () => store.notice,
+      (notice) => {
+        clearTimeout(timer);
 
-      if (!notice) {
-        return;
-      }
-
-      const dismiss = action((): void => {
-        if (store.notice === notice) {
-          store.setNotice(null);
+        if (!notice) {
+          return;
         }
-      });
-      timer = setTimeout(dismiss, TOAST_DURATION_MS);
-    });
+
+        const dismiss = createStoreAction((): void => {
+          if (store.notice === notice) {
+            store.setNotice(null);
+          }
+        });
+        timer = setTimeout(dismiss, TOAST_DURATION_MS);
+      },
+    );
 
     return () => {
       stop();

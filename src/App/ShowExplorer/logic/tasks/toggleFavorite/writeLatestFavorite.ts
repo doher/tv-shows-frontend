@@ -1,5 +1,3 @@
-import { runInAction } from "mobx";
-
 import { setFavorite } from "~/libs/http";
 
 import type { FavoritesSession } from "../../favoritesSession";
@@ -29,14 +27,12 @@ export const writeLatestFavorite = async (
   const shouldRefresh = listRequest.pending || update === null;
   listRequest.cancel();
 
-  const result = runInAction(() =>
-    applyFavoriteResponse(store, {
-      id,
-      shouldFavorite,
-      confirmedAtSend,
-      update,
-    }),
-  );
+  const result = applyFavoriteResponse(store, {
+    id,
+    shouldFavorite,
+    confirmedAtSend,
+    update,
+  });
 
   if (shouldRefresh) {
     void refreshFavorites(session);

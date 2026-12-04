@@ -1,4 +1,4 @@
-import { observer } from "mobx-react-lite";
+import { memo } from "react";
 
 import type { SearchProps } from "../Search";
 import type { SearchModel } from "../types";
@@ -12,17 +12,24 @@ import { SearchResultsHeader } from "./SearchResultsHeader/SearchResultsHeader";
 import styles from "./SearchResults.module.css";
 
 export interface SearchResultsProps {
-  model: Pick<SearchModel, "displayed" | "isBusy" | "retry" | "select">;
+  model: Pick<
+    SearchModel,
+    "getDisplayed" | "isBusy" | "retry" | "getSelectHandler"
+  >;
   renderShows: SearchProps["renderShows"];
 }
 
-export const SearchResults = observer(
+export const SearchResults = memo(
   ({ model, renderShows }: SearchResultsProps) => {
-    const { displayed, isBusy } = model;
-    const { titleId, heading, retryButton, onRetry } = usePresenter(
+    const {
+      displayed,
       isBusy,
-      model.retry,
-    );
+      select,
+      titleId,
+      heading,
+      retryButton,
+      onRetry,
+    } = usePresenter(model);
 
     if (!displayed) {
       return null;
@@ -48,7 +55,7 @@ export const SearchResults = observer(
         {matches ? (
           <>
             <GenreFilters
-              select={model.select}
+              select={select}
               genres={matches.genres}
               selectedGenre={matches.selectedGenre}
             />
@@ -69,7 +76,7 @@ export const SearchResults = observer(
             <Pagination
               page={matches.page}
               pageCount={matches.pageCount}
-              select={model.select}
+              select={select}
             />
           )}
         </SearchResultsFooter>

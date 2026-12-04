@@ -1,13 +1,8 @@
-import { makeAutoObservable } from "mobx";
-
 import type { Session } from "~/libs/http";
+import { createStore } from "~/libs/state";
 
-export class SessionStore {
+class SessionStore {
   private current: Session | null = null;
-
-  constructor() {
-    makeAutoObservable(this, {}, { deep: false });
-  }
 
   get session(): Session | null {
     return this.current;
@@ -17,3 +12,8 @@ export class SessionStore {
     this.current = session;
   }
 }
+
+export type { SessionStore };
+
+export const createSessionStore = (): SessionStore =>
+  createStore(new SessionStore(), "reference");

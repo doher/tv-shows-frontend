@@ -1,12 +1,11 @@
-import { action } from "mobx";
-
 import type { Show } from "~/libs/http";
+import { createStoreAction } from "~/libs/state";
 
 import type { FavoritesSession } from "../../favoritesSession";
 import type { FavoriteChangeResult } from "./applyFavoriteResponse";
 import { saveFavorite } from "./saveFavorite";
 
-export const toggleFavorite = action(
+export const toggleFavorite = createStoreAction(
   async (
     session: FavoritesSession,
     show: Show,
