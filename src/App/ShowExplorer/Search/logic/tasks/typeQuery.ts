@@ -2,7 +2,7 @@ import type { SearchDependencies } from "../searchDependencies";
 import {
   getCurrentSearch,
   getNormalizedQuery,
-} from "../stores/searchSelectors";
+} from "../selectors/searchSelectors";
 import { resetSearch } from "./resetSearch";
 import { searchShows } from "./searchShows";
 

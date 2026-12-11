@@ -7,13 +7,9 @@ import { usePresenter } from "./logic/usePresenter";
 
 import styles from "./LoginForm.module.css";
 
-export interface LoginFormProps {
-  onLogin: (email: string, signal: AbortSignal) => Promise<boolean>;
-}
-
-export const LoginForm = memo(({ onLogin }: LoginFormProps) => {
-  const { email, status, changeEmail, submit } = usePresenter(onLogin);
-  const isPending = status === "pending";
+export const LoginForm = memo(() => {
+  const { email, isPending, hasLoginError, changeEmail, submit } =
+    usePresenter();
 
   return (
     <form className={styles.form} onSubmit={submit}>
@@ -24,15 +20,16 @@ export const LoginForm = memo(({ onLogin }: LoginFormProps) => {
           type="email"
           name="email"
           autoComplete="email"
+          autoFocus
           required
           readOnly={isPending}
           value={email}
           onChange={changeEmail}
         />
       </label>
-      {status === "error" && (
+      {hasLoginError && (
         <FeedbackMessage role="alert">
-          Не удалось войти. Проверьте email и попробуйте ещё раз.
+          Не удалось войти. Попробуйте ещё раз.
         </FeedbackMessage>
       )}
       <Button className={styles.submit} type="submit" disabled={isPending}>

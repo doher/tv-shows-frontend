@@ -1,26 +1,33 @@
-import { type RefCallback, type RefObject, useCallback } from "react";
+import { type RefCallback, type RefObject, useCallback, useMemo } from "react";
 
 import type { Show } from "~/libs/http";
 import { useStoreValue } from "~/libs/state";
 
-import type { FavoriteState, FavoritesModel } from "../../../types";
-import { useRemovedCardFocus } from "./useRemovedCardFocus";
-import { useRetainedFavorites } from "./useRetainedFavorites";
+import type {
+  FavoriteControls,
+  FavoriteState,
+  FavoritesModel,
+} from "../../../types";
+import { useRemovedCardFocus } from "./hooks/useRemovedCardFocus";
+import { useRetainedFavorites } from "./hooks/useRetainedFavorites";
 
 interface FavoritesListPresenter {
   loadStatus: FavoriteState["status"];
   shows: readonly Show[] | null;
   canRestore: boolean;
   onRetry: () => void;
-  toggleFavorite: (show: Show) => void;
+  favoriteControls: FavoriteControls;
   cardRef: RefCallback<HTMLLIElement>;
 }
 
 export const usePresenter = (
-  model: Pick<FavoritesModel, "getList" | "onToggle" | "refresh">,
+  model: Pick<
+    FavoritesModel,
+    "getList" | "isFavorite" | "onToggle" | "refresh"
+  >,
   closeButton: RefObject<HTMLButtonElement | null>,
 ): FavoritesListPresenter => {
-  const { getList, onToggle, refresh } = model;
+  const { getList, isFavorite, onToggle, refresh } = model;
   const list = useStoreValue(getList);
   const favorites = list.status === "ready" ? list.shows : null;
   const { visibleShows, canRestore, toggleFavorite } = useRetainedFavorites(
@@ -28,6 +35,10 @@ export const usePresenter = (
     onToggle,
   );
   const { cardRef } = useRemovedCardFocus(closeButton);
+  const favoriteControls = useMemo(
+    () => ({ isFavorite, onToggle: toggleFavorite }),
+    [isFavorite, toggleFavorite],
+  );
   const refreshFailed = list.status === "ready" && list.refreshFailed;
 
   const onRetry = useCallback((): void => {
@@ -40,7 +51,7 @@ export const usePresenter = (
     shows: visibleShows,
     canRestore,
     onRetry,
-    toggleFavorite,
+    favoriteControls,
     cardRef,
   };
 };

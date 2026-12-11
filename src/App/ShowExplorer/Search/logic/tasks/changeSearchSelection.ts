@@ -3,7 +3,7 @@ import type { SearchDependencies } from "../searchDependencies";
 import {
   getCurrentSearch,
   getSelectableResults,
-} from "../stores/searchSelectors";
+} from "../selectors/searchSelectors";
 import { searchShows } from "./searchShows";
 
 export const changeSearchSelection = (

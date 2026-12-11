@@ -1,8 +1,8 @@
 import type { FavoriteUpdate, Show } from "~/libs/http";
 import { createStoreAction } from "~/libs/state";
 
-import { applyFavoriteChanges } from "../../applyFavoriteChanges";
-import type { FavoritesStore } from "../../stores/favoritesStore";
+import type { FavoritesStore } from "../../../stores/favoritesStore";
+import { getConfirmedFavoritesAfterUpdate } from "../../utils/getConfirmedFavoritesAfterUpdate";
 
 interface FavoriteResponse {
   id: number;
@@ -19,14 +19,14 @@ export const applyFavoriteResponse = createStoreAction(
     { id, shouldFavorite, confirmedAtSend, update }: FavoriteResponse,
   ): FavoriteChangeResult | "superseded" => {
     const { confirmed, changes } = store;
-    const canReplaceList =
-      confirmed.status !== "ready" || confirmed.shows === confirmedAtSend;
-    if (update && canReplaceList) {
-      store.setConfirmed({ status: "ready", shows: update.shows });
-    } else if (update && confirmed.status === "ready") {
-      const saved = update.shows.find((show) => show.id === id) ?? null;
-      const merged = applyFavoriteChanges(confirmed, new Map([[id, saved]]));
-      store.setConfirmed(merged);
+    if (update) {
+      const nextConfirmed = getConfirmedFavoritesAfterUpdate(
+        confirmed,
+        confirmedAtSend,
+        update.shows,
+        id,
+      );
+      store.setConfirmed(nextConfirmed);
     }
 
     const latestFavorite = changes.get(id) !== null;

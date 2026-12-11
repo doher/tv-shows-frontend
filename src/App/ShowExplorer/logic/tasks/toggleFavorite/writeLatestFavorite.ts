@@ -1,6 +1,6 @@
 import { setFavorite } from "~/libs/http";
 
-import type { FavoritesSession } from "../../favoritesSession";
+import type { FavoritesSession } from "../../utils/favoritesSession";
 import { refreshFavorites } from "../refreshFavorites";
 import {
   applyFavoriteResponse,
@@ -18,14 +18,13 @@ export const writeLatestFavorite = async (
   const saveResult = await setFavorite(id, shouldFavorite, token);
 
   if (saveResult.status === "sessionExpired") {
-    session.expire();
+    session.clearSession(token);
 
     return null;
   }
 
   const update = saveResult.status === "success" ? saveResult.value : null;
-  const shouldRefresh = listRequest.pending || update === null;
-  listRequest.cancel();
+  const didCancelListRequest = listRequest.cancel();
 
   const result = applyFavoriteResponse(store, {
     id,
@@ -34,7 +33,7 @@ export const writeLatestFavorite = async (
     update,
   });
 
-  if (shouldRefresh) {
+  if (didCancelListRequest || update === null) {
     void refreshFavorites(session);
   }
 

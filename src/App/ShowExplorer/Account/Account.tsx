@@ -1,25 +1,22 @@
 import { memo } from "react";
 
-import type { Session } from "~/libs/http";
 import { Button } from "~/ui-kit/Button/Button";
 import { FeedbackMessage } from "~/ui-kit/FeedbackMessage/FeedbackMessage";
 
+import type { ClearSession } from "../types";
 import { usePresenter } from "./logic/usePresenter";
 
 import styles from "./Account.module.css";
 
-export interface AccountProps {
-  session: Session | null;
-  onLogout: (token: string) => Promise<boolean>;
+interface AccountProps {
+  clearSession: ClearSession;
 }
 
-export const Account = memo(({ session, onLogout }: AccountProps) => {
-  const { status, handleLogout, loginLink, loginHref } = usePresenter(
-    session?.token,
-    onLogout,
-  );
+export const Account = memo(({ clearSession }: AccountProps) => {
+  const { email, status, handleLogout, loginLink, loginHref } =
+    usePresenter(clearSession);
 
-  if (!session) {
+  if (email === undefined) {
     return (
       <a className={styles.login} href={loginHref} ref={loginLink}>
         Войти
@@ -31,8 +28,8 @@ export const Account = memo(({ session, onLogout }: AccountProps) => {
 
   return (
     <div className={styles.root}>
-      <span className={styles.email} title={session.email}>
-        {session.email}
+      <span className={styles.email} title={email}>
+        {email}
       </span>
       <Button
         className={styles.logout}

@@ -1,47 +1,34 @@
-import { useCallback, useMemo, useState } from "react";
+import { useMemo } from "react";
 
-import type { ShowGridProps } from "../components/ShowGrid/ShowGrid";
-import type { ShowExplorerProps } from "../ShowExplorer";
-import type { FavoritesModel } from "../types";
-import { createFavoritesModel } from "./createFavoritesModel";
-import { FavoritesSession } from "./favoritesSession";
-import { useFeatureFlags } from "./featureFlags";
-import { createFeatureFlagsStore } from "./stores/featureFlagsStore";
-import { useFavoriteNoticeTimeout } from "./useFavoriteNoticeTimeout";
-import { useFavoritesRefresh } from "./useFavoritesRefresh";
+import { useStoreValue } from "~/libs/state";
+import { getSessionToken } from "~/stores/sessionStore";
+
+import type { ClearSession, FavoritesModel } from "../types";
+import { useFavoriteNoticeTimeout } from "./hooks/useFavoriteNoticeTimeout";
+import { useFavoritesRefresh } from "./hooks/useFavoritesRefresh";
+import { useFavoritesSession } from "./hooks/useFavoritesSession";
+import { useFeatureFlags } from "./hooks/useFeatureFlags";
+import { createFavoritesModel } from "./utils/createFavoritesModel";
 
 interface ShowExplorerPresenter {
   favorites: FavoritesModel | null;
-  getCardVariant: ShowGridProps["getCardVariant"];
+  favoritesKey: string | undefined;
 }
 
 export const usePresenter = (
-  token: string | undefined,
-  onSessionExpired: ShowExplorerProps["onSessionExpired"],
+  clearSession: ClearSession,
 ): ShowExplorerPresenter => {
-  const [flagsStore] = useState(createFeatureFlagsStore);
-  useFeatureFlags(flagsStore);
+  const token = useStoreValue(getSessionToken);
+  const favoritesSession = useFavoritesSession(token, clearSession);
 
-  const getCardVariant = useCallback<ShowGridProps["getCardVariant"]>(
-    () => (flagsStore.flags.showCardsV2 ? "poster" : "classic"),
-    [flagsStore],
-  );
-  const [active, setActive] = useState<FavoritesSession | null>(null);
+  useFeatureFlags();
+  useFavoritesRefresh(favoritesSession);
+  useFavoriteNoticeTimeout(favoritesSession);
 
-  if (active?.token !== token) {
-    const next =
-      token !== undefined
-        ? new FavoritesSession(token, onSessionExpired)
-        : null;
-    setActive(next);
-  }
-
-  useFavoritesRefresh(active);
-  useFavoriteNoticeTimeout(active);
   const favorites = useMemo(
-    () => active && createFavoritesModel(active),
-    [active],
+    () => favoritesSession && createFavoritesModel(favoritesSession),
+    [favoritesSession],
   );
 
-  return { favorites, getCardVariant };
+  return { favorites, favoritesKey: token };
 };

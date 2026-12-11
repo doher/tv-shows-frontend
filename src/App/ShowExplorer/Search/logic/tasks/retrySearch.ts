@@ -1,5 +1,5 @@
 import type { SearchDependencies } from "../searchDependencies";
-import { getCurrentSearch } from "../stores/searchSelectors";
+import { getCurrentSearch } from "../selectors/searchSelectors";
 import { searchShows } from "./searchShows";
 
 export const retrySearch = (

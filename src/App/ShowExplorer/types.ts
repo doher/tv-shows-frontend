@@ -1,6 +1,8 @@
 import type { Show } from "~/libs/http";
 import type { ToastMessage } from "~/ui-kit/Toast/types";
 
+export type ClearSession = (token: string) => void;
+
 export type FavoriteState =
   | { readonly status: "loading" }
   | { readonly status: "error" }

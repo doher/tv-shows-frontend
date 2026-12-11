@@ -2,59 +2,39 @@ import { memo, useCallback } from "react";
 
 import type { Show } from "~/libs/http";
 
-import { Account, type AccountProps } from "./Account/Account";
-import { FavoriteButton } from "./components/FavoriteButton/FavoriteButton";
+import { Account } from "./Account/Account";
 import { ShowGrid } from "./components/ShowGrid/ShowGrid";
 import { Favorites } from "./Favorites/Favorites";
 import { usePresenter } from "./logic/usePresenter";
-import { Search, type SearchProps } from "./Search/Search";
+import { Search } from "./Search/Search";
+import type { ClearSession } from "./types";
 
 import styles from "./ShowExplorer.module.css";
 
-export interface ShowExplorerProps extends AccountProps {
-  onSessionExpired: (token: string) => void;
+interface ShowExplorerProps {
+  clearSession: ClearSession;
 }
 
-export const ShowExplorer = memo(
-  ({ session, onLogout, onSessionExpired }: ShowExplorerProps) => {
-    const token = session?.token;
-    const { favorites, getCardVariant } = usePresenter(token, onSessionExpired);
-    const renderFavoriteButton = useCallback(
-      (show: Show) =>
-        favorites && (
-          <FavoriteButton
-            show={show}
-            isFavorite={favorites.isFavorite}
-            onToggle={favorites.onToggle}
-          />
-        ),
-      [favorites],
-    );
-    const renderShows = useCallback<SearchProps["renderShows"]>(
-      (shows) => (
-        <ShowGrid
-          label="Найденные сериалы"
-          shows={shows}
-          getCardVariant={getCardVariant}
-          renderAction={renderFavoriteButton}
-        />
-      ),
-      [getCardVariant, renderFavoriteButton],
-    );
+export const ShowExplorer = memo(({ clearSession }: ShowExplorerProps) => {
+  const { favorites, favoritesKey } = usePresenter(clearSession);
 
-    return (
-      <Search token={token} renderShows={renderShows}>
-        <div className={styles.actions}>
-          <Account session={session} onLogout={onLogout} />
-          {favorites && (
-            <Favorites
-              key={token}
-              model={favorites}
-              getCardVariant={getCardVariant}
-            />
-          )}
-        </div>
-      </Search>
-    );
-  },
-);
+  const renderShows = useCallback(
+    (shows: readonly Show[]) => (
+      <ShowGrid
+        label="Найденные сериалы"
+        shows={shows}
+        favoriteControls={favorites}
+      />
+    ),
+    [favorites],
+  );
+
+  return (
+    <Search renderShows={renderShows}>
+      <div className={styles.actions}>
+        <Account clearSession={clearSession} />
+        {favorites && <Favorites key={favoritesKey} model={favorites} />}
+      </div>
+    </Search>
+  );
+});

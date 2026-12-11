@@ -1,9 +1,9 @@
 import type { SearchDependencies } from "../searchDependencies";
-import { getDisplayedSearch } from "../stores/getDisplayedSearch";
+import { getDisplayedSearch } from "../selectors/getDisplayedSearch";
 import {
   getCurrentSearch,
   getNormalizedQuery,
-} from "../stores/searchSelectors";
+} from "../selectors/searchSelectors";
 import { searchShows } from "./searchShows";
 
 export const changeSearchSession = (

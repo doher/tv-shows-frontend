@@ -50,6 +50,16 @@
   },
   "overrides": [
     {
+      "includes": ["src/App/Login/LoginForm/LoginForm.tsx"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noAutofocus": "off"
+          }
+        }
+      }
+    },
+    {
       "includes": ["src/**/*Store.ts"],
       "linter": {
         "rules": {

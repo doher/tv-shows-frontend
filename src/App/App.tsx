@@ -6,18 +6,13 @@ import { ShowExplorer } from "./ShowExplorer/ShowExplorer";
 import styles from "./App.module.css";
 
 export const App = () => {
-  const { showLogin, searchHref, restore, onLogin, explorer } = usePresenter();
+  const { page, clearSession, restoreSession } = usePresenter();
 
   return (
     <main className={styles.root}>
-      {showLogin ? (
-        <Login searchHref={searchHref} onLogin={onLogin} />
-      ) : (
-        <>
-          {restore && <SessionFeedback {...restore} />}
-          {restore?.status !== "loading" && <ShowExplorer {...explorer} />}
-        </>
-      )}
+      {page === "login" && <Login />}
+      {page !== "login" && <SessionFeedback onRetry={restoreSession} />}
+      {page === "search" && <ShowExplorer clearSession={clearSession} />}
     </main>
   );
 };

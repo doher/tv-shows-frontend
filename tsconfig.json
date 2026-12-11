@@ -10,6 +10,7 @@
       "~/libs/router": ["./src/libs/router/index.ts"],
       "~/libs/state": ["./src/libs/state/index.ts"],
       "~/libs/storage": ["./src/libs/storage/index.ts"],
+      "~/stores/*": ["./src/stores/*"],
       "~/ui-kit/*": ["./src/ui-kit/*"]
     },
     "jsx": "react-jsx",

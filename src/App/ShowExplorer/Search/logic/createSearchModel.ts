@@ -5,11 +5,11 @@ import type { SearchDependencies } from "./searchDependencies";
 import {
   getSearchForSession,
   getVisibleSearch,
-} from "./stores/getDisplayedSearch";
+} from "./selectors/getDisplayedSearch";
 import {
   getCurrentSearch,
   getSelectableResults,
-} from "./stores/searchSelectors";
+} from "./selectors/searchSelectors";
 import { changeSearchSelection } from "./tasks/changeSearchSelection";
 import { retrySearch } from "./tasks/retrySearch";
 import { typeQuery } from "./tasks/typeQuery";

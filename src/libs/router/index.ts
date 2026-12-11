@@ -1,1 +1,1 @@
-export { replaceRoute, routes, useRoute } from "./adapters/route";
+export { type Route, replaceRoute, routes, useRoute } from "./adapters/route";

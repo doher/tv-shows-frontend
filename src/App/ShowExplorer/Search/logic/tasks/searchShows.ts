@@ -1,8 +1,8 @@
 import { getSearchPage, type SearchRequest } from "~/libs/http";
 
 import type { SearchDependencies } from "../searchDependencies";
-import { getDisplayedSearch } from "../stores/getDisplayedSearch";
-import { getNormalizedQuery } from "../stores/searchSelectors";
+import { getDisplayedSearch } from "../selectors/getDisplayedSearch";
+import { getNormalizedQuery } from "../selectors/searchSelectors";
 
 export const searchShows = async (
   { store, requests }: SearchDependencies,

@@ -7,7 +7,11 @@ import { checkStore } from "./checkStore.mjs";
 
 /** @import { Checker } from "typescript/unstable/sync" */
 
-/** @param {ts.Node} node @param {string} message @returns {void} */
+/**
+ * @param {ts.Node} node
+ * @param {string} message
+ * @returns {void}
+ */
 const report = (node, message) => {
   const file = node.getSourceFile();
   const path = relative(process.cwd(), file.fileName);
@@ -18,7 +22,11 @@ const report = (node, message) => {
   process.exitCode = 1;
 };
 
-/** @param {Checker} checker @param {ts.CallExpression} call @returns {string | undefined} */
+/**
+ * @param {Checker} checker
+ * @param {ts.CallExpression} call
+ * @returns {string | undefined}
+ */
 const mobxFunctionName = (checker, call) => {
   const imported = checker.getSymbolAtLocation(call.expression);
   if (!imported) {
@@ -36,7 +44,11 @@ const mobxFunctionName = (checker, call) => {
   }
 };
 
-/** @param {ts.Expression} value @param {Checker} checker @returns {boolean} */
+/**
+ * @param {ts.Expression} value
+ * @param {Checker} checker
+ * @returns {boolean}
+ */
 const isObjectStore = (value, checker) => {
   const init = ts.skipOuterExpressions(value);
   if (ts.isObjectLiteralExpression(init)) {
@@ -53,10 +65,17 @@ const isObjectStore = (value, checker) => {
   );
 };
 
-/** @param {ts.SourceFile} file @param {Checker} checker @returns {void} */
+/**
+ * @param {ts.SourceFile} file
+ * @param {Checker} checker
+ * @returns {void}
+ */
 const checkStores = (file, checker) => {
-  const storeFile = /\/logic\/stores\/|Store\.tsx?$/.test(file.fileName);
-  /** @param {ts.Node} node @returns {void} */
+  const storeFile = /\/stores\/|Store\.tsx?$/.test(file.fileName);
+  /**
+   * @param {ts.Node} node
+   * @returns {void}
+   */
   const visit = (node) => {
     if (ts.isClassDeclaration(node) || ts.isClassExpression(node)) {
       const names = [node.name?.text, node.parent?.name?.text];

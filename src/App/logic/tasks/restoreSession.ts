@@ -1,37 +1,64 @@
 import { getCurrentUser } from "~/libs/http";
 import { readSessionToken } from "~/libs/storage";
+import { sessionStore } from "~/stores/sessionStore";
 
-import type { SessionStore } from "../stores/sessionStore";
 import { clearSession } from "./clearSession";
 
-export const restoreSession = async (
-  store: SessionStore,
-  signal: AbortSignal,
-): Promise<boolean> => {
-  const token = readSessionToken();
+let request: AbortController | null = null;
 
-  if (token === null) {
-    return true;
+export const cancelSessionRestore = (): void => {
+  request?.abort();
+  request = null;
+};
+
+export const restoreSession = async (): Promise<void> => {
+  const { status } = sessionStore.state;
+  if (status === "signedIn" || status === "guest" || request !== null) {
+    return;
   }
 
-  const result = await getCurrentUser(token, signal);
-  const isCurrentRequest = !signal.aborted && readSessionToken() === token;
+  const token = readSessionToken();
+  if (token === null) {
+    sessionStore.setState({ status: "guest" });
 
-  if (!isCurrentRequest) {
-    return true;
+    return;
+  }
+
+  if (status === "error") {
+    sessionStore.setState({ status: "retrying" });
+  }
+
+  const controller = new AbortController();
+  request = controller;
+  const pendingState = sessionStore.state;
+  const result = await getCurrentUser(token, controller.signal);
+
+  if (controller.signal.aborted) {
+    return;
+  }
+
+  request = null;
+  if (sessionStore.state !== pendingState) {
+    return;
+  }
+
+  if (readSessionToken() !== token) {
+    sessionStore.setState({ status: "guest" });
+
+    return;
   }
 
   if (result.status === "success") {
-    store.setSession(result.value);
+    sessionStore.setState({ status: "signedIn", session: result.value });
 
-    return true;
+    return;
   }
 
-  if (result.status === "error") {
-    return false;
+  if (result.status === "sessionExpired") {
+    clearSession(token);
+
+    return;
   }
 
-  clearSession(store, token);
-
-  return true;
+  sessionStore.setState({ status: "error" });
 };

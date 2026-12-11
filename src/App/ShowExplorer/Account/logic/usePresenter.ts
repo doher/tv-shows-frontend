@@ -7,20 +7,23 @@ import {
 } from "react";
 
 import { routes } from "~/libs/router";
+import { useStoreValue } from "~/libs/state";
+import { getSession } from "~/stores/sessionStore";
 
-import type { AccountProps } from "../Account";
+import type { ClearSession } from "../../types";
+import { logOut } from "./tasks/logOut";
 
 interface AccountPresenter {
+  email: string | undefined;
   loginHref: string;
   status: "idle" | "pending" | "error";
   handleLogout: () => void;
   loginLink: RefObject<HTMLAnchorElement | null>;
 }
 
-export const usePresenter = (
-  token: string | undefined,
-  onLogout: AccountProps["onLogout"],
-): AccountPresenter => {
+export const usePresenter = (clearSession: ClearSession): AccountPresenter => {
+  const session = useStoreValue(getSession);
+  const token = session?.token;
   const [status, setStatus] = useState<AccountPresenter["status"]>("idle");
   const loginLink = useRef<HTMLAnchorElement>(null);
   const focusLoginAfterLogout = useRef(false);
@@ -43,7 +46,7 @@ export const usePresenter = (
     focusLoginAfterLogout.current = true;
     setStatus("pending");
 
-    const success = await onLogout(token);
+    const success = await logOut(token, clearSession);
 
     if (success) {
       setStatus("idle");
@@ -53,9 +56,10 @@ export const usePresenter = (
 
     focusLoginAfterLogout.current = false;
     setStatus("error");
-  }, [onLogout, token, status]);
+  }, [token, status, clearSession]);
 
   return {
+    email: session?.email,
     status,
     handleLogout,
     loginLink,

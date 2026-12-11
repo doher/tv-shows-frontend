@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 import type { Show } from "~/libs/http";
 
-import { formatShowMetadata } from "./formatShowMetadata";
+import { formatShowMetadata } from "./utils/formatShowMetadata";
 
 interface ShowCardPresenter {
   metadata: string;

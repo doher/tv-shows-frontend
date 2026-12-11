@@ -7,7 +7,7 @@ export const routes = {
   login: "#/login",
 } as const;
 
-type Route = keyof typeof routes;
+export type Route = keyof typeof routes;
 
 const readRoute = (): Route =>
   readHash() === routes.login ? "login" : "search";

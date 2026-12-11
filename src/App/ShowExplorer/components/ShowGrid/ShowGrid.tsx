@@ -1,32 +1,40 @@
-import { memo, type ReactNode, type RefCallback, useMemo } from "react";
+import { memo, type RefCallback, useMemo } from "react";
 
 import type { Show } from "~/libs/http";
 
+import type { FavoriteControls } from "../../types";
+import { FavoriteButton } from "./FavoriteButton/FavoriteButton";
 import { usePresenter } from "./logic/usePresenter";
-import { ShowCard, type ShowCardVariant } from "./ShowCard/ShowCard";
+import { ShowCard } from "./ShowCard/ShowCard";
 
 import styles from "./ShowGrid.module.css";
 
-export interface ShowGridProps {
+interface ShowGridProps {
   label: string;
   shows: readonly Show[];
-  getCardVariant: () => ShowCardVariant;
   cardRef?: RefCallback<HTMLLIElement>;
-  renderAction?: (show: Show) => ReactNode;
+  favoriteControls: FavoriteControls | null;
 }
 
 export const ShowGrid = memo(
-  ({ label, shows, getCardVariant, cardRef, renderAction }: ShowGridProps) => {
-    const { variant } = usePresenter(getCardVariant);
+  ({ label, shows, cardRef, favoriteControls }: ShowGridProps) => {
+    const { variant } = usePresenter();
+
     const cards = useMemo(
       () =>
         shows.map((show) => (
           <li key={show.id} ref={cardRef} className={styles.item}>
             <ShowCard show={show} variant={variant} />
-            {renderAction?.(show)}
+            {favoriteControls && (
+              <FavoriteButton
+                show={show}
+                isFavorite={favoriteControls.isFavorite}
+                onToggle={favoriteControls.onToggle}
+              />
+            )}
           </li>
         )),
-      [shows, variant, cardRef, renderAction],
+      [shows, variant, cardRef, favoriteControls],
     );
 
     return (

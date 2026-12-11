@@ -1,12 +1,8 @@
-import { memo, type RefObject, useCallback } from "react";
+import { memo, type RefObject } from "react";
 
 import { FeedbackMessage } from "~/ui-kit/FeedbackMessage/FeedbackMessage";
 
-import { FavoriteButton } from "../../components/FavoriteButton/FavoriteButton";
-import {
-  ShowGrid,
-  type ShowGridProps,
-} from "../../components/ShowGrid/ShowGrid";
+import { ShowGrid } from "../../components/ShowGrid/ShowGrid";
 import type { FavoritesModel } from "../../types";
 import { FavoritesLoadStatus } from "./FavoritesLoadStatus/FavoritesLoadStatus";
 import { usePresenter } from "./logic/usePresenter";
@@ -18,27 +14,19 @@ interface FavoritesListProps {
     FavoritesModel,
     "getList" | "isFavorite" | "onToggle" | "refresh"
   >;
-  getCardVariant: ShowGridProps["getCardVariant"];
   closeButton: RefObject<HTMLButtonElement | null>;
 }
 
 export const FavoritesList = memo(
-  ({ model, getCardVariant, closeButton }: FavoritesListProps) => {
-    const { shows, canRestore, loadStatus, onRetry, toggleFavorite, cardRef } =
-      usePresenter(model, closeButton);
-    const { isFavorite } = model;
-    const renderAction = useCallback<
-      NonNullable<ShowGridProps["renderAction"]>
-    >(
-      (show) => (
-        <FavoriteButton
-          show={show}
-          isFavorite={isFavorite}
-          onToggle={toggleFavorite}
-        />
-      ),
-      [isFavorite, toggleFavorite],
-    );
+  ({ model, closeButton }: FavoritesListProps) => {
+    const {
+      shows,
+      canRestore,
+      loadStatus,
+      onRetry,
+      favoriteControls,
+      cardRef,
+    } = usePresenter(model, closeButton);
 
     return (
       <div className={styles.body}>
@@ -49,8 +37,7 @@ export const FavoritesList = memo(
           <ShowGrid
             label="Избранные сериалы"
             shows={shows}
-            getCardVariant={getCardVariant}
-            renderAction={renderAction}
+            favoriteControls={favoriteControls}
             cardRef={cardRef}
           />
         )}

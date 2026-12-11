@@ -1,7 +1,7 @@
 import { type RefObject, useId, useRef } from "react";
 
 import type { FavoritesDrawerProps } from "../FavoritesDrawer";
-import { useDrawerDialog } from "./useDrawerDialog";
+import { useDrawerDialog } from "./hooks/useDrawerDialog";
 
 interface FavoritesDrawerPresenter {
   dialog: RefObject<HTMLDialogElement | null>;

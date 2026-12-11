@@ -10,13 +10,12 @@ import { SearchResults } from "./SearchResults/SearchResults";
 import styles from "./Search.module.css";
 
 export interface SearchProps {
-  token?: string;
   renderShows: (shows: readonly Show[]) => ReactNode;
   children: ReactNode;
 }
 
-export const Search = memo(({ token, renderShows, children }: SearchProps) => {
-  const model = usePresenter(token);
+export const Search = memo(({ renderShows, children }: SearchProps) => {
+  const model = usePresenter();
 
   return (
     <div className={styles.root}>

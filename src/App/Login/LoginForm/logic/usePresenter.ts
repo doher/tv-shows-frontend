@@ -1,41 +1,33 @@
-import {
-  type ChangeEvent,
-  type SubmitEvent,
-  useCallback,
-  useState,
-} from "react";
+import { type ChangeEvent, type SubmitEvent, useCallback } from "react";
 
-import type { LoginFormProps } from "../LoginForm";
-import { type LoginStatus, useLoginRequest } from "./useLoginRequest";
+import { useEmailField } from "./hooks/useEmailField";
+import { useLoginRequest } from "./hooks/useLoginRequest";
 
 interface LoginFormPresenter {
   email: string;
-  status: LoginStatus;
+  isPending: boolean;
+  hasLoginError: boolean;
   changeEmail: (event: ChangeEvent<HTMLInputElement>) => void;
   submit: (event: SubmitEvent<HTMLFormElement>) => void;
 }
 
-export const usePresenter = (
-  onLogin: LoginFormProps["onLogin"],
-): LoginFormPresenter => {
-  const [email, setEmail] = useState("");
-  const { status, resetStatus, submitEmail } = useLoginRequest(onLogin);
-
-  const changeEmail = useCallback(
-    (event: ChangeEvent<HTMLInputElement>): void => {
-      setEmail(event.currentTarget.value);
-      resetStatus();
-    },
-    [resetStatus],
-  );
+export const usePresenter = (): LoginFormPresenter => {
+  const { status, clearLoginError, requestLogin } = useLoginRequest();
+  const { email, changeEmail } = useEmailField(clearLoginError);
 
   const submit = useCallback(
     (event: SubmitEvent<HTMLFormElement>): void => {
       event.preventDefault();
-      void submitEmail(email);
+      void requestLogin(email);
     },
-    [submitEmail, email],
+    [requestLogin, email],
   );
 
-  return { email, status, changeEmail, submit };
+  return {
+    email,
+    isPending: status === "pending",
+    hasLoginError: status === "error",
+    changeEmail,
+    submit,
+  };
 };
