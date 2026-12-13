@@ -1,12 +1,11 @@
-import type { SearchDependencies } from "../searchDependencies";
-import { getCurrentSearch } from "../selectors/searchSelectors";
+import type { SearchDependencies } from "../utils/searchDependencies";
 import { searchShows } from "./searchShows";
 
 export const retrySearch = (
   dependencies: SearchDependencies,
   token: string | undefined,
 ): void => {
-  const current = getCurrentSearch(dependencies.store);
+  const current = dependencies.search.getCurrentSearch();
 
   if (current?.status !== "error" || current.token !== token) {
     return;

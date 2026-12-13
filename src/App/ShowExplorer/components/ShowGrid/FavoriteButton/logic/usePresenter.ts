@@ -1,9 +1,9 @@
 import { useCallback } from "react";
 
 import type { Show } from "~/libs/http";
-import { useStoreValue } from "~/libs/state";
 
-import type { FavoriteControls } from "../../../../types";
+import type { FavoriteButtonProps } from "../FavoriteButton";
+import { useIsFavorite } from "./hooks/useIsFavorite";
 
 interface FavoriteButtonPresenter {
   pressed: boolean;
@@ -12,11 +12,9 @@ interface FavoriteButtonPresenter {
 
 export const usePresenter = (
   show: Show,
-  isFavorite: FavoriteControls["isFavorite"],
-  onToggle: FavoriteControls["onToggle"],
+  onToggle: FavoriteButtonProps["onToggle"],
 ): FavoriteButtonPresenter => {
-  const getPressed = useCallback(() => isFavorite(show), [isFavorite, show]);
-  const pressed = useStoreValue(getPressed);
+  const pressed = useIsFavorite(show);
   const handleToggle = useCallback((): void => {
     onToggle(show);
   }, [onToggle, show]);

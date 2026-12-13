@@ -1,21 +1,18 @@
 import type { Show } from "~/libs/http";
-import { createStoreAction } from "~/libs/state";
 
 import type { FavoritesSession } from "../../utils/favoritesSession";
-import type { FavoriteChangeResult } from "./applyFavoriteResponse";
-import { queueFavoriteChange } from "./queueFavoriteChange";
+import { writeLatestFavorite } from "./writeLatestFavorite";
 
-export type { FavoriteChangeResult };
+export type FavoriteChangeResult = "added" | "removed" | "failed" | null;
 
-export const toggleFavorite = createStoreAction(
-  async (
-    session: FavoritesSession,
-    show: Show,
-  ): Promise<FavoriteChangeResult> => {
-    const nextFavorite = session.isFavorite(show)
-      ? null
-      : { ...show, isFavorite: true };
+export const toggleFavorite = async (
+  session: FavoritesSession,
+  show: Show,
+): Promise<FavoriteChangeResult> => {
+  const shouldSave = session.favorites.queueFavoriteChange(show);
+  if (!shouldSave) {
+    return null;
+  }
 
-    return queueFavoriteChange(session, show.id, nextFavorite);
-  },
-);
+  return writeLatestFavorite(session, show.id);
+};

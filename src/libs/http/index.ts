@@ -8,7 +8,6 @@ export { logout } from "./adapters/session/logout";
 export type { SessionRequestResult } from "./adapters/session/sessionRequestResult";
 export type {
   FavoriteUpdate,
-  FeatureFlags,
   ResultRange,
   SearchErrorReason,
   SearchOutcome,

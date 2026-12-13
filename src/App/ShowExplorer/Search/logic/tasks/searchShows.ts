@@ -1,24 +1,18 @@
 import { getSearchPage, type SearchRequest } from "~/libs/http";
 
-import type { SearchDependencies } from "../searchDependencies";
-import { getDisplayedSearch } from "../selectors/getDisplayedSearch";
-import { getNormalizedQuery } from "../selectors/searchSelectors";
+import type { SearchDependencies } from "../utils/searchDependencies";
 
 export const searchShows = async (
-  { store, requests }: SearchDependencies,
+  { search, requests }: SearchDependencies,
   request: SearchRequest,
   token: string | undefined,
 ): Promise<void> => {
-  if (request.query !== getNormalizedQuery(store)) {
+  if (request.query !== search.getNormalizedQuery()) {
     return;
   }
 
   const signal = requests.start();
-  store.setSearch({
-    status: "pending",
-    request,
-    previous: getDisplayedSearch(store, token),
-  });
+  search.startSearch(request, token);
 
   const result = await getSearchPage(request, signal, token);
 
@@ -26,5 +20,5 @@ export const searchShows = async (
     return;
   }
 
-  store.setSearch({ ...result, request, token });
+  search.setSearchResult({ ...result, request, token });
 };

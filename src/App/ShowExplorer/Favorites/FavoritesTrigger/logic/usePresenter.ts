@@ -1,15 +1,11 @@
-import { useStoreValue } from "~/libs/state";
-
-import type { FavoritesModel } from "../../../types";
+import { useFavoritesCount } from "./hooks/useFavoritesCount";
 
 interface FavoritesTriggerPresenter {
   count: number | null;
 }
 
-export const usePresenter = (
-  getCount: FavoritesModel["getCount"],
-): FavoritesTriggerPresenter => {
-  const count = useStoreValue(getCount);
+export const usePresenter = (): FavoritesTriggerPresenter => {
+  const count = useFavoritesCount();
 
   return { count };
 };

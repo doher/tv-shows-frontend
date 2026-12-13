@@ -1,55 +1,48 @@
 import { getCurrentUser } from "~/libs/http";
 import { readSessionToken } from "~/libs/storage";
-import { sessionStore } from "~/stores/sessionStore";
+import {
+  getSessionSnapshot,
+  getSessionStatus,
+  setSession,
+  setSessionRestoreStatus,
+} from "~/stores/sessionStore";
 
 import { clearSession } from "./clearSession";
 
-let request: AbortController | null = null;
+export const restoreSession = async (signal: AbortSignal): Promise<void> => {
+  const status = getSessionStatus();
 
-export const cancelSessionRestore = (): void => {
-  request?.abort();
-  request = null;
-};
-
-export const restoreSession = async (): Promise<void> => {
-  const { status } = sessionStore.state;
-  if (status === "signedIn" || status === "guest" || request !== null) {
+  if (status === "signedIn" || status === "guest") {
     return;
   }
 
   const token = readSessionToken();
+
   if (token === null) {
-    sessionStore.setState({ status: "guest" });
+    setSession(null);
 
     return;
   }
 
   if (status === "error") {
-    sessionStore.setState({ status: "retrying" });
+    setSessionRestoreStatus("retrying");
   }
 
-  const controller = new AbortController();
-  request = controller;
-  const pendingState = sessionStore.state;
-  const result = await getCurrentUser(token, controller.signal);
+  const pendingState = getSessionSnapshot();
+  const result = await getCurrentUser(token, signal);
 
-  if (controller.signal.aborted) {
-    return;
-  }
-
-  request = null;
-  if (sessionStore.state !== pendingState) {
+  if (signal.aborted || getSessionSnapshot() !== pendingState) {
     return;
   }
 
   if (readSessionToken() !== token) {
-    sessionStore.setState({ status: "guest" });
+    setSession(null);
 
     return;
   }
 
   if (result.status === "success") {
-    sessionStore.setState({ status: "signedIn", session: result.value });
+    setSession(result.value);
 
     return;
   }
@@ -60,5 +53,5 @@ export const restoreSession = async (): Promise<void> => {
     return;
   }
 
-  sessionStore.setState({ status: "error" });
+  setSessionRestoreStatus("error");
 };

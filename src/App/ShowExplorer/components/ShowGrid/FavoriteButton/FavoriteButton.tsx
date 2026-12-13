@@ -4,18 +4,18 @@ import type { Show } from "~/libs/http";
 import { Button } from "~/ui-kit/Button/Button";
 import { StarIcon } from "~/ui-kit/StarIcon/StarIcon";
 
-import type { FavoriteControls } from "../../../types";
 import { usePresenter } from "./logic/usePresenter";
 
 import styles from "./FavoriteButton.module.css";
 
-interface FavoriteButtonProps extends FavoriteControls {
+export interface FavoriteButtonProps {
   show: Show;
+  onToggle: (show: Show) => void;
 }
 
 export const FavoriteButton = memo(
-  ({ show, isFavorite, onToggle }: FavoriteButtonProps) => {
-    const { pressed, handleToggle } = usePresenter(show, isFavorite, onToggle);
+  ({ show, onToggle }: FavoriteButtonProps) => {
+    const { pressed, handleToggle } = usePresenter(show, onToggle);
 
     return (
       <Button

@@ -1,19 +1,14 @@
-import type { SearchDependencies } from "../searchDependencies";
-import { getDisplayedSearch } from "../selectors/getDisplayedSearch";
-import {
-  getCurrentSearch,
-  getNormalizedQuery,
-} from "../selectors/searchSelectors";
+import type { SearchDependencies } from "../utils/searchDependencies";
 import { searchShows } from "./searchShows";
 
 export const changeSearchSession = (
   dependencies: SearchDependencies,
   token: string | undefined,
 ): void => {
-  const { store, requests } = dependencies;
+  const { search, requests } = dependencies;
   requests.cancel();
-  const query = getNormalizedQuery(store);
-  const currentSearch = getCurrentSearch(store);
+  const query = search.getNormalizedQuery();
+  const currentSearch = search.getCurrentSearch();
 
   if (!query) {
     return;
@@ -29,9 +24,5 @@ export const changeSearchSession = (
     return;
   }
 
-  const displayed = getDisplayedSearch(store, token);
-
-  if (displayed) {
-    store.setSearch(displayed);
-  }
+  search.applySearchSession(token);
 };

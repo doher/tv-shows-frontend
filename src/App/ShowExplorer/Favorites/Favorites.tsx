@@ -1,6 +1,5 @@
 import { memo, useCallback } from "react";
 
-import type { FavoritesModel } from "../types";
 import {
   FavoritesDrawer,
   type FavoritesDrawerProps,
@@ -12,41 +11,30 @@ import { usePresenter } from "./logic/usePresenter";
 
 import styles from "./Favorites.module.css";
 
-interface FavoritesProps {
-  model: FavoritesModel;
-}
-
-export const Favorites = memo(({ model }: FavoritesProps) => {
-  const { isOpen, panelId, trigger, drawer, open, close } = usePresenter(
-    model.refresh,
-  );
+export const Favorites = memo(() => {
+  const { isOpen, panelId, trigger, drawer, open, close } = usePresenter();
 
   const renderContent = useCallback<FavoritesDrawerProps["renderContent"]>(
     (contentKey, closeButton) => (
       <>
         {contentKey !== null && (
-          <FavoritesList
-            key={contentKey}
-            model={model}
-            closeButton={closeButton}
-          />
+          <FavoritesList key={contentKey} closeButton={closeButton} />
         )}
-        <FavoritesNotice model={model} active={contentKey !== null} />
+        <FavoritesNotice active={contentKey !== null} />
       </>
     ),
-    [model],
+    [],
   );
 
   return (
     <div className={styles.root}>
       <FavoritesTrigger
-        model={model}
         ref={trigger}
         isOpen={isOpen}
         panelId={panelId}
         onOpen={open}
       />
-      <FavoritesNotice model={model} active={!isOpen} />
+      <FavoritesNotice active={!isOpen} />
       <FavoritesDrawer
         ref={drawer}
         panelId={panelId}

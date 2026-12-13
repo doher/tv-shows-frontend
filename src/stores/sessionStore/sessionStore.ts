@@ -2,7 +2,7 @@ import type { Session } from "~/libs/http";
 import { createStore } from "~/libs/state";
 import { readSessionToken } from "~/libs/storage";
 
-type SessionState =
+export type SessionState =
   | { readonly status: "loading" | "error" | "retrying" | "guest" }
   | { readonly status: "signedIn"; readonly session: Session };
 

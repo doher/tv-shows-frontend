@@ -7,7 +7,7 @@ const proxy = {
 
 export default defineConfig({
   plugins: [react()],
-  server: { proxy },
+  server: { port: 3000, proxy },
   preview: { proxy },
   resolve: {
     tsconfigPaths: true,

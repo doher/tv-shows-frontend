@@ -7,7 +7,6 @@ import type { ClearSession, FavoritesModel } from "../types";
 import { useFavoriteNoticeTimeout } from "./hooks/useFavoriteNoticeTimeout";
 import { useFavoritesRefresh } from "./hooks/useFavoritesRefresh";
 import { useFavoritesSession } from "./hooks/useFavoritesSession";
-import { useFeatureFlags } from "./hooks/useFeatureFlags";
 import { createFavoritesModel } from "./utils/createFavoritesModel";
 
 interface ShowExplorerPresenter {
@@ -21,7 +20,6 @@ export const usePresenter = (
   const token = useStoreValue(getSessionToken);
   const favoritesSession = useFavoritesSession(token, clearSession);
 
-  useFeatureFlags();
   useFavoritesRefresh(favoritesSession);
   useFavoriteNoticeTimeout(favoritesSession);
 

@@ -1,49 +1,32 @@
 import { useCallback, useMemo, useState } from "react";
 
 import type { Show } from "~/libs/http";
-import { createStoreAction, useStoreValue } from "~/libs/state";
+import { useStoreValue } from "~/libs/state";
+import type { FavoritesModel } from "~/ShowExplorer/types";
 
-import type { FavoritesModel } from "../../../../types";
-import {
-  createRetainedFavoritesStore,
-  type RetainedFavoritesStore,
-} from "../../stores/retainedFavoritesStore";
+import { createRetainedFavoritesOperations } from "../../stores/retainedFavoritesStore";
+import { retainAndToggleFavorite } from "../tasks/retainAndToggleFavorite";
 import {
   getVisibleFavorites,
   type VisibleFavorites,
-} from "../getVisibleFavorites";
+} from "../utils/getVisibleFavorites";
 
 export interface RetainedFavorites extends VisibleFavorites {
   toggleFavorite: (show: Show) => void;
 }
 
-const retainAndToggleFavorite = createStoreAction(
-  (
-    store: RetainedFavoritesStore,
-    show: Show,
-    onToggle: FavoritesModel["onToggle"],
-  ): void => {
-    const current = store.shows;
-    if (current.get(show.id) !== show) {
-      const nextShows = new Map(current).set(show.id, show);
-      store.setShows(nextShows);
-    }
-
-    void onToggle(show);
-  },
-);
-
 export const useRetainedFavorites = (
   favorites: readonly Show[] | null,
   onToggle: FavoritesModel["onToggle"],
 ): RetainedFavorites => {
-  const [store] = useState(createRetainedFavoritesStore);
-  const getRetained = useCallback(() => store.shows, [store]);
-  const retained = useStoreValue(getRetained);
+  const [{ getRetainedShows, retainShow }] = useState(
+    createRetainedFavoritesOperations,
+  );
+  const retained = useStoreValue(getRetainedShows);
 
   const toggleFavorite = useCallback(
-    (show: Show): void => retainAndToggleFavorite(store, show, onToggle),
-    [store, onToggle],
+    (show: Show): void => retainAndToggleFavorite(show, retainShow, onToggle),
+    [retainShow, onToggle],
   );
 
   const { visibleShows, canRestore } = useMemo(

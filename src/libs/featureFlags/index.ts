@@ -1,2 +1,6 @@
-export { createFeatureFlagsSubscription } from "./adapters/createFeatureFlagsSubscription";
-export { useFeatureFlags } from "./adapters/useFeatureFlags";
+export type { FeatureFlags } from "./core/featureFlagValues";
+export {
+  DEFAULT_FEATURE_FLAGS,
+  parseFeatureFlags,
+} from "./core/parseFeatureFlags";
+export { pollForUpdates } from "./core/pollForUpdates";

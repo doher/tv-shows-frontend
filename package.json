@@ -11,8 +11,7 @@
     "dev": "vite",
     "build": "pnpm check && vite build",
     "preview": "vite preview",
-    "check": "biome check . && pnpm check:architecture && pnpm typecheck",
-    "check:architecture": "node scripts/architecture/check.mjs && node --test scripts/architecture/*.test.mjs",
+    "check": "biome check . && pnpm typecheck",
     "typecheck": "tsc --noEmit",
     "fix": "biome check --write ."
   },

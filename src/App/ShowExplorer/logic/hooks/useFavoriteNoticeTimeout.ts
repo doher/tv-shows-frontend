@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { createStoreAction, watchStoreValue } from "~/libs/state";
+import { watchStoreValue } from "~/libs/state";
 
 import type { FavoritesSession } from "../utils/favoritesSession";
 
@@ -14,25 +14,15 @@ export const useFavoriteNoticeTimeout = (
       return;
     }
 
-    const { store } = session;
+    const { getNotice, dismissNotice } = session.favorites;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const stop = watchStoreValue(
-      () => store.notice,
-      (notice) => {
-        clearTimeout(timer);
+    const stop = watchStoreValue(getNotice, (notice) => {
+      clearTimeout(timer);
 
-        if (!notice) {
-          return;
-        }
-
-        const dismiss = createStoreAction((): void => {
-          if (store.notice === notice) {
-            store.setNotice(null);
-          }
-        });
-        timer = setTimeout(dismiss, TOAST_DURATION_MS);
-      },
-    );
+      if (notice) {
+        timer = setTimeout(() => dismissNotice(notice), TOAST_DURATION_MS);
+      }
+    });
 
     return () => {
       stop();

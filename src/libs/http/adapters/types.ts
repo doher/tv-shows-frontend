@@ -1,7 +1,3 @@
-export interface FeatureFlags {
-  readonly showCardsV2: boolean;
-}
-
 export type Session = {
   readonly email: string;
   readonly token: string;

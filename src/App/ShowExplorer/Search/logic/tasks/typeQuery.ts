@@ -1,8 +1,4 @@
-import type { SearchDependencies } from "../searchDependencies";
-import {
-  getCurrentSearch,
-  getNormalizedQuery,
-} from "../selectors/searchSelectors";
+import type { SearchDependencies } from "../utils/searchDependencies";
 import { resetSearch } from "./resetSearch";
 import { searchShows } from "./searchShows";
 
@@ -11,8 +7,8 @@ export const typeQuery = (
   value: string,
   token: string | undefined,
 ): void => {
-  const { store, requests } = dependencies;
-  const previousQuery = getNormalizedQuery(store);
+  const { search, requests } = dependencies;
+  const previousQuery = search.getNormalizedQuery();
   const query = value.trim();
 
   if (!query) {
@@ -21,13 +17,13 @@ export const typeQuery = (
     return;
   }
 
-  store.setQuery(value);
+  search.setQuery(value);
 
   if (query === previousQuery) {
     return;
   }
 
-  const current = getCurrentSearch(store);
+  const current = search.getCurrentSearch();
 
   if (current?.status === "pending") {
     void searchShows(dependencies, current.request, token);

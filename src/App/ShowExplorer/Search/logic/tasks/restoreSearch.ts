@@ -1,6 +1,6 @@
 import type { SearchRequest } from "~/libs/http";
 
-import type { SearchDependencies } from "../searchDependencies";
+import type { SearchDependencies } from "../utils/searchDependencies";
 import { resetSearch } from "./resetSearch";
 import { searchShows } from "./searchShows";
 
@@ -15,6 +15,6 @@ export const restoreSearch = (
     return;
   }
 
-  dependencies.store.setQuery(request.query);
+  dependencies.search.setQuery(request.query);
   void searchShows(dependencies, request, token);
 };

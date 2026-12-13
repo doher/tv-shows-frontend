@@ -1,6 +1,7 @@
 import { type RefObject, useCallback, useId, useRef, useState } from "react";
 
-import type { FavoritesModel } from "../../types";
+import { useFavorites } from "~/ShowExplorer/useFavorites";
+
 import type { FavoritesDrawerHandle } from "../FavoritesDrawer/types";
 
 interface FavoritesPresenter {
@@ -12,9 +13,8 @@ interface FavoritesPresenter {
   close: () => void;
 }
 
-export const usePresenter = (
-  refresh: FavoritesModel["refresh"],
-): FavoritesPresenter => {
+export const usePresenter = (): FavoritesPresenter => {
+  const { refresh } = useFavorites();
   const [isOpen, setIsOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const drawer = useRef<FavoritesDrawerHandle>(null);

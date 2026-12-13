@@ -1,6 +1,5 @@
 import { logout } from "~/libs/http";
-
-import type { ClearSession } from "../../../types";
+import type { ClearSession } from "~/ShowExplorer/types";
 
 export const logOut = async (
   token: string,

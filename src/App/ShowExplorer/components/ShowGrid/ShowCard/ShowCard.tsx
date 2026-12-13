@@ -1,5 +1,6 @@
 import { memo } from "react";
 
+import type { FeatureFlags } from "~/libs/featureFlags";
 import type { Show } from "~/libs/http";
 
 import { usePresenter } from "./logic/usePresenter";
@@ -9,15 +10,14 @@ import { ShowCardRating } from "./ShowCardRating/ShowCardRating";
 
 import styles from "./ShowCard.module.css";
 
-export type ShowCardVariant = "classic" | "poster";
+export type ShowCardVariant = FeatureFlags["cardVariant"];
 
 interface ShowCardProps {
   show: Show;
-  variant: ShowCardVariant;
 }
 
-export const ShowCard = memo(({ show, variant }: ShowCardProps) => {
-  const { metadata } = usePresenter(show.premiered, show.genres);
+export const ShowCard = memo(({ show }: ShowCardProps) => {
+  const { metadata, variant } = usePresenter(show.premiered, show.genres);
 
   return (
     <a

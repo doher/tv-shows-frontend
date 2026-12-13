@@ -1,9 +1,5 @@
 import type { SearchSelection, SuccessfulSearch } from "../../types";
-import type { SearchDependencies } from "../searchDependencies";
-import {
-  getCurrentSearch,
-  getSelectableResults,
-} from "../selectors/searchSelectors";
+import type { SearchDependencies } from "../utils/searchDependencies";
 import { searchShows } from "./searchShows";
 
 export const changeSearchSelection = (
@@ -11,9 +7,9 @@ export const changeSearchSelection = (
   selection: SearchSelection,
   displayed: SuccessfulSearch,
 ): void => {
-  const { store, requests } = dependencies;
+  const { search, requests } = dependencies;
 
-  if (displayed !== getSelectableResults(store, displayed.token)) {
+  if (displayed !== search.getSelectableResults(displayed.token)) {
     return;
   }
 
@@ -25,7 +21,7 @@ export const changeSearchSelection = (
     query: displayed.request.query,
   };
 
-  const current = getCurrentSearch(store);
+  const current = search.getCurrentSearch();
   const pending = current?.status === "pending" ? current.request : null;
   const isPendingSelection =
     pending?.genre === request.genre && pending.page === request.page;
@@ -39,7 +35,7 @@ export const changeSearchSelection = (
 
   if (isDisplayedSelection) {
     requests.cancel();
-    store.setSearch(displayed);
+    search.setSearchResult(displayed);
 
     return;
   }

@@ -1,18 +1,12 @@
-import { createStoreAction } from "~/libs/state";
 import { readSessionToken, writeSessionToken } from "~/libs/storage";
-import { getSession, sessionStore } from "~/stores/sessionStore";
+import { clearMatchingSession } from "~/stores/sessionStore";
 
-export const clearSession = createStoreAction((token: string): void => {
-  const session = getSession();
-  const isStoredToken = readSessionToken() === token;
+export const clearSession = (token: string): void => {
+  const storedToken = readSessionToken();
 
-  if (isStoredToken) {
+  if (storedToken === token) {
     writeSessionToken(null);
   }
 
-  const isCurrentSession = session ? session.token === token : isStoredToken;
-
-  if (isCurrentSession) {
-    sessionStore.setState({ status: "guest" });
-  }
-});
+  clearMatchingSession(token, storedToken);
+};

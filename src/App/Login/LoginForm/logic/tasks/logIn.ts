@@ -1,6 +1,6 @@
 import { login } from "~/libs/http";
 import { writeSessionToken } from "~/libs/storage";
-import { sessionStore } from "~/stores/sessionStore";
+import { setSession } from "~/stores/sessionStore";
 
 export const logIn = async (
   email: string,
@@ -13,7 +13,7 @@ export const logIn = async (
   }
 
   writeSessionToken(session.token);
-  sessionStore.setState({ status: "signedIn", session });
+  setSession(session);
 
   return true;
 };

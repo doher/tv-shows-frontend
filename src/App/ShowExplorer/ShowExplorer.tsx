@@ -4,6 +4,7 @@ import type { Show } from "~/libs/http";
 
 import { Account } from "./Account/Account";
 import { ShowGrid } from "./components/ShowGrid/ShowGrid";
+import { FavoritesContext } from "./contexts/favoritesContext";
 import { Favorites } from "./Favorites/Favorites";
 import { usePresenter } from "./logic/usePresenter";
 import { Search } from "./Search/Search";
@@ -23,18 +24,20 @@ export const ShowExplorer = memo(({ clearSession }: ShowExplorerProps) => {
       <ShowGrid
         label="Найденные сериалы"
         shows={shows}
-        favoriteControls={favorites}
+        onToggleFavorite={favorites?.onToggle}
       />
     ),
     [favorites],
   );
 
   return (
-    <Search renderShows={renderShows}>
-      <div className={styles.actions}>
-        <Account clearSession={clearSession} />
-        {favorites && <Favorites key={favoritesKey} model={favorites} />}
-      </div>
-    </Search>
+    <FavoritesContext value={favorites}>
+      <Search renderShows={renderShows}>
+        <div className={styles.actions}>
+          <Account clearSession={clearSession} />
+          {favorites && <Favorites key={favoritesKey} />}
+        </div>
+      </Search>
+    </FavoritesContext>
   );
 });

@@ -1,11 +1,9 @@
-import { createStoreAction } from "~/libs/state";
+import type { SearchDependencies } from "../utils/searchDependencies";
 
-import type { SearchDependencies } from "../searchDependencies";
-
-export const resetSearch = createStoreAction(
-  ({ store, requests }: SearchDependencies, query: string = ""): void => {
-    requests.cancel();
-    store.setQuery(query);
-    store.setSearch({ status: "idle" });
-  },
-);
+export const resetSearch = (
+  { search, requests }: SearchDependencies,
+  query: string = "",
+): void => {
+  requests.cancel();
+  search.resetSearch(query);
+};

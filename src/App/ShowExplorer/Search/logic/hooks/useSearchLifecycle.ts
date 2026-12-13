@@ -2,18 +2,18 @@ import { useLayoutEffect, useRef, useState } from "react";
 
 import type { SearchRequest } from "~/libs/http";
 
-import { createSearchStore } from "../../stores/searchStore";
-import type { SearchDependencies } from "../searchDependencies";
-import { SearchRequests } from "../searchRequests";
+import { createSearchOperations } from "../../stores/searchStore";
 import { changeSearchSession } from "../tasks/changeSearchSession";
 import { restoreSearch } from "../tasks/restoreSearch";
+import type { SearchDependencies } from "../utils/searchDependencies";
+import { SearchRequests } from "../utils/searchRequests";
 
 export const useSearchLifecycle = (
   readInitialRequest: () => SearchRequest,
   token: string | undefined,
 ): SearchDependencies => {
   const [dependencies] = useState(() => ({
-    store: createSearchStore(),
+    search: createSearchOperations(),
     requests: new SearchRequests(),
   }));
   const previousToken = useRef(token);
